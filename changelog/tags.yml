@@ -1,0 +1,6 @@
+feature:
+  label: Feature
+fix:
+  label: Fix
+docs:
+  label: Docs
