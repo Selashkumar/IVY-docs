@@ -3,8 +3,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'IVY Amplify Docs',
-  tagline: 'Feature guide and user manual for IVY Amplify',
+  title: 'My IVY Work',
+  tagline: 'Features and tasks I built on IVY Amplify',
   favicon: 'img/favicon.ico',
 
   future: {v4: true},
@@ -54,19 +54,16 @@ const config = {
     ({
       colorMode: {respectPrefersColorScheme: true},
       navbar: {
-        title: 'IVY Amplify Docs',
-        logo: {alt: 'IVY', src: 'img/logo.svg'},
+        title: 'My IVY Work',
         items: [
-          {type: 'docSidebar', sidebarId: 'guide', position: 'left', label: 'User Guide'},
-          {type: 'docSidebar', sidebarId: 'admin', position: 'left', label: 'CMS / Admin'},
-          {type: 'docSidebar', sidebarId: 'developer', position: 'left', label: 'Developer'},
+          {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
           {to: '/changelog', label: 'Changelog', position: 'left'},
           {href: 'https://github.com/Selashkumar/IVY-docs', label: 'GitHub', position: 'right'},
         ],
       },
       footer: {
         style: 'dark',
-        copyright: `IVY Amplify documentation · ${new Date().getFullYear()}`,
+        copyright: `My IVY Amplify work · ${new Date().getFullYear()}`,
       },
       prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula},
     }),

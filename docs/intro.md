@@ -4,16 +4,12 @@ slug: /
 sidebar_position: 0
 ---
 
-# IVY Amplify documentation
+# My IVY Amplify work
 
-This site explains every feature of **IVY Amplify** and how to use it.
+Documentation of the features and tasks I've built on **IVY Amplify**: what each one does and how to use it.
 
-| Section | For | What's inside |
-| ------- | --- | ------------- |
-| **Getting Started** | Everyone | Signing up, signing in, passwords, agreements |
-| **User Guide** | Artists, labels, creators | Uploading music and video, distribution, analytics, revenue, AI tools, account settings |
-| **CMS / Admin** | Admins (`/cms`) | Users and scopes, ISRC, revenue upload, documents, support, YouTube CMS |
-| **Developer** | Engineers | Project setup, architecture, routes |
-| **[Changelog](/changelog)** | Everyone | What changed, by date |
-
-Pages marked **Draft** still need their steps written.
+| Section | What's inside |
+| ------- | ------------- |
+| **Features** | One page per feature I built: what it does, where to find it, step-by-step usage |
+| **Tasks & fixes** | Smaller tasks and bug fixes: the problem, the fix, how to check it |
+| **[Changelog](/changelog)** | Day-by-day log of my work |
