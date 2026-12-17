@@ -56,11 +56,13 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 3.9 | **Vernon accepted** the banner approach and design (17 Dec, 1:00 PM). Keep the separate commit; no more design approval needed | ✅ | |
 | 3.10 | Banner stays across **navigation** (Jobs → Library → Usage → Generate → Job detail) | ⬜ | Browser test |
 | 3.11 | Banner shows on **direct load / F5** of each URL | ⬜ | Browser test |
-| 3.12 | **Fail closed**: `/models` unavailable or `simulated` missing/malformed → mode "unknown" | ✅ code · ⬜ browser | Code + 5 fixture tests done. Browser: stop backend, reload Generate, screenshot |
-| 3.13 | Unknown mode never implies live mode and never enables Generate | ✅ | No banner on other screens, Flick it! hidden, Generate disabled with "Generation is unavailable right now. Try again later." |
+| 3.12 | **Fail closed**: `/models` unavailable or `simulated` missing/malformed → mode "unknown" | ✅ | Fixture tests + browser (blocked `models` in DevTools → Generate shows the blocked state; Jobs shows no banner, no Flick it!) |
+| 3.13 | Unknown mode never implies live mode and never enables Generate | ✅ | No banner on other screens, Flick it! hidden. Generate shows a full-page state instead of the form: **"Generation is unavailable"** with Try again / Back to Jobs |
+| 3.16 | Missing gateway permission on Generate | ✅ | **"You do not have access to Generate"**, Back to Jobs only (no Try again) |
+| 3.17 | Try again restores the form and the banner **without a page reload** | ✅ | |
 | 3.14 | With Pradeep: simulated config allows the full fake workflow with no real provider calls | ⬜ | Message sent / to send |
 | 3.15 | With Pradeep: the USD 20 on the simulated Usage screen is fixture/config only, never a live spending limit | ⬜ | Message sent / to send |
-| 3.8 | Implement if missing (separate commit) | ✅ | Change 1 (`dc82245c0`): SIMULATED banner only. The extra "Internal testing" banner was dropped (Vernon did not ask for it). |
+| 3.8 | Implement if missing (separate commit) | ✅ | Change 1 (`84dff7c27`): SIMULATED banner only. The extra "Internal testing" banner was dropped (Vernon did not ask for it). |
 
 ## 4. Media link refresh
 
@@ -94,7 +96,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 6.4 | **Estimate expiry**: Submit becomes "Get new estimate" | ⬜ | |
 | 6.5 | **Duplicate submission**: only one job created | ⬜ | |
 | 6.6 | Error states: 400, 403, 409, 429, 503, 504 | ⬜ | |
-| 6.7 | Console unit tests pass (`ng test … ai-gateway-console`) | ⬜ | Result: |
+| 6.7 | Console unit tests pass (`ng test … ai-gateway-console`) | ✅ | Change 1 alone: 24/24 · whole branch: 39/39 · dev build OK |
 | 6.8 | Backend gateway tests pass (`__tests__/unit/ai-gateway`) | ⬜ | Result: |
 
 ## 7. Evidence to submit
@@ -132,6 +134,12 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 **Screenshots:** `Pictures/Screenshots/Flicks-console-17Dec-banner/`
 
+## 10a. Slack updates in the afternoon (affecting my work)
+
+- **Vernon, 2:59 PM:** the banner is delivered (screenshots already shared), so it is not rebuilt. Record the end-to-end **local simulated workflow** with Pradeep today, including playback and Usage. Continue the agreed frontend fixes in parallel. Beno to unblock my access under the existing conditions.
+- **Pradeep, 2:35 PM:** his simulated-mode guard (local commit `548c617a5`, not pushed) will later need `AI_GATEWAY_ALLOW_SIMULATED=true` and my machine's hostname in `AI_GATEWAY_SIMULATED_HOSTS` in my local backend `.env`. Not needed yet: my local backend is still on `be0d5dbaf`.
+- Handover only through the repository once Beno applies access; no patches over Slack.
+
 ---
 
 ## 11. Decisions made today
@@ -141,7 +149,8 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | D1 | Only the **SIMULATED** banner; no "Internal testing" banner | Vernon asked for the SIMULATED banner only; the other came from the API contract |
 | D2 | The **backend decides** the mode (`GET /models` → `simulated`). The frontend never guesses from the environment | One build for dev, stage and production; production cannot run simulated mode (backend refuses), so the banner can never show there |
 | D3 | **Fail closed**: a failed or unclear `/models` answer is "unknown", never "live" | Vernon: "do not imply live mode or enable Generate on an unknown mode". Treating a failure as live could allow real spend without the user knowing |
-| D4 | Unknown mode: **no banner on other screens**, message on **Generate only** ("Generation is unavailable right now. Try again later."), Flick it! hidden | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording |
+| D4 | Unknown mode: **no banner on other screens**, Flick it! hidden, and **Generate only** shows a full-page state (icon, "Generation is unavailable", Try again / Back to Jobs) | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording; the plain red text was then replaced with the app's empty-state style |
+| D6 | No access is shown differently from "unavailable" (no Try again) | Retrying cannot fix a missing permission |
 | D5 | No extra API call for the banner | The banner and Generate share one `/models` call, cached for one minute |
 
 ## 12. Commits (local branch `feature/Flicks-ByteDance-console-followups`, not pushed)
@@ -150,9 +159,9 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 
 | # | Commit | Change | Tests | Reviewed in browser |
 |---|---|---|---|---|
-| 1 | `dc82245c0` | SIMULATED banner on all five screens + fail closed on unknown mode | 20/20 | 🟡 Banner ✅ (6 screenshots, accepted by Vernon); navigation, direct load and unknown-mode tests pending |
-| 2 | `85627602f` | The five 409 codes on Generate + request id as reference | — | ⬜ |
-| 3 | `9344178c7` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 35/35 (whole branch) | ⬜ |
+| 1 | `84dff7c27` | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
+| 2 | `ad094e265` | The five 409 codes on Generate + request id as reference | — | ⬜ |
+| 3 | `5f7450bfc` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 39/39 (whole branch) | ⬜ |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
@@ -161,5 +170,11 @@ Push only after Beno grants Write access and the review branch name and triggers
 ## End-of-day summary
 
 - **Done:**
+  - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `84dff7c27`, 24/24 tests.
+  - Vernon (2:59 PM) confirmed the banner is delivered; no rebuild needed.
+  - Changes 2 (409) and 3 (media links) are committed locally and pass with the whole branch (39/39); browser review is next.
 - **Not done / blocked:**
+  - Browser review of changes 2 and 3; Library before/after network count.
+  - Local simulated workflow recording with Pradeep (success, failure, slow, expired estimate, duplicate submit, permission denied, playback, Usage). Need from Pradeep: how to trigger failure and slow in simulated mode.
+  - Push blocked until Beno grants Write access and trigger clearance.
 - **ETA for remaining:**
