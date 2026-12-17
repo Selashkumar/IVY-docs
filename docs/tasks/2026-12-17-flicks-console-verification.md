@@ -132,7 +132,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 |---|---|---|---|
 | F1 | **"Flick it!" button follows the app page permission, not the gateway role.** The button shows only when `creations → can_create = 1` (table `user_section_permissions`). The server allows generation only with the gateway `generator` role (`AI_GATEWAY_ROLE_ALLOWLIST`). My local user (no `user_type`, no `is_admin`, no rows) falls back to view-only, so the button was hidden even though I have the generator role. | A user can see the button but be denied (page permission without role), or have the role but not see the button (role without page permission). | ⬜ Fix after all tests are verified: show the button from the gateway role (needs a role/`canGenerate` field from the API, Vernon's approval). Local workaround: `node flicks-gateway-roles.js page on` |
 | F2 | Library fetched every media link at once and never refreshed them. | Broken images after 10 minutes; extra calls. | ✅ Fixed in change 3 (lazy, refreshed) |
-| F3 | Job detail "Open" button put the token link in the address bar and history. | Against the API contract (never show a token link). | ✅ Removed in change 3 |
+| F3 | Job detail "Open" button puts the token link in the address bar and history. | Against the API contract (never show a token link). | ⬜ Not changed: not in Vernon's list, so the button stays. Raise with Vernon/Pradeep as a separate item if needed |
 
 **Screenshots:** `Pictures/Screenshots/Flicks-console-17Dec-banner/`
 
@@ -165,7 +165,7 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 |---|---|---|---|---|
 | 1 | `b48b8e519` ✅ committed | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
 | 2 | `71187d719` ✅ committed | The five 409 codes on Generate + request id as reference + one paused message on both steps + 7 UI tests | 37/37 | ✅ UI tests; browser steps with `test/flicks-gateway-409.js` |
-| 3 | staged, in review | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 46/46 (whole branch) | 🟡 Reviewing |
+| 3 | staged, in review | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, failed preview keeps the card shape | 46/46 (whole branch) | 🟡 Reviewing |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
