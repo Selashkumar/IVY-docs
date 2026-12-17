@@ -62,7 +62,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 3.17 | Try again restores the form and the banner **without a page reload** | ✅ | |
 | 3.14 | With Pradeep: simulated config allows the full fake workflow with no real provider calls | ⬜ | Message sent / to send |
 | 3.15 | With Pradeep: the USD 20 on the simulated Usage screen is fixture/config only, never a live spending limit | ⬜ | Message sent / to send |
-| 3.8 | Implement if missing (separate commit) | ✅ | Change 1 (`f1681cfb0`): SIMULATED banner only. The extra "Internal testing" banner was dropped (Vernon did not ask for it). |
+| 3.8 | Implement if missing (separate commit) | ✅ | Change 1 (`ff02e7216`): SIMULATED banner only. The extra "Internal testing" banner was dropped (Vernon did not ask for it). |
 
 ## 4. Media link refresh
 
@@ -151,7 +151,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | D3 | **Fail closed**: a failed or unclear `/models` answer is "unknown", never "live" | Vernon: "do not imply live mode or enable Generate on an unknown mode". Treating a failure as live could allow real spend without the user knowing |
 | D4 | Unknown mode: **no banner on other screens**, Flick it! hidden, and **Generate only** shows a full-page state (icon, "Generation is unavailable", Try again / Back to Jobs) | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording; the plain red text was then replaced with the app's empty-state style |
 | D6 | No access is shown differently from "unavailable" (no Try again) | Retrying cannot fix a missing permission |
-| D7 | **No new stylesheets.** The banner and the blocked state use Bootstrap 4 utilities and the same inline markup as the Jobs/Library empty states | The approved console rule is "no custom stylesheets": each screen borrows an existing page's styles. Two new `.scss` files were removed |
+| D7 | **Styled per `UI_GUIDELINES.md`** (ivy-app): small component SCSS with tokens only and a 4px radius, Bootstrap utilities on the 8px grid, global `h2` / intro classes, **no inline styles** | The guideline says "No inline style, add a class" and "never hard-code a hex that has a variable". The console's existing empty states use inline styles and a 12px radius (legacy, not copied). `app-inline-status-message` was not used: it is a dismissible success toast, and the banner must stay |
 | D5 | No extra API call for the banner | The banner and Generate share one `/models` call, cached for one minute |
 
 ## 12. Commits (local branch `feature/Flicks-ByteDance-console-followups`, not pushed)
@@ -160,9 +160,9 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 
 | # | Commit | Change | Tests | Reviewed in browser |
 |---|---|---|---|---|
-| 1 | `f1681cfb0` | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
-| 2 | `b2490e862` | The five 409 codes on Generate + request id as reference | — | ⬜ |
-| 3 | `dfff4dd2a` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 39/39 (whole branch) | ⬜ |
+| 1 | `ff02e7216` | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
+| 2 | `eb845c08e` | The five 409 codes on Generate + request id as reference | — | ⬜ |
+| 3 | `a0006be0e` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 39/39 (whole branch) | ⬜ |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
@@ -171,7 +171,7 @@ Push only after Beno grants Write access and the review branch name and triggers
 ## End-of-day summary
 
 - **Done:**
-  - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `f1681cfb0`, 24/24 tests.
+  - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `ff02e7216`, 24/24 tests.
   - Vernon (2:59 PM) confirmed the banner is delivered; no rebuild needed.
   - Changes 2 (409) and 3 (media links) are committed locally and pass with the whole branch (39/39); browser review is next.
 - **Not done / blocked:**
