@@ -170,7 +170,7 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 | 1 | `b48b8e519` ✅ committed | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
 | 2 | `71187d719` ✅ committed | The five 409 codes on Generate + request id as reference + one paused message on both steps + 7 UI tests | 37/37 | ✅ UI tests; browser steps with `test/flicks-gateway-409.js` |
 | 3 | `087fa830e` ✅ committed | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, failed preview keeps the card shape | 47/47 (whole branch) | ✅ Browser: lazy links, failed state + Try again, video position after renewal |
-| 4 | ⬜ to commit | "Use as input" and "Same settings again" hidden without the create permission (same rule as Flick it! and Music). Details, Back to Jobs and Open stay. 4 UI tests (2 fail on the old templates) | 51/51 (whole branch) | ⬜ Browser: `node flicks-act-as.js viewer` (hidden) and `creator` (shown) |
+| 4 | `6508b8d94` ✅ committed | "Use as input" and "Same settings again" hidden without the create permission (same rule as Flick it! and Music). Details, Back to Jobs and Open stay. 4 UI tests (2 fail on the old templates) | 51/51 (whole branch) | ⬜ Browser: `node flicks-act-as.js viewer` (hidden) and `creator` (shown) |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
