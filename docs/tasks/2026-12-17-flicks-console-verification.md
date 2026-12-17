@@ -52,8 +52,15 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 3.4 | Visible on **Job detail** | ✅ | `06-job-detail-video-running-simulated-banner.png` |
 | 3.5 | Visible on **Library** | ✅ | `02-library-empty-simulated-banner.png` |
 | 3.6 | Visible on **Usage** | ✅ | `03-usage-spend-simulated-banner.png` |
-| 3.7 | Hidden when simulation is off (`simulated: false` from `GET /models`) | ⬜ | |
-| 3.8 | Implement if missing (separate commit) | ✅ | Change 1: SIMULATED banner only (the extra "Internal testing" banner was dropped: Vernon did not ask for it). Confirmation asked from Vernon. |
+| 3.7 | Hidden when simulation is off (`simulated: false` from `GET /models`) | ✅ | Fixture test only (no live call), `gateway-mode.spec.ts` |
+| 3.9 | **Vernon accepted** the banner approach and design (17 Dec, 1:00 PM). Keep the separate commit; no more design approval needed | ✅ | |
+| 3.10 | Banner stays across **navigation** (Jobs → Library → Usage → Generate → Job detail) | ⬜ | Browser test |
+| 3.11 | Banner shows on **direct load / F5** of each URL | ⬜ | Browser test |
+| 3.12 | **Fail closed**: `/models` unavailable or `simulated` missing/malformed → mode "unknown" | ✅ code · ⬜ browser | Code + 5 fixture tests done. Browser: stop backend, reload Generate, screenshot |
+| 3.13 | Unknown mode never implies live mode and never enables Generate | ✅ | No banner on other screens, Flick it! hidden, Generate disabled with "Generation is unavailable right now. Try again later." |
+| 3.14 | With Pradeep: simulated config allows the full fake workflow with no real provider calls | ⬜ | Message sent / to send |
+| 3.15 | With Pradeep: the USD 20 on the simulated Usage screen is fixture/config only, never a live spending limit | ⬜ | Message sent / to send |
+| 3.8 | Implement if missing (separate commit) | ✅ | Change 1 (`dc82245c0`): SIMULATED banner only. The extra "Internal testing" banner was dropped (Vernon did not ask for it). |
 
 ## 4. Media link refresh
 
@@ -124,6 +131,30 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | F3 | Job detail "Open" button put the token link in the address bar and history. | Against the API contract (never show a token link). | ✅ Removed in change 3 |
 
 **Screenshots:** `Pictures/Screenshots/Flicks-console-17Dec-banner/`
+
+---
+
+## 11. Decisions made today
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | Only the **SIMULATED** banner; no "Internal testing" banner | Vernon asked for the SIMULATED banner only; the other came from the API contract |
+| D2 | The **backend decides** the mode (`GET /models` → `simulated`). The frontend never guesses from the environment | One build for dev, stage and production; production cannot run simulated mode (backend refuses), so the banner can never show there |
+| D3 | **Fail closed**: a failed or unclear `/models` answer is "unknown", never "live" | Vernon: "do not imply live mode or enable Generate on an unknown mode". Treating a failure as live could allow real spend without the user knowing |
+| D4 | Unknown mode: **no banner on other screens**, message on **Generate only** ("Generation is unavailable right now. Try again later."), Flick it! hidden | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording |
+| D5 | No extra API call for the banner | The banner and Generate share one `/models` call, cached for one minute |
+
+## 12. Commits (local branch `feature/Flicks-ByteDance-console-followups`, not pushed)
+
+Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on top of it.
+
+| # | Commit | Change | Tests | Reviewed in browser |
+|---|---|---|---|---|
+| 1 | `dc82245c0` | SIMULATED banner on all five screens + fail closed on unknown mode | 20/20 | 🟡 Banner ✅ (6 screenshots, accepted by Vernon); navigation, direct load and unknown-mode tests pending |
+| 2 | `85627602f` | The five 409 codes on Generate + request id as reference | — | ⬜ |
+| 3 | `9344178c7` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 35/35 (whole branch) | ⬜ |
+
+Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
 ---
 
