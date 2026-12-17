@@ -24,10 +24,10 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked
 
 | | Item | Status | Notes / evidence |
 |---|---|---|---|
-| 1.1 | Fetch and run the console branch (ivy-app) | ⬜ | |
-| 1.2 | Fetch and run the backend branch (ivy-api) in simulated mode | ⬜ | |
-| 1.3 | Console proxy strips `/api` to the backend (otherwise Library images break) | ⬜ | |
-| 1.4 | My user id is in the generator role list (local only) | ⬜ | |
+| 1.1 | Fetch and run the console branch (ivy-app) | ✅ | Local branch `feature/Flicks-ByteDance-console-followups` (not pushed) |
+| 1.2 | Fetch and run the backend branch (ivy-api) in simulated mode | ✅ | Local branch `local/flicks-dev-test`, gateway migration run on the local DB only |
+| 1.3 | Console proxy strips `/api` to the backend (otherwise Library images break) | ✅ | |
+| 1.4 | My user id is in the generator role list (local only) | ✅ | Roles changed with `test/flicks-gateway-roles.js` |
 
 ## 2. Library network requests
 
@@ -46,14 +46,14 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | | Item | Status | Notes / evidence |
 |---|---|---|---|
-| 3.1 | Check the code: is there a persistent banner when simulation is active? | ⬜ | |
-| 3.2 | Visible on **Jobs** | ⬜ | |
-| 3.3 | Visible on **Generate** | ⬜ | |
-| 3.4 | Visible on **Job detail** | ⬜ | |
-| 3.5 | Visible on **Library** | ⬜ | |
-| 3.6 | Visible on **Usage** | ⬜ | |
+| 3.1 | Check the code: is there a persistent banner when simulation is active? | ✅ | Was missing: text defined but never shown |
+| 3.2 | Visible on **Jobs** | ✅ | `01-jobs-empty-simulated-banner.png` |
+| 3.3 | Visible on **Generate** | ✅ | `04-…`, `05-…` |
+| 3.4 | Visible on **Job detail** | ✅ | `06-job-detail-video-running-simulated-banner.png` |
+| 3.5 | Visible on **Library** | ✅ | `02-library-empty-simulated-banner.png` |
+| 3.6 | Visible on **Usage** | ✅ | `03-usage-spend-simulated-banner.png` |
 | 3.7 | Hidden when simulation is off (`simulated: false` from `GET /models`) | ⬜ | |
-| 3.8 | Implement if missing (separate commit) | ⬜ | |
+| 3.8 | Implement if missing (separate commit) | ✅ | Change 1: SIMULATED banner only (the extra "Internal testing" banner was dropped: Vernon did not ask for it). Confirmation asked from Vernon. |
 
 ## 4. Media link refresh
 
@@ -81,7 +81,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | | Scenario | Status | Notes / evidence |
 |---|---|---|---|
-| 6.1 | Explicit **Generator** permission required (admin alone cannot generate) | ⬜ | |
+| 6.1 | Explicit **Generator** permission required (admin alone cannot generate) | 🟡 | Verified in backend code (`policy.js`); browser test pending |
 | 6.2 | User without Generator gets "You do not have access to this." | ⬜ | |
 | 6.3 | **Cross-label isolation**: a user cannot see another label's jobs/assets | ⬜ | |
 | 6.4 | **Estimate expiry**: Submit becomes "Get new estimate" | ⬜ | |
@@ -112,6 +112,18 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 9.1 | Beno grants Write on ivy-app and confirms trigger clearance | ⬜ |
 | 9.2 | Create isolated review branch, one commit per change | ⬜ |
 | 9.3 | Approved SHAs left unchanged | ⬜ |
+
+---
+
+## 10. Findings during testing
+
+| # | Finding | Impact | Status |
+|---|---|---|---|
+| F1 | **"Flick it!" button follows the app page permission, not the gateway role.** The button shows only when `creations → can_create = 1` (table `user_section_permissions`). The server allows generation only with the gateway `generator` role (`AI_GATEWAY_ROLE_ALLOWLIST`). My local user (no `user_type`, no `is_admin`, no rows) falls back to view-only, so the button was hidden even though I have the generator role. | A user can see the button but be denied (page permission without role), or have the role but not see the button (role without page permission). | ⬜ Fix after all tests are verified: show the button from the gateway role (needs a role/`canGenerate` field from the API, Vernon's approval). Local workaround: `node flicks-gateway-roles.js page on` |
+| F2 | Library fetched every media link at once and never refreshed them. | Broken images after 10 minutes; extra calls. | ✅ Fixed in change 3 (lazy, refreshed) |
+| F3 | Job detail "Open" button put the token link in the address bar and history. | Against the API contract (never show a token link). | ✅ Removed in change 3 |
+
+**Screenshots:** `Pictures/Screenshots/Flicks-console-17Dec-banner/`
 
 ---
 
