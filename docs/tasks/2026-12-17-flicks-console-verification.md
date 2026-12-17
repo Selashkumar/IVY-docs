@@ -131,9 +131,11 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | # | Finding | Impact | Status |
 |---|---|---|---|
-| F1 | **"Flick it!" button follows the app page permission, not the gateway role.** The button shows only when `creations → can_create = 1` (table `user_section_permissions`). The server allows generation only with the gateway `generator` role (`AI_GATEWAY_ROLE_ALLOWLIST`). My local user (no `user_type`, no `is_admin`, no rows) falls back to view-only, so the button was hidden even though I have the generator role. | A user can see the button but be denied (page permission without role), or have the role but not see the button (role without page permission). | ⬜ Fix after all tests are verified: show the button from the gateway role (needs a role/`canGenerate` field from the API, Vernon's approval). Local workaround: `node flicks-gateway-roles.js page on` |
+| F1 | **"Flick it!" button follows the app page permission, not the gateway role.** The button shows only when `creations → can_create = 1` (table `user_section_permissions`). The server allows generation only with the gateway `generator` role (`AI_GATEWAY_ROLE_ALLOWLIST`). My local user (no `user_type`, no `is_admin`, no rows) falls back to view-only, so the button was hidden even though I have the generator role. | A user can see the button but be denied (page permission without role), or have the role but not see the button (role without page permission). | 🟡 Confirmed in the browser with the `admin` test profile (button shown, server refuses). Fix needs option A from the permissions report (`GET /models` returns `canGenerate` / `canSeeUsage`). Asked Pradeep and Vernon. Local workaround: `node flicks-gateway-roles.js page on` |
 | F2 | Library fetched every media link at once and never refreshed them. | Broken images after 10 minutes; extra calls. | ✅ Fixed in change 3 (lazy, refreshed) |
 | F3 | Job detail "Open" button puts the token link in the address bar and history. | Against the API contract (never show a token link). | ⬜ Not changed: not in Vernon's list, so the button stays. Raise with Vernon/Pradeep as a separate item if needed |
+| F4 | **"Use as input" (Library) and "Same settings again" (Job detail) were shown to everyone.** Only Flick it! checked the create permission. | A view-only user could fill in the whole form and only then be refused. | ✅ Fixed in change 4: same rule as Flick it! and Music's Add Music (`canCreate('creations')`) |
+| F5 | **Flicks permissions do not work like Music and Video.** Music uses User Management and shows a view-only user all content of their labels. The gateway ignores User Management (own role list in the backend `.env`) and a gateway viewer sees only their own jobs. A new local user with view-only Creations got "You do not have access", then an empty list after being added as viewer. | Users set up in User Management get a different result on Flicks than on Music. Backend design (`policy.js`: default deny, roles only from config), not a frontend bug. | ⬜ Report with options A/B/C and 4 questions: [Flicks console permissions compared with Music](https://claude.ai/artifact/XVtYmBcmNYn5Yg58tNohj3). Sent to Pradeep. No backend change by me (`be0d5dbaf` unchanged) |
 
 **Screenshots:** `Pictures/Screenshots/Flicks-console-17Dec-banner/`
 
@@ -168,6 +170,7 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 | 1 | `b48b8e519` ✅ committed | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
 | 2 | `71187d719` ✅ committed | The five 409 codes on Generate + request id as reference + one paused message on both steps + 7 UI tests | 37/37 | ✅ UI tests; browser steps with `test/flicks-gateway-409.js` |
 | 3 | `087fa830e` ✅ committed | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, failed preview keeps the card shape | 47/47 (whole branch) | ✅ Browser: lazy links, failed state + Try again, video position after renewal |
+| 4 | ⬜ to commit | "Use as input" and "Same settings again" hidden without the create permission (same rule as Flick it! and Music). Details, Back to Jobs and Open stay. 4 UI tests (2 fail on the old templates) | 51/51 (whole branch) | ⬜ Browser: `node flicks-act-as.js viewer` (hidden) and `creator` (shown) |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
@@ -176,16 +179,19 @@ Push only after Beno grants Write access and the review branch name and triggers
 ## End-of-day summary
 
 - **Done:**
-  - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `ff02e7216`, 24/24 tests.
+  - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `b48b8e519`, 24/24 tests.
   - Vernon (2:59 PM) confirmed the banner is delivered; no rebuild needed.
   - Change 2 final: the five 409 codes on Generate. Found and fixed a bug (blocking message shown twice, then lost after Back). Added 7 UI tests that render the real screen in Chrome (37/37). Commit `71187d719`.
   - Checked the backend: ivy-api returns all five 409 codes and has tests for each.
   - Local test script `test/flicks-gateway-409.js` to trigger BUDGET_EXCEEDED and RECONCILIATION_REQUIRED in the browser (local DB / .env only, with undo).
   - Change 3 final (media links): renewal without reload, video keeps its position, bounded retries, no-access state, Library lazy links. Found and fixed two issues in the browser: the failed state broke the card layout, and a renewed video jumped back to 0:00. Whole branch 47/47.
   - Kept the existing "Open" button (not in Vernon's list; F3 noted).
-  - Local test data and helpers so the Library has real pictures and playable videos for the demo.
+  - Local test data and helpers so the Library has real pictures and playable videos for testing.
+  - Change 4: "Use as input" and "Same settings again" now follow the create permission, like Flick it! and Music. 51/51 tests.
+  - Compared Flicks permissions with Music and Video (F5). Wrote a report with options and questions for Pradeep and Vernon: [Flicks console permissions compared with Music](https://claude.ai/artifact/XVtYmBcmNYn5Yg58tNohj3).
 - **Not done / blocked:**
-  - Browser review of change 3; Library before/after network count.
+  - Library before/after network count: needs Pradeep's local Library change (25–35 calls down to 2), not pushed yet.
+  - Permission decisions (F1, F5): waiting for Pradeep and Vernon. Browser screenshots of change 4 per profile: tomorrow.
   - Local simulated workflow recording with Pradeep (success, failure, slow, expired estimate, duplicate submit, permission denied, playback, Usage). Need from Pradeep: how to trigger failure and slow in simulated mode.
   - Push blocked until Beno grants Write access and trigger clearance.
-- **ETA for remaining:**
+- **ETA for remaining:** local demo recording (Seedance, simulated) today 17 Dec, 8:45 PM IST, posted in #flick. Permission screenshots and change 4 browser check tomorrow morning; permission changes after Pradeep/Vernon answer.
