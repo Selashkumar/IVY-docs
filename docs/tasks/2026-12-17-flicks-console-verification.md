@@ -79,12 +79,14 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | | Code | Meaning | Status | Message shown in UI |
 |---|---|---|---|---|
-| 5.1 | `BUDGET_EXCEEDED` | Budget limit reached | ⬜ | |
-| 5.2 | `RECONCILIATION_REQUIRED` | Earlier job outcome unknown, needs operator | ⬜ | |
-| 5.3 | `IDEMPOTENCY_CONFLICT` | Same key reused with different settings | ⬜ | |
-| 5.4 | `ESTIMATE_REQUIRED` | Submit without an estimate | ⬜ | |
-| 5.5 | `ESTIMATE_STALE` | Estimate expired or settings changed | ⬜ | |
-| 5.6 | Request ID kept for support, no raw provider text | — | ⬜ | |
+| 5.1 | `BUDGET_EXCEEDED` | Budget limit reached | ✅ | "The testing budget has been used up. No new generations can start. (Reference: …)" Button disabled; stays after Back. Browser: `flicks-gateway-409.js budget 0.01` |
+| 5.2 | `RECONCILIATION_REQUIRED` | Earlier job outcome unknown, needs operator | ✅ | "New jobs are paused. An operator must review. (Reference: …)" Button disabled; stays after Back. Browser: `flicks-gateway-409.js reconcile on` |
+| 5.3 | `IDEMPOTENCY_CONFLICT` | Same key reused with different settings | ✅ | Message + reference; button becomes "Get new estimate" (new price, new key). Not reachable from the screen: UI test only |
+| 5.4 | `ESTIMATE_REQUIRED` | Submit without an estimate | ✅ | Same as 5.3. Not reachable from the screen: UI test only |
+| 5.5 | `ESTIMATE_STALE` | Estimate expired or settings changed | ✅ | Same as 5.3. In the browser the screen catches expiry itself (60 s locally) and never sends the old price |
+| 5.6 | Request ID kept for support, no raw provider text | — | ✅ | Every error ends with "(Reference: request id)"; texts are the backend's fixed messages |
+| 5.7 | Bug fixed: blocking message showed twice on step 2 and vanished after Back (dead button) | — | ✅ | One message in the action bar on both steps. UI tests fail on the old code, pass on the fix |
+| 5.8 | Backend check: all five codes are returned by ivy-api with tests | — | ✅ | `handlers.js` 104–106, 200–201; `AiGateway.js` 77; budget/reconciliation checked inside the job-create transaction |
 
 ## 6. Tests
 
@@ -93,10 +95,10 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | 6.1 | Explicit **Generator** permission required (admin alone cannot generate) | 🟡 | Verified in backend code (`policy.js`); browser test pending |
 | 6.2 | User without Generator gets "You do not have access to this." | ⬜ | |
 | 6.3 | **Cross-label isolation**: a user cannot see another label's jobs/assets | ⬜ | |
-| 6.4 | **Estimate expiry**: Submit becomes "Get new estimate" | ⬜ | |
+| 6.4 | **Estimate expiry**: Submit becomes "Get new estimate" | ✅ | UI test (clock +70 s) and browser steps |
 | 6.5 | **Duplicate submission**: only one job created | ⬜ | |
 | 6.6 | Error states: 400, 403, 409, 429, 503, 504 | ⬜ | |
-| 6.7 | Console unit tests pass (`ng test … ai-gateway-console`) | ✅ | Change 1 alone: 24/24 · whole branch: 39/39 · dev build OK |
+| 6.7 | Console unit tests pass (`ng test … ai-gateway-console`) | ✅ | Change 1: 24/24 · Changes 1+2: 37/37 (adds 7 UI tests in Chrome, `generate-409.spec.ts`) · all 3 changes: 46/46 · dev build OK |
 | 6.8 | Backend gateway tests pass (`__tests__/unit/ai-gateway`) | ⬜ | Result: |
 
 ## 7. Evidence to submit
@@ -151,6 +153,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | D3 | **Fail closed**: a failed or unclear `/models` answer is "unknown", never "live" | Vernon: "do not imply live mode or enable Generate on an unknown mode". Treating a failure as live could allow real spend without the user knowing |
 | D4 | Unknown mode: **no banner on other screens**, Flick it! hidden, and **Generate only** shows a full-page state (icon, "Generation is unavailable", Try again / Back to Jobs) | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording; the plain red text was then replaced with the app's empty-state style |
 | D6 | No access is shown differently from "unavailable" (no Try again) | Retrying cannot fix a missing permission |
+| D8 | Blocking 409s (budget, reconciliation) disable the button and keep **one** message on both steps | Retrying cannot help; the user must see why the button is disabled even after Back |
 | D7 | **Styled per `UI_GUIDELINES.md`** (ivy-app): small component SCSS with tokens only and a 4px radius, Bootstrap utilities on the 8px grid, global `h2` / intro classes, **no inline styles** | The guideline says "No inline style, add a class" and "never hard-code a hex that has a variable". The console's existing empty states use inline styles and a 12px radius (legacy, not copied). `app-inline-status-message` was not used: it is a dismissible success toast, and the banner must stay |
 | D5 | No extra API call for the banner | The banner and Generate share one `/models` call, cached for one minute |
 
@@ -160,9 +163,9 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 
 | # | Commit | Change | Tests | Reviewed in browser |
 |---|---|---|---|---|
-| 1 | `ff02e7216` | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
-| 2 | `eb845c08e` | The five 409 codes on Generate + request id as reference | — | ⬜ |
-| 3 | `a0006be0e` | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 39/39 (whole branch) | ⬜ |
+| 1 | `b48b8e519` ✅ committed | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
+| 2 | `71187d719` ✅ committed | The five 409 codes on Generate + request id as reference + one paused message on both steps + 7 UI tests | 37/37 | ✅ UI tests; browser steps with `test/flicks-gateway-409.js` |
+| 3 | staged, in review | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, "Open" removed | 46/46 (whole branch) | 🟡 Reviewing |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
@@ -173,9 +176,12 @@ Push only after Beno grants Write access and the review branch name and triggers
 - **Done:**
   - Change 1 reviewed and final: SIMULATED banner on all five screens (accepted by Vernon, 1:00 PM) and fail closed when the mode is unknown, with a proper blocked state on Generate. Commit `ff02e7216`, 24/24 tests.
   - Vernon (2:59 PM) confirmed the banner is delivered; no rebuild needed.
-  - Changes 2 (409) and 3 (media links) are committed locally and pass with the whole branch (39/39); browser review is next.
+  - Change 2 final: the five 409 codes on Generate. Found and fixed a bug (blocking message shown twice, then lost after Back). Added 7 UI tests that render the real screen in Chrome (37/37). Commit `71187d719`.
+  - Checked the backend: ivy-api returns all five 409 codes and has tests for each.
+  - Local test script `test/flicks-gateway-409.js` to trigger BUDGET_EXCEEDED and RECONCILIATION_REQUIRED in the browser (local DB / .env only, with undo).
+  - Change 3 (media links) loaded for review; whole branch 46/46.
 - **Not done / blocked:**
-  - Browser review of changes 2 and 3; Library before/after network count.
+  - Browser review of change 3; Library before/after network count.
   - Local simulated workflow recording with Pradeep (success, failure, slow, expired estimate, duplicate submit, permission denied, playback, Usage). Need from Pradeep: how to trigger failure and slow in simulated mode.
   - Push blocked until Beno grants Write access and trigger clearance.
 - **ETA for remaining:**
