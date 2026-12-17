@@ -26,7 +26,8 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked
 |---|---|---|---|
 | 1.1 | Fetch and run the console branch (ivy-app) | ✅ | Local branch `feature/Flicks-ByteDance-console-followups` (not pushed) |
 | 1.2 | Fetch and run the backend branch (ivy-api) in simulated mode | ✅ | Local branch `local/flicks-dev-test`, gateway migration run on the local DB only |
-| 1.3 | Console proxy strips `/api` to the backend (otherwise Library images break) | ✅ | |
+| 1.3 | Console proxy strips `/api` to the backend (otherwise Library images break) | ✅ | Frontend on 3200: `npm start -- --proxy-config ../test/flicks-proxy.json`. Without it every preview fails locally (links are `/api/ai-gateway/...`) |
+| 1.5 | Test data and helpers (local only, never committed) | ✅ | `test/flicks-library-seed.js` (24 copies), `test/flicks-real-media-seed.js` (10 real pictures + 3 playable 20 s MP4 clips with a clock), `test/flicks-gateway-ratelimit.js` (clear local rate-limit counters), `test/flicks-gateway-409.js`. All rows start `01SEED`, cost 0 |
 | 1.4 | My user id is in the generator role list (local only) | ✅ | Roles changed with `test/flicks-gateway-roles.js` |
 
 ## 2. Library network requests
@@ -37,8 +38,8 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 |---|---|---|---|
 | 2.1 | Measure **before**: API calls per Library page (DevTools → Network, filter `ai-gateway`) | ⬜ | Count: |
 | 2.2 | Same count on "Load more" | ⬜ | Count: |
-| 2.3 | Verify media (images/videos) lazy-load separately from metadata | ⬜ | |
-| 2.4 | Agree with Pradeep: list response returns authorised asset metadata (paginated) | ⬜ | |
+| 2.3 | Verify media (images/videos) lazy-load separately from metadata | ✅ | Change 3: a card's link is requested only when it scrolls into view; more `url` requests appear on scroll. Browser checked with 27+ results |
+| 2.4 | Agree with Pradeep: list response returns authorised asset metadata (paginated) | 🟡 | Pradeep built it locally (17 Dec 4:19 PM): one assets query per page + batch link route, 25–35 → 2 calls. Not pushed; Vernon wants it separate with label-isolation tests |
 | 2.5 | Measure **after** the backend change | ⬜ | Count: |
 | 2.6 | Save before/after network screenshots | ⬜ | |
 
@@ -68,12 +69,12 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | | Item | Status | Notes / evidence |
 |---|---|---|---|
-| 4.1 | Link refreshes automatically on expiry, **without a full page reload** | ⬜ | |
-| 4.2 | Video keeps its playback position after refresh | ⬜ | |
-| 4.3 | Retries are bounded (no retry loop) | ⬜ | |
-| 4.4 | Revoked access shows a safe "no access" state (no endless retry) | ⬜ | |
-| 4.5 | Token link is never shown, copied or logged in the UI | ⬜ | |
-| 4.6 | Implement what is missing (separate commit) | ⬜ | |
+| 4.1 | Link refreshes automatically on expiry, **without a full page reload** | ✅ | Renewed 1 min before expiry, swapped in place. Browser: new `url` request, no reload (checked with a temporary 2 min link, since removed) |
+| 4.2 | Video keeps its playback position after refresh | ✅ | **Bug found in browser and fixed:** the browser reports 0:00 while the new link loads, which overwrote the saved moment. Now ignored; new unit test fails on the old code |
+| 4.3 | Retries are bounded (no retry loop) | ✅ | At most 2 new links in a row, then "The preview could not be loaded." + Try again (no page reload). Library card keeps its shape ("Not loaded / Try again") |
+| 4.4 | Revoked access shows a safe "no access" state (no endless retry) | ✅ | 403/404 → "You no longer have access to this result.", never retried. Unit test only (cannot refuse one link in the browser) |
+| 4.5 | Token link is never shown, copied or logged in the UI | 🟡 | Not logged or copied by the new code. The existing "Open" button still shows it (F3, kept: not in scope) |
+| 4.6 | Implement what is missing (separate commit) | ✅ | Change 3 |
 
 ## 5. HTTP 409 handling (all five codes)
 
@@ -154,6 +155,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 | D4 | Unknown mode: **no banner on other screens**, Flick it! hidden, and **Generate only** shows a full-page state (icon, "Generation is unavailable", Try again / Back to Jobs) | Our choice (option C). The red "Mode unknown" banner was dropped as unclear wording; the plain red text was then replaced with the app's empty-state style |
 | D6 | No access is shown differently from "unavailable" (no Try again) | Retrying cannot fix a missing permission |
 | D8 | Blocking 409s (budget, reconciliation) disable the button and keep **one** message on both steps | Retrying cannot help; the user must see why the button is disabled even after Back |
+| D9 | Failed preview: short "Not loaded" + "Try again" text link inside the artwork slot | Keeps the card layout; recovery without a page reload |
 | D7 | **Styled per `UI_GUIDELINES.md`** (ivy-app): small component SCSS with tokens only and a 4px radius, Bootstrap utilities on the 8px grid, global `h2` / intro classes, **no inline styles** | The guideline says "No inline style, add a class" and "never hard-code a hex that has a variable". The console's existing empty states use inline styles and a 12px radius (legacy, not copied). `app-inline-status-message` was not used: it is a dismissible success toast, and the banner must stay |
 | D5 | No extra API call for the banner | The banner and Generate share one `/models` call, cached for one minute |
 
@@ -165,7 +167,7 @@ Approved candidate `4c7ed1811` is unchanged. Each change is a separate commit on
 |---|---|---|---|---|
 | 1 | `b48b8e519` ✅ committed | SIMULATED banner on all five screens + fail closed on unknown mode (full-page blocked state on Generate) | 24/24 | ✅ Banner (6 screenshots, accepted by Vernon) and unknown mode tested in browser. Navigation / direct-load check still to note |
 | 2 | `71187d719` ✅ committed | The five 409 codes on Generate + request id as reference + one paused message on both steps + 7 UI tests | 37/37 | ✅ UI tests; browser steps with `test/flicks-gateway-409.js` |
-| 3 | staged, in review | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, failed preview keeps the card shape | 46/46 (whole branch) | 🟡 Reviewing |
+| 3 | staged, ready to commit | Media link refresh without reload, video position kept, bounded retries, revoked access, Library lazy links, failed preview keeps the card shape | 47/47 (whole branch) | ✅ Browser: lazy links, failed state + Try again, video position after renewal |
 
 Push only after Beno grants Write access and the review branch name and triggers are cleared.
 
@@ -179,7 +181,9 @@ Push only after Beno grants Write access and the review branch name and triggers
   - Change 2 final: the five 409 codes on Generate. Found and fixed a bug (blocking message shown twice, then lost after Back). Added 7 UI tests that render the real screen in Chrome (37/37). Commit `71187d719`.
   - Checked the backend: ivy-api returns all five 409 codes and has tests for each.
   - Local test script `test/flicks-gateway-409.js` to trigger BUDGET_EXCEEDED and RECONCILIATION_REQUIRED in the browser (local DB / .env only, with undo).
-  - Change 3 (media links) loaded for review; whole branch 46/46.
+  - Change 3 final (media links): renewal without reload, video keeps its position, bounded retries, no-access state, Library lazy links. Found and fixed two issues in the browser: the failed state broke the card layout, and a renewed video jumped back to 0:00. Whole branch 47/47.
+  - Kept the existing "Open" button (not in Vernon's list; F3 noted).
+  - Local test data and helpers so the Library has real pictures and playable videos for the demo.
 - **Not done / blocked:**
   - Browser review of change 3; Library before/after network count.
   - Local simulated workflow recording with Pradeep (success, failure, slow, expired estimate, duplicate submit, permission denied, playback, Usage). Need from Pradeep: how to trigger failure and slow in simulated mode.
