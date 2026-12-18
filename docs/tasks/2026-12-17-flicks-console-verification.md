@@ -108,7 +108,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 |---|---|---|
 | 7.1 | Before/after network evidence (Library) | 🟡 After (lazy: 12 cards, 12 link requests) in `3-02`. The 1–2 call version needs Pradeep's batch change (held for Vernon's review) |
 | 7.2 | Test results (console + backend) | ✅ Console 51/51, type check clean. Backend 409 tests checked in ivy-api |
-| 7.3 | Short workflow recording | ⬜ Full simulated demo 18 Dec, 10:00 AM IST. Media-link recordings done (`3-08`, `3-09`) |
+| 7.3 | Short workflow recording | ✅ 18 Dec: captioned simulated end-to-end demo `6-01-demo-simulated-seedance-end-to-end-captioned.mp4`, posted in #flick. Media-link recordings `3-08`, `3-09` |
 | 7.4 | Screenshots per change | ✅ 22 screenshots + 2 recordings in `Pictures/Screenshots/Flicks-console-17Dec-evidence/`, named by change (`1-` banner, `2-` 409, `3-` media links, `5-` permissions), captions in `README.txt`. The clips in `3-05`–`3-09` are local test files, not generated output |
 
 ## 8. Coordination (design only, no implementation)
