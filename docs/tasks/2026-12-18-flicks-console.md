@@ -92,6 +92,7 @@ From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p
 | Use as input | Always "reference" | First frame for Runway |
 | No real-person faces | No note | Short note under the image picker |
 | Prompt for gen4-turbo | Always required | Waiting for Pradeep |
+| Provider name (grouping, labels) | Not in `GET /models` | Pradeep offered a `provider` field (12:43); asked for `provider` + `providerLabel`. Group the model list by provider; show it on Jobs and Job detail |
 
 **Earlier notes:**
 
