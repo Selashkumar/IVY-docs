@@ -27,17 +27,16 @@ Still needs approval: production deploys, real security or access changes, new s
 
 **Priority:** Flicks first. Brands Task 04 (Storyboard) starts once the open Flicks items below are done; it has its own page: [Brands – Storyboard](./2026-12-18-brands-storyboard.md).
 
-**Order:** 6 Library batch change → 7 Runway in the console → 3 browser check of the create buttons. 4 and 5 wait on others.
+**Order:** 5 Library batch change → 6 Runway in the console → 3 browser check of the create buttons. 4 (push) waits for Write access.
 
 | # | Task | Status |
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
-| 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
-| 5 | Push the console branch after Write access | ❌ Waiting for Write access |
-| 6 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
-| 7 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
+| 4 | Push the console branch after Write access | ❌ Waiting for Write access |
+| 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
+| 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
 
 ## 3. Permission matrix
 
