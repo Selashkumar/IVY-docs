@@ -32,6 +32,8 @@ Still needs approval: production deploys, real security or access changes, new s
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
 | 5 | Push the console branch after Write access | ❌ Waiting for Write access |
+| 7 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
+| 8 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
 | 6 | Brands Task 04: Storyboard page (new, 10:24 AM) | ⬜ Main focus from now, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md) |
 
 ## 3. Permission matrix
@@ -77,6 +79,21 @@ Example: test user TF (Creations View only) would see the console with their lab
 **New task, 18 Dec 10:24 AM:** Brands Task 04 Storyboard page, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md). Flicks items continue alongside.
 
 ## 4. Runway in the console
+
+From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p, 16:9/9:16/4:3/3:4/1:1, no audio, per-second pricing (gen4.5 12 credits/s, gen4-turbo 5 credits/s, $0.01/credit), first frame only, gen4-turbo needs a first frame (no text-only), no real-person face images.
+
+| Need | Console today | Change |
+|---|---|---|
+| Durations, resolution, ratios | From the server | None |
+| No audio | Checkbox already hidden by capabilities | None |
+| Per-second price | Server estimate in USD | Check only |
+| gen4-turbo first frame required | "Input images (optional)", Continue allowed | Block Continue without a first frame |
+| First frame only | All three roles offered | Roles from capabilities |
+| Use as input | Always "reference" | First frame for Runway |
+| No real-person faces | No note | Short note under the image picker |
+| Prompt for gen4-turbo | Always required | Waiting for Pradeep |
+
+**Earlier notes:**
 
 The console does not hard-code Seedance: the model list, durations, ratios and resolutions come from `GET /models` → `capabilities`. Runway models appear in Flick it! once Pradeep registers them. Small console changes may be needed:
 
