@@ -126,6 +126,7 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 4. Older backend without the change: `include` rejected (400) or ignored → old per-job calls; `/assets/urls` missing (404/405) → one link call per card. So the console works on both.
 5. Job detail is unchanged (one asset, one link).
 6. Tests: 10 new (batching, 50-id split, missing → no access, fallback, server error, Library page call counts). Console tests 61/61, type check OK.
+7. Cleanup refactor: one common `MediaLinksService` that each page (Library, Job detail) provides for itself. When the page closes, Angular cleans it up automatically: running link calls are cancelled, renewal timers stop, stored links, positions and retry counts are cleared, and a late answer changes nothing. The pages' own job calls also stop on close (`takeUntilDestroyed`). Repeated code removed: shared response types (`GatewayJobPage`, `GatewayLink`, `GatewayLinks`), one loading path in the Library, the "no access"/"not loaded" texts in one place. Job detail now also uses the one-call links. 4 more tests; console tests 65/65.
 
 **Still to do:** browser check against Pradeep's branch and count the requests in DevTools (Network, filter `ai-gateway`).
 
