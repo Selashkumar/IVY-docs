@@ -142,6 +142,23 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 **Approved by Vernon (4:59 PM)** as a routine additive API/UI change. Console renders the controls from `form`, keeps today's behaviour as fallback, Seedance and Runway first, normal Git/CI and local tests, no authorisation change, in parallel with live generation. Rule: an omitted limit means unknown/not advertised, never unlimited and never permission for an unsupported input, so the console offers only what `form` (or today's fields) says is supported. Next update: the working form or a short blocker.
 
+**Console side built (uncommitted), against Pradeep's `feature/Flicks-ByteDance-model-form` (`08d28f81c`).** New `model-form.ts` turns each model into what the form shows, from `capabilities.form` or, without it, today's fields (unchanged). Generate has no provider-specific code.
+
+| From `form` | On screen |
+|---|---|
+| `displayName`, `providerLabel` | "BytePlus: Seedance 2.5", "Runway Gen-4.5" (provider not repeated when the name already has it), grouped |
+| `prompt.maxLength` | Counter "/1000" for Runway; longer text blocks Continue |
+| `durations` (range or values), `defaults` | Duration list and starting values |
+| `modes` | gen4.5 without an image: 16:9 and 9:16 only; with a first frame: all five. A ratio no longer offered goes back to the default |
+| `images` per role, `required`, `max` | Role list, first frame required, reference limit |
+| `uploads` | Upload text, accepted types, file count and sizes, image side check (64 to 6000 px) |
+| `seed` | "Seed (optional)" only where supported (Runway); range checked; sent with the estimate |
+| `sizes`, `defaults.size` | Seedream size list, default 2K |
+
+Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), Seedream custom size (a new free-size control; presets only for now), negative prompt (not supported by any model). Fields `form` leaves out are not offered and show no limit.
+
+**Tests:** 14 new, using the exact `form` output of Pradeep's code for gen4.5, gen4-turbo, seedance-2.5 and seedream-5.5. Console tests 96/96, type check OK. Browser check against his branch still to do.
+
 ## End-of-day summary
 
 - **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
