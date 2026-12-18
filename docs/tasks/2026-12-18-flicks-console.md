@@ -28,7 +28,7 @@ Still needs approval: production deploys, real security or access changes, new s
 | # | Task | Status |
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
-| 2 | Simulated demo recording with Pradeep (planned 10:00 AM IST) | ⬜ Not recorded yet; setup checked and ready. Recording via the Claude desktop app with captions added afterwards (`test/flicks-caption-video.js`) |
+| 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
 | 3 | Browser check of the create-button change (`6508b8d94`), profiles `viewer` and `creator` | ⬜ |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
 | 5 | Push the console branch after Write access | ❌ Waiting for Write access |
@@ -88,6 +88,6 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 ## End-of-day summary
 
-- **Done:** permission matrix and proposed User Management mapping, posted in #flick (section 3).
+- **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
 - **Not done / blocked:**
 - **ETA for remaining:**
