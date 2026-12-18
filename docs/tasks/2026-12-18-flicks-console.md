@@ -35,8 +35,8 @@ Still needs approval: production deploys, real security or access changes, new s
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Push the console branch after Write access | ❌ Waiting for Write access |
-| 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | 🟡 Code done, browser check next (section 5) |
-| 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
+| 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ✅ Committed `e0b46fbf5`; browser checked against Pradeep's branch (2 calls per page) |
+| 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | 🟡 Console code done (section 4), uncommitted; provider grouping waits for Pradeep's field |
 
 ## 3. Permission matrix
 
@@ -84,14 +84,14 @@ From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p
 
 | Need | Console today | Change |
 |---|---|---|
-| Durations, resolution, ratios | From the server | None |
+| Durations, resolution, ratios | From the server | None (durations 2–10 from capabilities) |
 | No audio | Checkbox already hidden by capabilities | None |
-| Per-second price | Server estimate in USD | Check only |
-| gen4-turbo first frame required | "Input images (optional)", Continue allowed | Block Continue without a first frame |
-| First frame only | All three roles offered | Roles from capabilities |
-| Use as input | Always "reference" | First frame for Runway |
-| No real-person faces | No note | Short note under the image picker |
-| Prompt for gen4-turbo | Always required | Waiting for Pradeep |
+| Per-second price | Server estimate in USD | ✅ None needed: the branch adds per-second pricing to `/estimate` (gen4-turbo 5 s = 25 credits = USD 0.25) |
+| gen4-turbo first frame required | "Input images (optional)", Continue allowed | ✅ Title "first frame required", message, Continue blocked until a first frame is added; a new image starts as First frame |
+| First frame only | All three roles offered | ✅ Roles from `capabilities.inputs` for every model (Runway: First frame; Seedance: all three; Seedream: Reference). Switching model moves an image to a role the new model takes |
+| Use as input | Always "reference" | ✅ Reference where the model takes it, otherwise First frame (Runway), shown as "From your Library, as the first frame" |
+| No real-person faces | No note | ✅ Note when the server says `realPersonFaceInputs: false`. The current Seedance models say the same, so the note shows for them too |
+| Prompt for gen4-turbo | Always required | ✅ Stays required: the gateway's `validate.js` requires a prompt for every model (the Runway adapter alone would allow none) |
 | Provider name (grouping, labels) | Not in `GET /models` | Pradeep offered a `provider` field (12:43); asked for `provider` + `providerLabel`. Group the model list by provider; show it on Jobs and Job detail |
 
 **Earlier notes:**
@@ -104,6 +104,10 @@ The console does not hard-code Seedance: the model list, durations, ratios and r
 4. Estimate in USD with duration-based pricing.
 
 Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
+
+**Found in Pradeep's branch, to tell him:** gen4.5 text-only (no image) works only in 16:9 and 9:16 (`contract.js`), but `runway.json` lists five ratios. Text-only gen4.5 in 4:3, 3:4 or 1:1 would be refused at submit.
+
+**Tests:** 11 new (roles per model, first frame required, role change on model switch, Use as input role, faces note). Console tests 76/76, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
 
 ## 5. Library batch change
 
@@ -128,7 +132,7 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 6. Tests: 10 new (batching, 50-id split, missing → no access, fallback, server error, Library page call counts). Console tests 61/61, type check OK.
 7. Cleanup refactor: one common `MediaLinksService` that each page (Library, Job detail) provides for itself. When the page closes, Angular cleans it up automatically: running link calls are cancelled, renewal timers stop, stored links, positions and retry counts are cleared, and a late answer changes nothing. The pages' own job calls also stop on close (`takeUntilDestroyed`). Repeated code removed: shared response types (`GatewayJobPage`, `GatewayLink`, `GatewayLinks`), one loading path in the Library, the "no access"/"not loaded" texts in one place. Job detail now also uses the one-call links. 4 more tests; console tests 65/65.
 
-**Still to do:** browser check against Pradeep's branch and count the requests in DevTools (Network, filter `ai-gateway`).
+**Browser check:** done against Pradeep's branch. Old backend: 2 refused tries + 25 old calls (fallback works). New branch: 2 calls per page.
 
 ## End-of-day summary
 
@@ -138,5 +142,6 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
   - Runway in the console: waiting for Pradeep's capabilities and branch.
   - Push: waiting for Write access on ivy-app.
   - Permission mapping: waiting for Vernon/Pradeep to confirm.
-- **Library batch change:** console code done and tested (section 5); browser request count pending.
+- **Library batch change:** done, committed `e0b46fbf5`, browser checked.
+- **Runway in the console:** code done and tested (section 4), uncommitted; browser check and provider grouping pending.
 - **ETA for remaining:** Library batch browser check and Runway console changes first; Brands Storyboard after that.
