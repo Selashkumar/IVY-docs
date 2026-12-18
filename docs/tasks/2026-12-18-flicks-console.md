@@ -28,7 +28,7 @@ Still needs approval: production deploys, real security or access changes, new s
 | # | Task | Status |
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
-| 2 | Simulated demo recording with Pradeep, 10:00 AM IST | ⬜ |
+| 2 | Simulated demo recording with Pradeep (planned 10:00 AM IST) | ⬜ Not recorded yet; setup checked and ready. Recording via the Claude desktop app with captions added afterwards (`test/flicks-caption-video.js`) |
 | 3 | Browser check of the create-button change (`6508b8d94`), profiles `viewer` and `creator` | ⬜ |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
 | 5 | Push the console branch after Write access | ❌ Waiting for Write access |
@@ -72,6 +72,8 @@ Computed by running the backend's own permission code (`policy.js`, `owner.js`) 
 Plus: `GET /models` returns `canGenerate` and `canSeeUsage`, so the console shows buttons from the server's answer.
 
 Example: test user TF (Creations View only) would see the console with their labels' jobs, no create buttons and no Usage. Today TF gets "You do not have access".
+
+**New task, 18 Dec 10:24 AM:** Brands Task 04 Storyboard page, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md). Flicks items continue alongside.
 
 ## 4. Runway in the console
 
