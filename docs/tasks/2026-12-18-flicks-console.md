@@ -138,6 +138,8 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 **Browser check:** done against Pradeep's branch. Old backend: 2 refused tries + 25 old calls (fallback works). New branch: 2 calls per page.
 
+**Next: one `capabilities.form` block (agreed with Pradeep, 3:51 PM).** So new providers (Kling, WAN, Veo) need no console change, `/models` will send every setting the form needs in one uniform, additive block: `displayName`, `providerLabel`, `prompt {required, maxLength}`, `durations` (range or fixed values), `modes` (ratios and resolutions per text / first frame), `images` per role `{supported, required, max}`, `uploads`, `seed`, `negativePrompt`, `defaults`. Rule: published only if the backend enforces it; missing means "no limit shown". Fixes the gen4.5 text-only ratio gap and adds the Runway 1000-character prompt limit. I asked for: sizes for image models, a reference mode, `maxFiles` and `maxTotalBytes`, and kept `capabilities.audio`. Console side: one change once his branch is up.
+
 ## End-of-day summary
 
 - **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
@@ -147,5 +149,5 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
   - Push: waiting for Write access on ivy-app.
   - Permission mapping: waiting for Vernon/Pradeep to confirm.
 - **Library batch change:** done, committed `e0b46fbf5`, browser checked.
-- **Runway in the console:** code done and tested (section 4), uncommitted; browser check and provider grouping pending.
+- **Runway in the console:** done, browser checked on Pradeep's branch (simulated); provider names from the server. Next: the `capabilities.form` block once Pradeep's branch is up.
 - **ETA for remaining:** Library batch browser check and Runway console changes first; Brands Storyboard after that.
