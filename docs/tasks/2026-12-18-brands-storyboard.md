@@ -84,6 +84,8 @@ Vernon: don't wait for every page. Build against what exists and mark the integr
 
 ## 6. What exists today (step 1, read-only)
 
+**Branches (Alwin, engineers' group):** working branch `feature/brands-storyboard` in ivy-app and ivy-api, created from `brands/brands-campaign` (app `683524d28`, api `3f159843b`). Local only. Checked: the concept, media and Step 4 code is the same there as where these notes were read, so the findings below still hold.
+
 **Flow today:** brief (step1) → concepts (step2) → influencers (step3) → create videos (step4). There is no Storyboard step. Adding it after concepts renumbers the steps; step numbers are hard-coded in the campaign list (`campaignStep`, `routeFor`, capped at 4), each page's Continue and step bar, Step 4's back actions and the "Step N of" badges.
 
 **Can reuse**
