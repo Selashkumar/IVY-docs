@@ -92,7 +92,7 @@ From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p
 | Use as input | Always "reference" | ✅ Reference where the model takes it, otherwise First frame (Runway), shown as "From your Library, as the first frame" |
 | No real-person faces | No note | Not added: nobody asked for a note (removed as extra) |
 | Prompt for gen4-turbo | Always required | ✅ Stays required: the gateway's `validate.js` requires a prompt for every model (the Runway adapter alone would allow none) |
-| Provider name (grouping, labels) | Not in `GET /models` | Pradeep offered a `provider` field (12:43); asked for `provider` + `providerLabel`. Group the model list by provider; show it on Jobs and Job detail |
+| Provider name (grouping, labels) | Not in `GET /models` | ✅ `provider` added by Pradeep (`b7f6dfeb7`). Model list and Review step show "Runway: gen4.5", grouped. `providerLabel` used if added |
 
 **Earlier notes:**
 
@@ -107,9 +107,11 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 **Found in Pradeep's branch, to tell him:** gen4.5 text-only (no image) works only in 16:9 and 9:16 (`contract.js`), but `runway.json` lists five ratios. Text-only gen4.5 in 4:3, 3:4 or 1:1 would be refused at submit.
 
-**Browser check (combined local copy of Pradeep's ledger branch `c99205b3a` + Library branch `b62fded65`, simulated mode, gateway tests 583 passed):** found that two images could both be the first frame; the server refuses that, so the console now says so and keeps Continue disabled (also for two last frames).
+**Browser check (combined local copy of Pradeep's ledger branch `c99205b3a` + Library branch `b62fded65`, simulated mode, gateway tests 583 passed):** found that two images could both be the first frame; the server refuses that, so the console now says so and keeps Continue disabled. The same check covers all of the server's image role rules for video: one first and one last frame at most, a last frame needs a first frame, frames not mixed with references.
 
-**Tests:** 13 new (roles per model, first frame required, role change on model switch, Use as input role, one first/last frame). Console tests 78/78, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
+**Provider names (Vernon 1:59 PM, Pradeep's `provider` field):** the model list reads "Runway: gen4.5", "ByteDance: seedance-2.5", each provider's models together; the Review step shows the same. Uses `providerLabel` when the server sends it, else the console's own names (ByteDance, Runway), else the id with a capital letter; an older server without `provider` shows the plain model name. Not on Jobs and Job detail: they do not load the model list, and adding it would cost one more call per page.
+
+**Tests:** 17 new (roles per model, first frame required, role change on model switch, Use as input role, image role rules, provider names and grouping). Console tests 82/82, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
 
 ## 5. Library batch change
 
