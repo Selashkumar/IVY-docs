@@ -88,9 +88,9 @@ From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p
 | No audio | Checkbox already hidden by capabilities | None |
 | Per-second price | Server estimate in USD | ✅ None needed: the branch adds per-second pricing to `/estimate` (gen4-turbo 5 s = 25 credits = USD 0.25) |
 | gen4-turbo first frame required | "Input images (optional)", Continue allowed | ✅ Title "first frame required", message, Continue blocked until a first frame is added; a new image starts as First frame |
-| First frame only | All three roles offered | ✅ Roles from `capabilities.inputs` for every model (Runway: First frame; Seedance: all three; Seedream: Reference). Switching model moves an image to a role the new model takes |
+| First frame only | All three roles offered | ✅ Video models: roles from `capabilities.inputs` (Runway: First frame; Seedance: all three). Image models unchanged (all three). Switching model moves an image to a role the new model takes |
 | Use as input | Always "reference" | ✅ Reference where the model takes it, otherwise First frame (Runway), shown as "From your Library, as the first frame" |
-| No real-person faces | No note | ✅ Note when the server says `realPersonFaceInputs: false`. The current Seedance models say the same, so the note shows for them too |
+| No real-person faces | No note | Not added: nobody asked for a note (removed as extra) |
 | Prompt for gen4-turbo | Always required | ✅ Stays required: the gateway's `validate.js` requires a prompt for every model (the Runway adapter alone would allow none) |
 | Provider name (grouping, labels) | Not in `GET /models` | Pradeep offered a `provider` field (12:43); asked for `provider` + `providerLabel`. Group the model list by provider; show it on Jobs and Job detail |
 
@@ -107,7 +107,7 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 **Found in Pradeep's branch, to tell him:** gen4.5 text-only (no image) works only in 16:9 and 9:16 (`contract.js`), but `runway.json` lists five ratios. Text-only gen4.5 in 4:3, 3:4 or 1:1 would be refused at submit.
 
-**Tests:** 11 new (roles per model, first frame required, role change on model switch, Use as input role, faces note). Console tests 76/76, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
+**Tests:** 10 new (roles per model, first frame required, role change on model switch, Use as input role). Console tests 75/75, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
 
 ## 5. Library batch change
 
