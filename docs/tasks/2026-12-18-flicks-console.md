@@ -163,6 +163,16 @@ Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), 
 
 **Dynamic vs static check (asked 18 Dec):** with `form`, all model data comes from the server. Still in the console: on-screen wording, the 30-option cap on durations, the mode rule (agreed contract), and the image role combination rules (one first/last frame, last needs first, frames not mixed with references), which copy the server's `validate.js` because `form` does not publish them yet. Fixed: an upload limit `form` leaves out is no longer filled with the console's old numbers; it is not shown and not checked (the server still checks). Asked Pradeep to publish the combination rules. Console tests 97/97.
 
+**Clean-up on this change (standing rule from 18 Dec: every change gets optimised, de-duplicated and cleaned up on close):**
+
+1. Generate stops everything when the page closes: the model-change listener, the model list, the job prefill and the estimate are cancelled (`takeUntilDestroyed`); uploaded image data, the estimate and the cached model form are cleared.
+2. A Submit is deliberately not cancelled: cutting a create request off halfway would leave it unclear whether a job was made. It finishes, and after close it navigates nowhere.
+3. Estimate and Submit share one error path instead of two copies; the image role list is read without building the whole request on every check.
+4. Removed helpers nothing uses any more (`needsFirstFrame`, `modelLabel`, `providerName`, replaced by `model-form.ts`).
+5. The two Generate test files share one setup (`generate.test-kit.ts`, test-only, not in the app bundle).
+
+Console tests 99/99, type check OK.
+
 **Found for Pradeep:** merging the model-form and Library branches conflicts in two places, `http/handlers.js` (the `require('./inputs')` line) and `http/inputs.js` (`module.exports`). Both are additive: keep both sides (`parseAssetIds`, `MAX_ASSET_IDS`, `DEFAULTS`, `MIMES`, `buildForm`).
 
 ## End-of-day summary
