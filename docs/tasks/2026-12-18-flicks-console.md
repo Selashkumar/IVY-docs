@@ -58,12 +58,20 @@ Computed by running the backend's own permission code (`policy.js`, `owner.js`) 
 3. A view-only user with any gateway role sees only their own jobs, unlike Music (all jobs of their labels).
 4. The Usage link shows for everyone; the server allows it only for labelAdmin and gatewayAdmin.
 
-**Proposed User Management mapping (for review only, not implemented):**
-1. Creations View → gateway viewer, seeing their labels' jobs like Music.
-2. Creations Create → generator.
-3. Creations Approve → labelAdmin (label jobs + Usage).
-4. gatewayAdmin stays in the backend config (small admin group).
-5. `GET /models` returns `canGenerate` and `canSeeUsage`, so the console shows buttons by the server's answer.
+**Proposed mapping to the User Management switches (for review only, not implemented).** Creations has five switches: Create, View, Edit/Review, Approve, Delete.
+
+| Switch | Flicks today | Proposed |
+|---|---|---|
+| Creations View | Ignored (access only from the `.env` role list) | Gateway viewer: console + their labels' jobs, like Music |
+| Creations Create | Shows/hides the create buttons only; server checks generator | Generator: Flick it!, estimate, submit, Use as input, Same settings again |
+| Creations Edit/Review | Not used | Not used now (later: "needs review" jobs) |
+| Creations Approve | Not used | labelAdmin: Usage for their labels (alternative: Insights View; Vernon to decide) |
+| Creations Delete | Not used | Not used (jobs cannot be deleted) |
+| (no switch) | gatewayAdmin in `.env` | Stays in the backend config |
+
+Plus: `GET /models` returns `canGenerate` and `canSeeUsage`, so the console shows buttons from the server's answer.
+
+Example: test user TF (Creations View only) would see the console with their labels' jobs, no create buttons and no Usage. Today TF gets "You do not have access".
 
 ## 4. Runway in the console
 
