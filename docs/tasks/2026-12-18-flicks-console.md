@@ -36,7 +36,8 @@ Still needs approval: production deploys, real security or access changes, new s
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Push the console branch after Write access | ❌ Waiting for Write access |
 | 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ✅ Committed `e0b46fbf5`; browser checked against Pradeep's branch (2 calls per page) |
-| 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | 🟡 Console code done (section 4), uncommitted; provider grouping waits for Pradeep's field |
+| 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ✅ Committed `748bec75e`; browser checked on Pradeep's branch (simulated) |
+| 7 | **capabilities.form** (proposed by me, Pradeep 3:51 PM, approved by Vernon 4:59 PM): Generate built from the server's form block | ✅ Committed `34bc798ef` and `be3f2deff`; browser checked against `08d28f81c` (simulated). Waiting for Pradeep to publish the two image combination rules |
 
 ## 3. Permission matrix
 
@@ -183,12 +184,18 @@ Console tests 99/99, type check OK.
 
 ## End-of-day summary
 
-- **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
+- **Done today:**
+  1. Permission matrix and proposed User Management mapping, posted in #flick (section 3).
+  2. Simulated end-to-end demo recording with captions, posted in #flick.
+  3. Library batch change: 2 calls per page instead of about 25, with a common media-link service that cleans up on close (`e0b46fbf5`).
+  4. Runway in the console: first frame rule, image roles, provider names, image role rules (`748bec75e`).
+  5. capabilities.form: Generate built from the server for every provider, Runway and Seedance first (`34bc798ef`, `be3f2deff`), with clean-up on close and less repeated code.
+  6. All browser checks done against Pradeep's branches in simulated mode, no paid calls. Console tests 101/101.
 - **Not done / blocked:**
-  - Failed and slow job not in the demo: waiting for Pradeep's simulated trigger.
-  - Runway in the console: waiting for Pradeep's capabilities and branch.
-  - Push: waiting for Write access on ivy-app.
-  - Permission mapping: waiting for Vernon/Pradeep to confirm.
-- **Library batch change:** done, committed `e0b46fbf5`, browser checked.
-- **Runway in the console:** done, browser checked on Pradeep's branch (simulated); provider names from the server. Next: the `capabilities.form` block once Pradeep's branch is up.
-- **ETA for remaining:** Library batch browser check and Runway console changes first; Brands Storyboard after that.
+  1. Task 3: create-button screenshots in User Management (6 screenshots, 4-01 to 4-06). Mine to do next.
+  2. Push: waiting for Write access on ivy-app (Beno).
+  3. Image combination rules in `form`: waiting for Pradeep.
+  4. Permission mapping: waiting for Vernon/Pradeep to confirm.
+  5. Failed and slow job in the demo: waiting for Pradeep's simulated trigger.
+  6. Real Runway clips and costs: Pradeep, after Vernon's ledger and bucket decision.
+- **Next:** task 3, then Brands Task 04 (Storyboard).
