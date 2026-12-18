@@ -27,7 +27,7 @@ Still needs approval: production deploys, real security or access changes, new s
 
 | # | Task | Status |
 |---|---|---|
-| 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done, see section 3 |
+| 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
 | 2 | Simulated demo recording with Pradeep, 10:00 AM IST | ⬜ |
 | 3 | Browser check of the create-button change (`6508b8d94`), profiles `viewer` and `creator` | ⬜ |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
@@ -86,6 +86,6 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 ## End-of-day summary
 
-- **Done:** permission matrix (section 3).
+- **Done:** permission matrix and proposed User Management mapping, posted in #flick (section 3).
 - **Not done / blocked:**
 - **ETA for remaining:**
