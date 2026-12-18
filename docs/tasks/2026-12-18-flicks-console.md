@@ -157,7 +157,7 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), Seedream custom size (a new free-size control; presets only for now), negative prompt (not supported by any model). Fields `form` leaves out are not offered and show no limit.
 
-**Tests:** 14 new, using the exact `form` output of Pradeep's code for gen4.5, gen4-turbo, seedance-2.5 and seedream-5.5. Console tests 96/96, type check OK. Browser check against his branch still to do.
+**Tests:** 14 new, using the exact `form` output of Pradeep's code for gen4.5, gen4-turbo, seedance-2.5 and seedream-5.5. Console tests 96/96, type check OK. Browser check done (see below).
 
 **Browser check setup:** local copy only of `feature/Flicks-ByteDance-model-form` (`08d28f81c`) combined with the Library branch (`b62fded65`), simulated mode, Runway live off, no paid calls. Pradeep's gateway tests on the combined copy: 610 passed, 0 failed.
 
@@ -172,6 +172,8 @@ Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), 
 5. The two Generate test files share one setup (`generate.test-kit.ts`, test-only, not in the app bundle).
 
 Console tests 99/99, type check OK.
+
+**Browser check:** done by me against the combined local copy (simulated, no paid calls): names, ratios per mode, prompt limit, seed, roles, sizes and Library all as expected. Temporary backend stopped and removed; my own ivy-api untouched. Ready to commit (7 files, `environment.ts` stays out).
 
 **Found for Pradeep:** merging the model-form and Library branches conflicts in two places, `http/handlers.js` (the `require('./inputs')` line) and `http/inputs.js` (`module.exports`). Both are additive: keep both sides (`parseAssetIds`, `MAX_ASSET_IDS`, `DEFAULTS`, `MIMES`, `buildForm`).
 
