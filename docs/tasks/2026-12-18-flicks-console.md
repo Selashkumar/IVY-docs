@@ -23,7 +23,11 @@ Still needs approval: production deploys, real security or access changes, new s
 
 **Priority:** real video generation demos, in this order: Seedance, Runway, Kling, WAN, Google Veo. Runway API key created by Vernon in Secret Manager; server-side only, never in the console.
 
-## 2. Today's tasks
+## 2. Today's tasks (Flicks)
+
+**Priority:** Flicks first. Brands Task 04 (Storyboard) starts once the open Flicks items below are done; it has its own page: [Brands – Storyboard](./2026-12-18-brands-storyboard.md).
+
+**Order:** 6 Library batch change → 7 Runway in the console → 3 browser check of the create buttons. 4 and 5 wait on others.
 
 | # | Task | Status |
 |---|---|---|
@@ -32,9 +36,8 @@ Still needs approval: production deploys, real security or access changes, new s
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
 | 5 | Push the console branch after Write access | ❌ Waiting for Write access |
-| 7 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
-| 8 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
-| 6 | Brands Task 04: Storyboard page (new, 10:24 AM) | ⬜ Main focus from now, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md) |
+| 6 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
+| 7 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
 
 ## 3. Permission matrix
 
@@ -76,8 +79,6 @@ Plus: `GET /models` returns `canGenerate` and `canSeeUsage`, so the console show
 
 Example: test user TF (Creations View only) would see the console with their labels' jobs, no create buttons and no Usage. Today TF gets "You do not have access".
 
-**New task, 18 Dec 10:24 AM:** Brands Task 04 Storyboard page, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md). Flicks items continue alongside.
-
 ## 4. Runway in the console
 
 From `registry/models/runway.json` on Pradeep's branch: durations 2–10 s, 720p, 16:9/9:16/4:3/3:4/1:1, no audio, per-second pricing (gen4.5 12 credits/s, gen4-turbo 5 credits/s, $0.01/credit), first frame only, gen4-turbo needs a first frame (no text-only), no real-person face images.
@@ -112,4 +113,4 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
   - Runway in the console: waiting for Pradeep's capabilities and branch.
   - Push: waiting for Write access on ivy-app.
   - Permission mapping: waiting for Vernon/Pradeep to confirm.
-- **ETA for remaining:** Storyboard (Brands Task 04) is the main focus from now; Flicks items as their dependencies arrive.
+- **ETA for remaining:** Library batch change and Runway console changes first; Brands Storyboard after that.

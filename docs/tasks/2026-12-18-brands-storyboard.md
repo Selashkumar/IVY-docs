@@ -6,6 +6,8 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Assigned:** 18 Dec 2026, 10:24 AM, by Vernon (Brands Slack) · **Area:** IVY Amplify → Brands → Concepts stage · **Repos:** ivy-app (page), ivy-api (concept/scene APIs)
 
+**Status:** ⏸ Not started. Starts after the open Flicks items (Library batch change, Runway in the console); see [Flicks console 18 Dec](./2026-12-18-flicks-console.md).
+
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked
 
 ## 1. What it is
