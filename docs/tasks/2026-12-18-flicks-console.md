@@ -161,6 +161,8 @@ Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), 
 
 **Browser check setup:** local copy only of `feature/Flicks-ByteDance-model-form` (`08d28f81c`) combined with the Library branch (`b62fded65`), simulated mode, Runway live off, no paid calls. Pradeep's gateway tests on the combined copy: 610 passed, 0 failed.
 
+**Dynamic vs static check (asked 18 Dec):** with `form`, all model data comes from the server. Still in the console: on-screen wording, the 30-option cap on durations, the mode rule (agreed contract), and the image role combination rules (one first/last frame, last needs first, frames not mixed with references), which copy the server's `validate.js` because `form` does not publish them yet. Fixed: an upload limit `form` leaves out is no longer filled with the console's old numbers; it is not shown and not checked (the server still checks). Asked Pradeep to publish the combination rules. Console tests 97/97.
+
 **Found for Pradeep:** merging the model-form and Library branches conflicts in two places, `http/handlers.js` (the `require('./inputs')` line) and `http/inputs.js` (`module.exports`). Both are additive: keep both sides (`parseAssetIds`, `MAX_ASSET_IDS`, `DEFAULTS`, `MIMES`, `buildForm`).
 
 ## End-of-day summary
