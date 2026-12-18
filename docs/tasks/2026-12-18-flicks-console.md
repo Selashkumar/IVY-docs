@@ -175,6 +175,8 @@ Console tests 99/99, type check OK.
 
 **Browser check:** done by me against the combined local copy (simulated, no paid calls): names, ratios per mode, prompt limit, seed, roles, sizes and Library all as expected. Temporary backend stopped and removed; my own ivy-api untouched. Ready to commit (7 files, `environment.ts` stays out).
 
+**Pradeep's confirmation (5:11 PM) checked point by point:** sizes and default size, modes only where they differ, upload limits (sides are side lengths), uploads capped at `uploads.maxFiles` while `images.reference.max` can be higher, prompt 4000/1000, seed only where `supported: true`, negative prompt never shown, omitted means unknown. All matched. One gap fixed: he asked to render from `supported`, `required` and `max` for every role; the console used `required` only for the first frame and `max` only for references. Now every role's `required` (missing role blocks Continue, named in the title and message) and `max` come from `form`; without `form`, today's rules stay. Still in the console until published: a last frame needs a first frame, frames not mixed with references. Role names now live in one place. Console tests 101/101.
+
 **Found for Pradeep:** merging the model-form and Library branches conflicts in two places, `http/handlers.js` (the `require('./inputs')` line) and `http/inputs.js` (`module.exports`). Both are additive: keep both sides (`parseAssetIds`, `MAX_ASSET_IDS`, `DEFAULTS`, `MIMES`, `buildForm`).
 
 ## End-of-day summary
