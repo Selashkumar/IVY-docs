@@ -33,11 +33,20 @@ Still needs approval: production deploys, real security or access changes, new s
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
-| 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
+| 3 | Browser check of the create-button change (`6508b8d94`) | ⏸ Tried with the UI-created test user TF (Creations View, Create, Approve, Delete all on): Jobs and Library say "You do not have access", so the buttons are never reached. Cause: the gateway reads roles only from the `.env` list (TF has none; SK has generator and gatewayAdmin) and ignores User Management (finding F5). Vernon, 16 Dec: "generation requires explicit authorised Generator capability, not admin status alone". Asked Vernon in #flick which way to go (see section 3a). Waiting for his answer |
 | 4 | Push the console branch after Write access | ❌ Waiting for Write access |
 | 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ✅ Committed `e0b46fbf5`; browser checked against Pradeep's branch (2 calls per page) |
 | 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ✅ Committed `748bec75e`; browser checked on Pradeep's branch (simulated) |
 | 7 | **capabilities.form** (proposed by me, Pradeep 3:51 PM, approved by Vernon 4:59 PM): Generate built from the server's form block | ✅ Committed `34bc798ef` and `be3f2deff`; browser checked against `08d28f81c` (simulated). Waiting for Pradeep to publish the two image combination rules |
+
+## 3a. Question to Vernon: where is the Generate permission switched on
+
+A user created in User Management with Creations View, Create, Approve and Delete all on still gets no Flick it! button and "You do not have access", because Generate is set only in the backend role list and the User Management page has no toggle for it. Posted in #flick:
+
+1. Add a new "Generate" toggle in User Management. Flick it! and generation only when it is on.
+2. Use the existing Creations "Create" as the Generate permission, and remove the separate generate access in the backend role list.
+
+Rules already set by Vernon: generation needs an explicit Generator permission, not admin status alone (16 Dec); keep the current backend checks, no `.env` role additions, no authorisation change until decided (17 Dec 8:00 PM, 18 Dec 4:59 PM). Nothing changed until he answers.
 
 ## 3. Permission matrix
 
@@ -192,10 +201,10 @@ Console tests 99/99, type check OK.
   5. capabilities.form: Generate built from the server for every provider, Runway and Seedance first (`34bc798ef`, `be3f2deff`), with clean-up on close and less repeated code.
   6. All browser checks done against Pradeep's branches in simulated mode, no paid calls. Console tests 101/101.
 - **Not done / blocked:**
-  1. Task 3: create-button screenshots in User Management (6 screenshots, 4-01 to 4-06). Mine to do next.
+  1. Task 3: blocked. A UI-created user cannot reach Flicks at all; asked Vernon whether Generate gets its own User Management toggle or uses Creations Create (section 3a).
   2. Push: waiting for Write access on ivy-app (Beno).
   3. Image combination rules in `form`: waiting for Pradeep.
   4. Permission mapping: waiting for Vernon/Pradeep to confirm.
   5. Failed and slow job in the demo: waiting for Pradeep's simulated trigger.
   6. Real Runway clips and costs: Pradeep, after Vernon's ledger and bucket decision.
-- **Next:** task 3, then Brands Task 04 (Storyboard).
+- **Next:** Brands Task 04 (Storyboard). Task 3 after Vernon answers.
