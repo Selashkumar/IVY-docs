@@ -29,9 +29,10 @@ Still needs approval: production deploys, real security or access changes, new s
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
-| 3 | Browser check of the create-button change (`6508b8d94`), profiles `viewer` and `creator` | ⬜ |
+| 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Runway models and settings in the console, with Pradeep | ⬜ Waiting for Pradeep's capabilities |
 | 5 | Push the console branch after Write access | ❌ Waiting for Write access |
+| 6 | Brands Task 04: Storyboard page (new, 10:24 AM) | ⬜ Main focus from now, see [Brands – Storyboard](./2026-12-18-brands-storyboard.md) |
 
 ## 3. Permission matrix
 
