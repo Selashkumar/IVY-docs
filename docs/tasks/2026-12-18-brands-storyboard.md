@@ -23,6 +23,8 @@ Flow: campaign → Creative Concepts → **Storyboard** (edit idea, voice, music
 
 ## 2. Figma screens
 
+❌ **No access to the Figma file yet.** Asked in the 18 Dec work update; needed before building the layout.
+
 File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Follow layout, typography, spacing, component styling and interaction states.
 
 | Screen | Node |
