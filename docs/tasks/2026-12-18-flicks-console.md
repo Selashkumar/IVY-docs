@@ -35,7 +35,7 @@ Still needs approval: production deploys, real security or access changes, new s
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
 | 3 | Browser check of the create-button change (`6508b8d94`) | ⬜ Use User Management: switch Creations → Create off on my own user, re-login, check Flick it!, Use as input and Same settings again are hidden; switch back on. Not the `flicks-act-as.js` profiles, which also change `.env` gateway roles (Vernon: no `.env` role changes) |
 | 4 | Push the console branch after Write access | ❌ Waiting for Write access |
-| 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ⬜ Next |
+| 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | 🟡 Code done, browser check next (section 5) |
 | 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ⬜ Questions sent to Pradeep (prompt for gen4-turbo, estimate) |
 
 ## 3. Permission matrix
@@ -105,6 +105,30 @@ The console does not hard-code Seedance: the model list, durations, ratios and r
 
 Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
+## 5. Library batch change
+
+**Backend check (Pradeep's branch `b62fded65`, in a separate local copy, not my running backend):**
+
+1. Pradeep's gateway tests: 18 suites, 489/489 passed.
+2. Real local database check (`test/flicks-library-metadata-dbcheck.js`, temporary rows deleted afterwards): 14/14 passed. One query for all jobs' assets; owner sees only own; label admin sees own + same label, not another label; scope sees all; unknown ids return nothing; link lookup is 2 queries.
+
+**Console change (uncommitted, ivy-app):**
+
+| | Before | After |
+|---|---|---|
+| Load one Library page (12 jobs) | 1 list + 12 detail calls | 1 call: `GET /jobs?include=assets` |
+| Media links for cards in view | 1 `GET /assets/:id/url` per card (about 12) | 1 `POST /assets/urls` for up to 50 cards |
+| **Total per page** | **about 25** | **2** |
+
+1. Cards that come into view together, and links that expire together, share one call (25 ms window, max 50 ids).
+2. An asset in `missing` is shown as "no access", exactly like a 403/404 today. No retry.
+3. Kept: lazy loading, renewal before expiry, video position, bounded retries.
+4. Older backend without the change: `include` rejected (400) or ignored → old per-job calls; `/assets/urls` missing (404/405) → one link call per card. So the console works on both.
+5. Job detail is unchanged (one asset, one link).
+6. Tests: 10 new (batching, 50-id split, missing → no access, fallback, server error, Library page call counts). Console tests 61/61, type check OK.
+
+**Still to do:** browser check against Pradeep's branch and count the requests in DevTools (Network, filter `ai-gateway`).
+
 ## End-of-day summary
 
 - **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
@@ -113,4 +137,5 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
   - Runway in the console: waiting for Pradeep's capabilities and branch.
   - Push: waiting for Write access on ivy-app.
   - Permission mapping: waiting for Vernon/Pradeep to confirm.
-- **ETA for remaining:** Library batch change and Runway console changes first; Brands Storyboard after that.
+- **Library batch change:** console code done and tested (section 5); browser request count pending.
+- **ETA for remaining:** Library batch browser check and Runway console changes first; Brands Storyboard after that.
