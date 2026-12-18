@@ -107,7 +107,9 @@ Asked Pradeep for the exact capabilities of gen4.5 and gen4_turbo.
 
 **Found in Pradeep's branch, to tell him:** gen4.5 text-only (no image) works only in 16:9 and 9:16 (`contract.js`), but `runway.json` lists five ratios. Text-only gen4.5 in 4:3, 3:4 or 1:1 would be refused at submit.
 
-**Tests:** 10 new (roles per model, first frame required, role change on model switch, Use as input role). Console tests 75/75, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
+**Browser check (combined local copy of Pradeep's ledger branch `c99205b3a` + Library branch `b62fded65`, simulated mode, gateway tests 583 passed):** found that two images could both be the first frame; the server refuses that, so the console now says so and keeps Continue disabled (also for two last frames).
+
+**Tests:** 13 new (roles per model, first frame required, role change on model switch, Use as input role, one first/last frame). Console tests 78/78, type check OK. Browser check needs the backend on the Runway branch (Runway models are listed only in simulated mode or with Runway enabled).
 
 ## 5. Library batch change
 
