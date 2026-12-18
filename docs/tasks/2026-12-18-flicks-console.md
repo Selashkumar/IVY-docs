@@ -159,6 +159,10 @@ Left out, on purpose: Seedance "auto" duration (the server cannot estimate it), 
 
 **Tests:** 14 new, using the exact `form` output of Pradeep's code for gen4.5, gen4-turbo, seedance-2.5 and seedream-5.5. Console tests 96/96, type check OK. Browser check against his branch still to do.
 
+**Browser check setup:** local copy only of `feature/Flicks-ByteDance-model-form` (`08d28f81c`) combined with the Library branch (`b62fded65`), simulated mode, Runway live off, no paid calls. Pradeep's gateway tests on the combined copy: 610 passed, 0 failed.
+
+**Found for Pradeep:** merging the model-form and Library branches conflicts in two places, `http/handlers.js` (the `require('./inputs')` line) and `http/inputs.js` (`module.exports`). Both are additive: keep both sides (`parseAssetIds`, `MAX_ASSET_IDS`, `DEFAULTS`, `MIMES`, `buildForm`).
+
 ## End-of-day summary
 
 - **Done:** simulated end-to-end demo recording with captions; permission matrix and proposed User Management mapping, posted in #flick (section 3).
