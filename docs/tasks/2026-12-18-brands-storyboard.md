@@ -1005,6 +1005,19 @@ Contents: main page (tasks 3–4), performance pass (15), Figma match (19), Musi
 6. Edit, Done without changes: closes.
 7. Two tabs: save the scene in one, then in the other: the 409 message, edits stay.
 
+## 24. Task 6 fixes after the browser check (21 Dec)
+
+The user checked task 6 in the browser against Figma.
+
+| Found | Fix |
+|---|---|
+| Edit fields looked different from Figma (floating labels inside the fields) | Idea: boxed fields with small labels above (Figma 02). Scene: fields read as the scene's text and become a box when pointed at or clicked (Figma 03). Look copied from Flick's dark-page field (`.fl-scene-well`): `$slate-500` box, 8px radius, `$sparkle-500` border on focus; error border `$error-600` as Step 3. The shared floating-label fields are no longer used here |
+| Title did not save on clicking outside | The shared field's trim step held the value until after the blur, so nothing had changed yet when the blur arrived. Plain inputs now; a test types and blurs a real input |
+| Could not find Length | Moved into the scene's line, "Scene 2 · 5s ⌄", as in Figma; a test changes it there |
+| A new length was not saved (found by the new test) | The change flag was updated after the length's own event; it is now worked out again before every save and Done |
+
+143/143 tests, build check passes.
+
 ## End-of-day summary
 
 **18 Dec**
