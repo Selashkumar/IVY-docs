@@ -8,7 +8,7 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Branch:** `feature/brands-storyboard` in ivy-app and ivy-api, from `brands/brands-campaign` (Alwin, engineers' group). Local only.
 
-**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6), page shell built too early (section 9, on hold); **existing UI analysed and task order written (section 10)**. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
+**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6), page shell built too early (section 9, on hold); **existing UI analysed and task order written (section 10)**; **build approach agreed: separate new code, replace old code only at the end (section 11)**. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
 
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 depends on another engineer
 
@@ -556,7 +556,7 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 
 ## 9. Page shell (step 6, 21 Dec) – on hold
 
-> Built before checking what the team had already built. Not committed. Keep, change or drop it after section 10 is agreed with the team.
+> Built before checking what the team had already built. Not committed: **stashed** in ivy-app as "brands-storyboard page shell (on hold, 21 Dec)". It edited shared files (`routes.ts`, `brand-concepts.model.ts`, `brand-concepts.service.ts`), which section 11 does not allow; if reused, those parts move into the Storyboard's own files.
 
 Branch `feature/brands-storyboard` in ivy-app (from `brands/brands-campaign`). No ivy-api change: the page reads the existing `GET /brands/campaigns/:id/concepts/selected`.
 
@@ -643,7 +643,51 @@ The team says most of the UI is already built. Checked every ivy-app and ivy-api
 | 11 | Approve and hand off via the workflow's next step | Santhosh | 🔗 |
 | 12 | Tests, screenshots to Vernon, delivery | Me | ⬜ |
 
-Gap list: next, after task 1 is answered.
+Gap list: next, after task 1 is answered. **Order updated by section 11.**
+
+## 11. Build approach (agreed 21 Dec)
+
+The other developers already have code in the Brands pages. Changing it now would cause merge conflicts with their branches. So:
+
+**While building**
+
+1. **Own branch:** all Storyboard work stays on `feature/brands-storyboard` (ivy-app and ivy-api), created from `brands/brands-campaign`. Not pushed to any shared branch, so it does not affect other developers.
+2. **Separate new code:** the Storyboard is a new step with its **own components, service and model files** in its own folder (ivy-app `users/brands/brand-storyboard/`). Nothing in Step 2, Step 3, Step 4, the shared Brands services/models or other developers' files is edited.
+3. **Use, don't change:** existing services and components (concept APIs, Flick stills, jingle, step bar, form fields, loaders) are **called or imported as they are**. If a call is missing (for example `GET /concepts/selected`), it goes into the Storyboard's own service, not into the shared one.
+4. **Smallest possible touch points:** only what can't be avoided (registering the route). Every touch point is listed in the table below so it is easy to check at merge time.
+5. **Backend:** same rule in ivy-api: new Storyboard code in its own files; existing concept/media code only called. Data changes needed from Pradeepraj (scene ids etc.) are agreed with him, not made in his files.
+
+**At the end, when everything is implemented**
+
+1. Merge the other developers' latest work (`brands/brands-campaign`, Santhosh's `brands/new-campaign`, Pradeepraj's concept work and the rest) **into our branch**.
+2. Resolve conflicts there, on our branch.
+3. **Remove the existing code** that the Storyboard replaces and **switch to the new code** (for example Step 2's links to the Storyboard, the step bar's next step, duplicated preview/edit parts).
+4. Run all tests, check in the browser, then open the PR in the normal process.
+
+**Touch points in existing files (kept to a minimum)**
+
+| File | Change | Why |
+|---|---|---|
+| (none yet) | | |
+
+**Old code to remove or replace at the end (filled in as we go)**
+
+| Existing code | Replaced by | Owner to inform |
+|---|---|---|
+| (none yet) | | |
+
+**Task order with this approach**
+
+| # | Task | Status |
+|---|---|---|
+| 1 | Check the old UI (Step 2, Flick review scenes, Sparkle video scenes) and decide what the Storyboard reuses as is | 🟡 user checking |
+| 2 | Gap list: Figma + written task vs what exists | ⬜ |
+| 3 | Storyboard folder with its own service and model (reads existing APIs only) | ⬜ |
+| 4 | Page and sections as separate components: idea, voiceover, music, scenes, scene row, footer | ⬜ |
+| 5 | Scene edit, add/remove, still preview, per-scene stills (existing calls) | ⬜ |
+| 6 | Reorder, approved version, voice/music pickers, credits, hand-off (with Pradeepraj, Vigneshwaran, Hemanth, Santhosh) | 🔗 |
+| 7 | Tests and screenshots to Vernon during the work | ⬜ |
+| 8 | **Last:** merge others into our branch, remove/replace old code, final tests, PR | ⬜ |
 
 ## End-of-day summary
 
@@ -656,4 +700,5 @@ Gap list: next, after task 1 is answered.
 - **Open:** Figma features not in the task to raise with Vernon; answers on scene ids and the approved version.
 - **Done (later):** switched both repos to `feature/brands-storyboard` (same as `origin/brands/brands-campaign`); page shell built and tested (section 9).
 - **Done (later):** analysed the UI the team already built (section 10.1); Step 2 already covers idea/scene editing, add/remove, refine, stills, still view, jingle and versions. Wrote the task order (10.2). Page shell put on hold.
-- **Next:** confirm task 1 with the team; then the gap list.
+- **Decided:** build the Storyboard as separate new code on our own branch, no edits to other developers' code; merge everyone in and replace the old code only at the end (section 11). Page shell stashed.
+- **Next:** user checks the old UI; then the gap list.
