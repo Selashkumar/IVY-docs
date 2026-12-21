@@ -941,6 +941,35 @@ Rule from the user: no new colours, font sizes or spacing; copy what the finishe
 
 Note: the finished pages use 8px corners (UI_GUIDELINES says 4px), so the Storyboard follows the pages. Checks: build check passes, 119/119 tests.
 
+## 21. Task 5: edit the idea in place (21 Dec, Figma 02)
+
+**Built**
+
+| Part | What it does |
+|---|---|
+| Edit | Opens the idea card in place (no side panel) |
+| Fields | Idea, Opening hook, Call to action with the shared `app-input-field` (floating labels, as Step 1), filled with the concept's values, limits from the API (1000 / 500 / 120 characters), trimmed |
+| Keep scenes as they are | On once something changed. Saves the idea as a new version with the existing concept save (`PUT`, `base_version`), scenes sent as they are; the card stays open and shows "✓ Saved" until the next change |
+| Done | Saves what changed, then closes; with nothing changed it just closes |
+| Saving | "Saving…", Done and Keep scenes off; a second save cannot start |
+| Errors | 409 "This concept changed since you opened it. Reload the page to see the latest version.", 422 message plus a message under each field, anything else Step 2's "We could not save your changes…"; the edits stay in the fields |
+| After a save | Page rebuilt from the saved concept (title, summary, idea) without reloading stills and jingle; the selection moves to the new version (API) |
+| Not active (shown as in Figma) | ✦ Suggest another (Vernon to confirm, model call), Update scenes to match (refine + credits, Vernon / Hemanth) |
+| Code | Service `saveIdea` reuses `BrandConceptsService.save`; card OnPush, form built when editing starts and dropped (with its subscription) when it ends; page cancels a running save on leave. 131/131 tests, build check passes |
+
+**Known gap (gap list 6):** stills are stored per concept version, so after any save the stills count as "from an earlier version" and the note appears, even though the scenes did not change. Needs stable scene ids (Pradeepraj).
+
+**Test steps** (campaign 1, `node brands-storyboard-seed.js add` resets it afterwards)
+
+1. Edit: the card turns into three fields with the current values; Keep scenes and Update scenes are greyed out; Suggest another greyed out.
+2. Done without changes: the card closes, nothing saved.
+3. Edit, change the hook: Keep scenes turns on. Click it: "Saving…", then "✓ Saved"; the card stays open.
+4. Type again: "✓ Saved" goes away. Done: saved and closed, the read view shows the new text.
+5. The note "Some stills were drawn from an earlier version…" appears (known gap above).
+6. Long text: the fields stop at 1000 / 500 / 120 characters.
+7. Stale version: open the page in two tabs, save in one, then save in the other: the 409 message shows, edits stay.
+8. Stop the API, save: "We could not save your changes…", edits stay.
+
 ## End-of-day summary
 
 **18 Dec**
