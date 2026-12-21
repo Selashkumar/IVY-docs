@@ -8,7 +8,7 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Branch:** `feature/brands-storyboard` in ivy-app and ivy-api, from `brands/brands-campaign` (Alwin, engineers' group). Local only.
 
-**Status:** 🟡 Step 1 done (read the existing code). Next: agree the scene structure with Pradeepraj. Flicks task 3 waits for Vernon's answer on the Generate permission, see [Flicks console 18 Dec](./2026-12-18-flicks-console.md).
+**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: team message drafted (Pradeepraj, Vigneshwaran, Hemanth, Santhosh, Alwin); Figma access requested. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
 
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 depends on another engineer
 
@@ -346,7 +346,7 @@ Coordinate directly. **Don't wait** for every page: build and test the Storyboar
 | # | Step | Status |
 |---|---|---|
 | 1 | Read the existing code (read-only) | ✅ Section 7 |
-| 2 | Agree with Pradeepraj: stable scene ids, how stills follow a scene, approved version, creative direction, opening image, step position | ⬜ Next |
+| 2 | Agree with Pradeepraj: stable scene ids, how stills follow a scene, approved version, creative direction, opening image, step position. Also Vigneshwaran (picker output), Hemanth (credit component, image price), Santhosh (step position, next step), Alwin (organisation/brand access) | 🟡 21 Dec: one message to all five drafted, SK to post in the Brands channel |
 | 3 | Backend: extend concept/scene/media data, APIs, validation, migrations, tests | ⬜ |
 | 4 | Page: shell and data, creative idea, scenes, edit, reorder, add/remove, preview | ⬜ |
 | 5 | Stills: generate missing, regenerate one, per-scene states, credit boundary | ⬜ |
@@ -391,6 +391,11 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 
 ## End-of-day summary
 
-- **Done:**
-- **Not done / blocked:**
-- **ETA for remaining:**
+**18 Dec**
+- **Done:** working branch created; existing code read; full requirements checklist from Vernon's message.
+- **Blocked:** no Figma access.
+
+**21 Dec**
+- **Done:** questions for Pradeepraj, Vigneshwaran, Hemanth, Santhosh and Alwin drafted in one Brands message.
+- **Blocked:** Figma access; answers on scene ids and the approved version before backend work.
+- **Next:** page shell (route, layout, selected concept and scenes from the current APIs) while waiting.
