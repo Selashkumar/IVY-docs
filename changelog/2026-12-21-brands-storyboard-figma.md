@@ -9,3 +9,4 @@ tags: [docs]
 - Added the UI approach: Figma for structure only, built with IVY components, tokens and the dark theme.
 - Replaced the plan with a 20-step build plan.
 - Details: [Brands – Storyboard](@site/docs/tasks/2026-12-18-brands-storyboard.md).
+- Added the ninth screenshot, "scene reordered" (screen 7), and described it.

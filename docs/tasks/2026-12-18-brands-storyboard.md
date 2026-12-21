@@ -63,7 +63,7 @@ File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Scr
 | 4 | Regenerate still pop-up | `193-16281` | ![](/img/brands-storyboard/04-regenerate-still.png) |
 | 5 | Still preview pop-up | `193-16316` | ![](/img/brands-storyboard/05-still-preview.png) |
 | 6 | Dragging a scene | `193-16778` | ![](/img/brands-storyboard/06-dragging-scene.png) |
-| 7 | Scene reordered | `193-17223` | ⬜ Not received (the preview screenshot came twice) |
+| 7 | Scene reordered ("scene 2 moved down", prototype) | `193-17223` | ![](/img/brands-storyboard/07-scene-reordered.png) |
 | 8 | Voice picker (Vigneshwaran) | `193-15644` | ![](/img/brands-storyboard/08-voice-picker.png) |
 | 9 | Music picker (Vigneshwaran) | `193-15888` | ![](/img/brands-storyboard/09-music-picker.png) |
 
@@ -113,7 +113,14 @@ All names, numbers and credit values in the screenshots (Chai Co, "Quick Home Ch
 
 1. The dragged scene card lifts with a shadow and follows the pointer.
 2. A dashed placeholder shows where it will drop; other scenes move.
-3. Screen 7 (scene reordered, not received) shows the new order with numbers updated.
+3. See 2.6a for the result after the drop.
+
+### 2.6a Scene reordered (screen 7)
+
+1. Scene 2 "Introducing the tea bags" moved below "Chai in two minutes".
+2. Numbers update straight away: "Chai in two minutes" is now **Scene 2 · 8s** (still with its **Edited** badge), "Introducing the tea bags" is now **Scene 3 · 5s**.
+3. Each scene keeps its own still, voiceover, on-screen text and visual (still labels show the original stills: Still 3 now sits at scene 2, Still 2 at scene 3).
+4. Total duration and scene count stay the same (30 sec, 5 scenes); nothing is regenerated.
 
 ### 2.7 Voice picker (screen 8, shared component)
 
@@ -555,5 +562,5 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 
 **21 Dec**
 - **Done:** Figma screenshots saved and each screen described; call notes with Vernon (reuse Flicks, save all versions, screenshots during the day); IVY UI mapping; step-by-step plan; team questions drafted.
-- **Open:** screen 7 (scene reordered) screenshot; Figma features not in the task to raise with Vernon; answers on scene ids and the approved version.
+- **Open:** Figma features not in the task to raise with Vernon; answers on scene ids and the approved version.
 - **Next:** page shell with IVY components against the current APIs.
