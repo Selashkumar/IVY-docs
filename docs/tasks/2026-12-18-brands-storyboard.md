@@ -844,6 +844,65 @@ Script `GitHub/test/brands-storyboard-seed.js` (`show` / `add` / `remove`). Loca
 
 Checked through the API's own read functions: all five read back as above, jingle stream answers 200. Do not use Refine, Regenerate, Generate visuals or Make jingle on these campaigns: those call the providers.
 
+## 18. Status: built and remaining (21 Dec)
+
+**How to open the page.** Nothing links to the Storyboard yet: the campaign list and Step 2's Continue open Step 3 (Find creators) for a campaign with a selected concept. The link is added in the final swap (section 11), so the page is opened by URL: `http://localhost:4200/brands/step2/<campaign-id>/storyboard`. Test links: section 17, or `node brands-storyboard-seed.js show`.
+
+### Built (task 4, Figma image 01, view only)
+
+| # | Part | What it does |
+|---|---|---|
+| 1 | Route | `/brands/step2/:id/storyboard`, inside the Concepts stage (one line in `user.routes.ts`) |
+| 2 | Header | Step bar with Concepts active, ‹ Back to concepts, concept title as the page heading |
+| 3 | Summary | `Concept #<slot> · Storyboard · <total> sec · <n> scenes` (total = sum of scene lengths, "1 scene" singular) |
+| 4 | The idea | Summary, Opening hook in quotes, Call to action. Edit shown, not active |
+| 5 | Voiceover card | "No voice chosen yet." (no voice data yet). Change shown, not active |
+| 6 | Music card | Sparkle jingle name, style tags and length when a jingle is ready, else "No music chosen yet." Change shown, not active |
+| 7 | Scenes | One row per scene in order: drag handle (look only), still in the concept's shape (portrait 9:16, landscape 16:9, square 1:1), title, `Scene N · Ns`, visual, voiceover, on-screen text. Regenerate / Generate, Edit, Delete shown, not active |
+| 8 | Older stills note | Shown when the stills were drawn from an earlier version of the concept |
+| 9 | Play storyboard, + Add scene | Shown, not active |
+| 10 | Footer | Use this concept → Step 3, Save and finish later → campaign list, "Credit estimate unavailable" |
+| 11 | States | Loader, campaign not found, could not load + Try again, no concept selected + Go to creative concepts |
+| 12 | Code | Own folder, own service and model, view model built once, OnPush, one subscription cleaned up on leave, shared `formatClock`. 115/115 tests, build check passes |
+
+### Review steps (top to bottom)
+
+1. Run the API (`ivy-api`) and the app (`ivy-app`, `feature/brands-storyboard`), log in as the local user.
+2. Open campaign 1 (full, portrait). Check in order: loader, then the step bar with Concepts active, ‹ Back to concepts, title "Mornings, brewed".
+3. Summary reads `Concept #2 · Storyboard · 30 sec · 5 scenes`.
+4. The idea: summary, hook "What does your morning smell like?" in quotes, CTA "Shop Sunrise Chai today". Edit is greyed out.
+5. Voiceover: "No voice chosen yet.". Music: "Sparkle jingle", `acoustic · pop · warm · 0:15`.
+6. Scenes heading, "Play storyboard · 30 sec" greyed out.
+7. Five rows in order 1–5, each with a portrait test still, `Scene N · Ns`, the three texts. Scene 1's long voiceover wraps and stays clear of the buttons. Buttons greyed out.
+8. "+ Add scene" dashed and greyed out.
+9. Footer: Save and finish later → campaign list. Open the link again, Use this concept → Step 3. Open again, ‹ Back to concepts → Step 2. Click step 1 in the step bar → Step 1.
+10. Campaign 2: summary `30 sec · 4 scenes`, the older-stills note, landscape stills on scenes 1–2, empty boxes with "Generate" on 3–4, Music "No music chosen yet.".
+11. Campaign 3: square stills, Music "No music chosen yet." (the jingle failed).
+12. Campaign 4: `15 sec · 1 scene`, one empty portrait box, no note.
+13. Campaign 5: "Select a creative concept first…" with Go to creative concepts → Step 2.
+14. Made-up id: "We could not find this campaign…".
+15. Make the window narrow (phone width): audio cards stack, scene rows stack, footer buttons wrap, nothing overflows.
+16. Stop the API and reload campaign 1: "We could not load your storyboard…" with Try again; start the API, Try again loads the page.
+
+### Remaining
+
+| # | Task | Figma | Needs |
+|---|---|---|---|
+| 1 | Edit the idea in place, save as a new version (409 on stale) | 02 | Next, me |
+| 2 | Edit one scene in place | 03 | Me; single-scene save by id: Pradeepraj |
+| 3 | Generate missing stills, regenerate one still, per-scene states | 04 | Me; two options to choose from: Vernon |
+| 4 | Still preview pop-up | 05 | Me |
+| 5 | Add and delete scene (confirm when a still exists) | – | Me |
+| 6 | Drag and keyboard reorder, saved | 06, 07 | Me; scene ids: Pradeepraj |
+| 7 | Voice picker | 08 | Voice data: Vigneshwaran |
+| 8 | Music picker (catalogue, upload) | 09 | Vigneshwaran |
+| 9 | Play storyboard, Edited badge, hook "Suggest another" | – | Vernon to confirm |
+| 10 | Credit estimate, cost before paid actions | – | Hemanth |
+| 11 | Approved storyboard version and hand-off to Flicks | – | Pradeepraj / team |
+| 12 | Shared Flick scene component (one version of Flicks) | – | Vernon's answer (section 16) |
+| 13 | Next step by workflow (Santhosh's `brands/new-campaign`) | – | Santhosh |
+| 14 | Final swap: merge everyone's work, link from the list and Step 2, remove old code (section 11) | – | Last |
+
 ## End-of-day summary
 
 **18 Dec**
