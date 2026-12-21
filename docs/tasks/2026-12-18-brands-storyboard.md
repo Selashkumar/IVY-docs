@@ -668,26 +668,81 @@ The other developers already have code in the Brands pages. Changing it now woul
 
 | File | Change | Why |
 |---|---|---|
-| (none yet) | | |
+| ivy-app `users/user/user.routes.ts` | 1 import + 1 route line: `step2/:id/storyboard` → `BrandStoryboardComponent` | A page needs a route; no other way to register it |
 
 **Old code to remove or replace at the end (filled in as we go)**
 
 | Existing code | Replaced by | Owner to inform |
 |---|---|---|
-| (none yet) | | |
+| Step 2 Continue goes to Step 3 | Continue (or the selected concept's action) opens the Storyboard (`storyboardUrl`) | Pradeepraj, Santhosh |
+| Storyboard step bar uses `BRAND_STEPS` and its own Continue → Step 3 | Santhosh's `brand-step-bar.service` and workflow next step | Santhosh |
+| `storyboardUrl` in `brand-storyboard.model.ts` | Move into `BRANDS_ROUTES` in `constants/routes.ts` | Santhosh (owns routes changes) |
+| Storyboard reads the selected concept with 3 calls (`get`, `storyboard`, `jingle`) | One call to `GET /concepts/selected` if a public method is added to `BrandConceptsService` | Pradeepraj |
 
 **Task order with this approach**
 
 | # | Task | Status |
 |---|---|---|
-| 1 | Check the old UI (Step 2, Flick review scenes, Sparkle video scenes) and decide what the Storyboard reuses as is | 🟡 user checking |
-| 2 | Gap list: Figma + written task vs what exists | ⬜ |
-| 3 | Storyboard folder with its own service and model (reads existing APIs only) | ⬜ |
+| 1 | Check the old UI (Step 2, Flick review scenes, Sparkle video scenes) and decide what the Storyboard reuses as is | ✅ user checked |
+| 2 | Gap list: Figma + written task vs what exists | ✅ section 12 |
+| 3 | Storyboard folder with its own service and model (reads existing APIs only) | ✅ 21 Dec, section 13 |
 | 4 | Page and sections as separate components: idea, voiceover, music, scenes, scene row, footer | ⬜ |
 | 5 | Scene edit, add/remove, still preview, per-scene stills (existing calls) | ⬜ |
 | 6 | Reorder, approved version, voice/music pickers, credits, hand-off (with Pradeepraj, Vigneshwaran, Hemanth, Santhosh) | 🔗 |
 | 7 | Tests and screenshots to Vernon during the work | ⬜ |
 | 8 | **Last:** merge others into our branch, remove/replace old code, final tests, PR | ⬜ |
+
+## 12. Gap list (21 Dec)
+
+✅ exists and is reused as is · 🟨 exists in part · ❌ missing. "Where" is the existing code the Storyboard calls; nothing there is edited (section 11).
+
+| # | Storyboard feature (Figma / written task) | Today | Where / what is missing | Who |
+|---|---|---|---|---|
+| 1 | Page under Concepts, Back to concepts, concept title, number, length, scene count | ❌ | No Storyboard page; data comes from `GET /concepts` (selected concept) | Me |
+| 2 | Brand context, Add credits, balance in the top bar | ❌ | No global credits display | Hemanth |
+| 3 | Idea: title, summary, hook, CTA | ✅ | `CreativeConcept` fields | – |
+| 4 | Creative direction field | ❌ | Only `summary` (and hidden `creative_angle`) | Pradeepraj |
+| 5 | Edit idea, save as new version, Cancel, 409 on stale | ✅ | `BrandConceptsService.save` with `base_version` | – |
+| 6 | Edit idea keeps scenes and stills | ❌ | Any save makes every still "earlier version" (stills keyed by scene number + version) | Pradeepraj (scene ids) |
+| 7 | "Suggest another" hook, "Update scenes to match · credits" | 🟨 | `refine` rewrites the whole concept, free, no hook-only call | Vernon to confirm |
+| 8 | Voiceover card + Voice picker | ❌ | Only per-scene voiceover text; no voice field, no picker | Vigneshwaran |
+| 9 | Music card + Music picker | 🟨 | Sparkle jingle (generate, play, remove) ✅; catalogue, upload, picker ❌; no music field | Vigneshwaran |
+| 10 | Scenes in order with title, duration, visual, voiceover, on-screen text | ✅ | `concept.scenes` | – |
+| 11 | Dynamic count, total = sum of scenes | 🟨 | Data supports 1–12 scenes; total is computed on the page | Me |
+| 12 | Edit one scene in place | 🟨 | Save exists (whole concept as new version); no single-scene save by id | Me + Pradeepraj |
+| 13 | "Still may not match" only when the visual changes | ❌ | Today every change marks all stills old | Pradeepraj (scene ids) |
+| 14 | Opening scene image from Creative Concepts | ❌ | Not stored | Pradeepraj |
+| 15 | Generate missing stills only | 🟨 | `generateStoryboard(sceneNumbers)` ✅; "missing only" chosen on the page | Me |
+| 16 | Regenerate one still, old kept until success, two options to pick | 🟨 | One scene redraw ✅; keep-old-until-success and 2 options ❌ | Me; 2 options: Vernon |
+| 17 | Per-scene states (none, pending, generating, done, failed, regenerating) | 🟨 | Per-frame status ✅ (generating/ready/failed); pending/regenerating ❌ | Me |
+| 18 | Still preview pop-up | ✅ | Step 2's large frame view pattern (`clip-player-*`) | – |
+| 19 | Reorder: drag + accessible move up/down, saved | ❌ | `@angular/cdk` installed, unused; needs scene ids | Me + Pradeepraj |
+| 20 | Add / remove scene with confirm | 🟨 | Done through concept save ✅; confirm when a still exists ❌ | Me |
+| 21 | "Edited" badge per scene | ❌ | No changed flag | Vernon to confirm |
+| 22 | Play storyboard | ❌ | No player for stills + audio | Vernon to confirm |
+| 23 | Credit estimate, cost before paid actions, no double charge | ❌ | Stills free today; no pricing service for Brands | Hemanth |
+| 24 | Approved storyboard version (snapshot) | ❌ | Only selected concept + version | Pradeepraj / me |
+| 25 | Continue to the next step by workflow, Save and finish later | 🟨 | Workflow on `brands/new-campaign` (not merged) | Santhosh |
+| 26 | Hand-off data for Flicks / Edit Suite | 🟨 | `GET /concepts/selected` gives concept + stills + jingle; voice, music, approved version missing | Me + team |
+| 27 | Stills through the Flicks AI gateway (reuse Flicks) | ❌ | Gateway only on Flicks branches; Brands uses Flick server to server | Vernon / Pradeepraj |
+| 28 | Organisation / brand access | ❌ | Owner only | Alwin |
+
+**What I can build now without anyone:** 1, 3, 5, 10, 11, 15, 17 (page side), 18, 20, footer (25 boundary). **Waiting on others:** 4, 6, 13, 14, 19, 24 (Pradeepraj); 8, 9 (Vigneshwaran); 2, 23 (Hemanth); 25 (Santhosh); 28 (Alwin). **Vernon to confirm:** 7, 16 (two options), 21, 22, 27.
+
+## 13. Task 3: Storyboard folder (21 Dec)
+
+**What I changed (ivy-app, `feature/brands-storyboard`, uncommitted)**
+
+All new code is in `src/app/users/brands/brand-storyboard/`:
+
+1. `brand-storyboard.model.ts`: `StoryboardData` (concept, stills, jingle) and `storyboardUrl(campaignId)` → `/brands/step2/<id>/storyboard`.
+2. `brand-storyboard.service.ts`: `load(campaignId)` uses the existing `BrandConceptsService` **as it is**: `get` (finds the selected concept), then `storyboard` and `jingle` for it. Gives null when no concept is selected; a failed stills or jingle read keeps the concept and leaves that part empty.
+3. `brand-storyboard.component.*`: the page shell from section 9, now reading from this service. Read-only: concept title, "Concept #N · Storyboard · total sec · N scenes" (sum of scenes), the idea, voiceover and music state, scenes with still or placeholder, footer (Continue, Save and finish later, "Credit estimate unavailable").
+4. Existing files: only `user.routes.ts` (one route), listed in section 11. The shared Brands service, model and `routes.ts` are **not** changed (the stashed version did change them).
+
+**Tests:** `brand-storyboard.service.spec.ts` (4) and `brand-storyboard.component.spec.ts` (8). Brands specs 103 of 103 pass; AOT strict template check passes.
+
+**How to check it:** open `/brands/step2/<campaignId>/storyboard` for a campaign with a selected concept. Without one, the page says "Select a creative concept first".
 
 ## End-of-day summary
 
@@ -701,4 +756,5 @@ The other developers already have code in the Brands pages. Changing it now woul
 - **Done (later):** switched both repos to `feature/brands-storyboard` (same as `origin/brands/brands-campaign`); page shell built and tested (section 9).
 - **Done (later):** analysed the UI the team already built (section 10.1); Step 2 already covers idea/scene editing, add/remove, refine, stills, still view, jingle and versions. Wrote the task order (10.2). Page shell put on hold.
 - **Decided:** build the Storyboard as separate new code on our own branch, no edits to other developers' code; merge everyone in and replace the old code only at the end (section 11). Page shell stashed.
-- **Next:** user checks the old UI; then the gap list.
+- **Done (later):** gap list (section 12); task 3, Storyboard folder with its own service and model, only one route line in an existing file (section 13).
+- **Next:** task 4, split the page into section components (idea, voiceover, music, scenes, scene row, footer).
