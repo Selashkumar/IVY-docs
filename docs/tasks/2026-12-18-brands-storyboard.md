@@ -829,6 +829,21 @@ Checked every part of the Storyboard against what the app already has, with Vern
 
 **Decision needed (scene card):** per Vernon, the scene card should be **one Flicks component**, not a second copy. Option: build it once as a new shared Flick scene component (new files, so no conflict), use it in the Storyboard now, and at the end swap `music-flick`'s inline copy (and Step 2's preview scene) to it (section 11). Its layout differs from Figma's row, so raise with Vernon first ("in Flicks we don't have this layout").
 
+## 17. Local test data (21 Dec)
+
+Script `GitHub/test/brands-storyboard-seed.js` (`show` / `add` / `remove`). Local database only (refuses any other host), my local user, ids start with `01seedsb`, names start with `[TEST] Storyboard`. No provider calls: stills are drawn pictures stored inline, the jingle is a generated tone in the API's local media folder, played through the normal signed link.
+
+| Campaign | Selected concept | Stills | Jingle | Checks |
+|---|---|---|---|---|
+| 1 full, portrait | slot 2, 5 scenes, 30 s, one long voiceover | 5 ready, 9:16 | ready, 15 s, acoustic · pop · warm | full page, portrait stills, Music card, text wrapping |
+| 2 landscape, older stills | slot 1, 4 scenes, 30 s, version 2 (edited) | from version 1, 16:9: ready, ready, failed, none | none | older-stills note, landscape, Generate label, empty Music |
+| 3 square, jingle failed | slot 3, 3 scenes, 15 s | 3 ready, 1:1 | failed | square stills, failed jingle shows as no music |
+| 4 one scene | slot 1, 1 scene, 15 s | none | none | "1 scene" wording, empty still boxes |
+| 5 none selected | none (3 concepts) | – | – | "no concept selected" message |
+| (made-up id) | – | – | – | campaign not found message |
+
+Checked through the API's own read functions: all five read back as above, jingle stream answers 200. Do not use Refine, Regenerate, Generate visuals or Make jingle on these campaigns: those call the providers.
+
 ## End-of-day summary
 
 **18 Dec**
