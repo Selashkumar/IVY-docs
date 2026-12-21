@@ -42,7 +42,8 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 2. Decision (SK): follow Music and Video, which show buttons from the app permission, not from an API answer. The console keeps `permissions.canCreate('creations')`.
 3. Known difference to keep in mind: the app permission returns true when a user has no `creations` row, while the backend refuses; the server stays the final check (403).
 4. **Usage link (SK, 21 Dec): shown only with Creations Create**, the same rule as Flick it!. `console-shell` filters the Usage page button with `permissions.canCreate('creations')`; 2 new tests in `create-permission.spec.ts`. Console tests 103/103, type check OK. Uncommitted.
-5. Backend still allows Usage only for labelAdmin and gatewayAdmin, so a user with Create sees the link but gets "no access" until Pradeep changes it. Asked him to open Usage with Creations Create (showing that user's own spend).
+5. **Clean-up in the same change:** removed unused `BANNER_TEXT` and `UNKNOWN_MODE_TEXT` (util) and the unused `usd` field (Usage); the Usage call is now cancelled when the page closes (`takeUntilDestroyed`). The trial `access` code was fully removed earlier. Checked: every other export and member in the console is used. Tests 103/103, type check OK.
+6. Backend still allows Usage only for labelAdmin and gatewayAdmin, so a user with Create sees the link but gets "no access" until Pradeep changes it. Asked him to open Usage with Creations Create (showing that user's own spend).
 
 ## End-of-day summary
 

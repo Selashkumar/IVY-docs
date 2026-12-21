@@ -8,3 +8,4 @@ tags: [docs]
 - Browser check with the TF test user next.
 - Details: [Flicks 21 Dec](@site/docs/tasks/2026-12-21-flicks-console.md).
 - Usage link now shows only for users with Creations Create, the same rule as Flick it!. The backend still opens Usage only for admins; asked Pradeep to follow Creations Create too.
+- Removed unused console code (two text constants, one Usage field) and the Usage call now stops when the page closes.
