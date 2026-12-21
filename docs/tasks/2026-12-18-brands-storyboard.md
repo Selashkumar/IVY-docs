@@ -8,7 +8,7 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Branch:** `feature/brands-storyboard` in ivy-app and ivy-api, from `brands/brands-campaign` (Alwin, engineers' group). Local only.
 
-**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6). Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
+**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6), **page shell built (section 9)**. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
 
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 depends on another engineer
 
@@ -500,7 +500,7 @@ Coordinate directly. **Don't wait** for every page: build and test the Storyboar
 | 3 | Figma screens and call notes | Screens described, features not in the task listed, IVY UI mapping | ✅ Sections 1a, 2, 2a |
 | 4 | Raise with Vernon | The Figma features in 2.9 that Flicks doesn't have; confirm voice/music picker owner (Shanmugam or Vigneshwaran) | ⬜ |
 | 5 | Agree data with the team | Pradeepraj: stable scene ids, approved version, creative direction, opening image. Vigneshwaran: picker output. Hemanth: credit component, image price. Santhosh: next step. Alwin: organisation/brand access | ⬜ Message drafted |
-| 6 | Page shell | Route under Concepts, `app-step-progress-bar` with Concepts active, Back to concepts, concept title, summary line, footer; loading/empty/error states; real data from `GET /concepts/selected` | ⬜ |
+| 6 | Page shell | Route under Concepts, `app-step-progress-bar` with Concepts active, Back to concepts, concept title, summary line, footer; loading/empty/error states; real data from `GET /concepts/selected` | ✅ 21 Dec, section 9 |
 | 7 | Idea card | Show idea, hook, CTA; edit in place; Cancel/Done; save as a new concept version with `base_version`; no credits; no scene regeneration | ⬜ |
 | 8 | Scenes list | Dynamic rows from the concept version, still or placeholder, total duration and count computed | ⬜ |
 | 9 | Edit scene | In-place edit, duration validation, new version saved, still kept, "may not match" note when the visual changes | ⬜ needs scene ids for 11.2 |
@@ -554,6 +554,44 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 4. Flag blockers immediately and sort them out directly with the engineer concerned.
 5. No extra manual reviews; production deploy follows the existing approval process.
 
+## 9. Page shell (step 6, 21 Dec)
+
+Branch `feature/brands-storyboard` in ivy-app (from `brands/brands-campaign`). No ivy-api change: the page reads the existing `GET /brands/campaigns/:id/concepts/selected`.
+
+**What I changed (ivy-app)**
+
+1. Route `/brands/step2/:id/storyboard`, under Concepts (`user.routes.ts`), and `BRANDS_ROUTES.storyboard(campaignId)` in `constants/routes.ts`.
+2. `BrandConceptsService.selected()` calls `GET /concepts/selected` and maps the concept, its stills and its jingle with the service's existing mappers. New type `SelectedConcept` in `brand-concepts.model.ts`.
+3. New page `brand-storyboard` (ts, html, scss), built from the existing shell: `app-iconheader`, `app-step-progress-bar` with Concepts active, `app-lottie-loader`, the `.grouped-btn` footer, `app-iconfooter`.
+4. The page shows:
+   1. Back to concepts link, brand and campaign name, concept title as `h1.primary-heading`.
+   2. "Concept #N · Storyboard · total sec · N scenes". The total is the sum of the scene durations; the count follows the concept (no fixed five).
+   3. The idea card: summary, opening hook, call to action.
+   4. Voiceover card: "No voice chosen yet" (picker pending). Music card: Sparkle jingle if made, else the jingle suggestion, else "No music chosen yet".
+   5. Scenes in order: still (or "No still yet") in the stills' aspect ratio, scene number and duration, title, voiceover, on-screen text, visual. A note when the stills were drawn from an earlier concept version.
+   6. Footer: Continue (to Step 3, today's next step), Save and finish later (to the campaign list), "Credit estimate unavailable" (no invented number).
+5. States: loading, load error with Try again, missing campaign, and "Select a creative concept first" when the API says no concept is selected.
+6. Read-only for now: no edit, generate, reorder, drag handle or pickers yet (steps 7 to 16). Nothing on the page uses credits.
+7. Subscriptions: the load is unsubscribed on reload and when the page closes.
+
+**Tests**
+
+1. `brand-concepts.service.spec.ts` (new): URL and mapping of `selected()`, empty media.
+2. `brand-storyboard.component.spec.ts` (new): total and count for any number of scenes, "1 scene", stills only when ready, earlier-version note, no-concept vs missing-campaign 404, navigation, route URL.
+3. Brands specs: 101 of 101 pass (headless Chrome). AOT template check (`ngc`, strict templates): no errors.
+
+**How to check it**
+
+1. Open a campaign that has a selected concept, then go to `/brands/step2/<campaignId>/storyboard`.
+2. The title, length, scene count and scenes match the concept on Creative concepts; stills drawn there show on their scenes.
+3. A campaign with no selected concept shows "Select a creative concept first" and a button back to the concepts.
+
+**Open points**
+
+1. Nothing links to the page yet. Step 2's Continue still goes to Step 3; the entry point (Continue or a "Storyboard" action on the selected concept) is for Pradeepraj's Creative Concepts page and Santhosh's workflow configuration.
+2. Footer button wording: Figma "Use this concept", written task "Continue". Using Continue until Vernon confirms.
+3. Card corners are 4px (UI_GUIDELINES); Step 2's cards use 16px. Align both when the Storyboard styles are reviewed.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -563,4 +601,5 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 **21 Dec**
 - **Done:** Figma screenshots saved and each screen described; call notes with Vernon (reuse Flicks, save all versions, screenshots during the day); IVY UI mapping; step-by-step plan; team questions drafted.
 - **Open:** Figma features not in the task to raise with Vernon; answers on scene ids and the approved version.
-- **Next:** page shell with IVY components against the current APIs.
+- **Done (later):** switched both repos to `feature/brands-storyboard` (same as `origin/brands/brands-campaign`); page shell built and tested (section 9).
+- **Next:** idea card editing (step 7); raise section 2.9 with Vernon; send Vernon a screenshot of the shell.
