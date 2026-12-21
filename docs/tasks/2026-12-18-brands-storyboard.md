@@ -903,6 +903,23 @@ Checked through the API's own read functions: all five read back as above, jingl
 | 13 | Next step by workflow (Santhosh's `brands/new-campaign`) | – | Santhosh |
 | 14 | Final swap: merge everyone's work, link from the list and Step 2, remove old code (section 11) | – | Last |
 
+## 19. Figma match pass (21 Dec)
+
+Compared my browser screenshot with Figma 01 section by section. Rule from the user: Figma fields and structure exactly; only the look follows the IVY theme, UI_GUIDELINES and `_variables.scss`.
+
+| Part | Was | Now (as Figma) |
+|---|---|---|
+| Step bar | Campaign brief / Creative concepts / Influencers / Create videos | 1 Brief / 2 Concepts / 3 Create / 4 Share (Storyboard's own list; shared `BRAND_STEPS` not changed) |
+| Spacing | Large gaps under every text line (global `p { padding-bottom: 30px }`) | `pb-0` on the page's paragraphs: label and value sit together |
+| The idea | Edit as a faint text button, lower than the title | Edit as an outlined button on the title row |
+| Voiceover / Music | Heading, item, Change | Heading with on/off switch, item with outlined Change, then play button, waveform and length |
+| Music play | – | Plays the jingle in the shared bottom player (`TrackPlaybackService.playInBar`, as Step 2); stops when leaving the page |
+| Play storyboard | Faint text button | Outlined button |
+| Scene row | Placeholder "No still yet", Edit invisible, Regenerate faint | Placeholder "Still N", Edit visible, Regenerate still outlined |
+| Footer | Save and finish later outlined | Save and finish later as a quiet button |
+
+Not added, because there is no data and nothing is invented: "10 credits" on Regenerate still and the credit sentence in the footer (Hemanth's pricing), the "Edited" badge (Vernon to confirm), a chosen voice (Vigneshwaran). The switch, Change, Edit, Delete and Regenerate are in Figma's place and greyed out until their tasks. The title follows the guideline size (h1 20px), not Figma's larger title. Checks: build check passes, 119/119 tests.
+
 ## End-of-day summary
 
 **18 Dec**
