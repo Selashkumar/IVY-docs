@@ -677,6 +677,7 @@ The other developers already have code in the Brands pages. Changing it now woul
 | Step 2 Continue goes to Step 3 | Continue (or the selected concept's action) opens the Storyboard (`storyboardUrl`) | Pradeepraj, Santhosh |
 | Storyboard step bar uses `BRAND_STEPS` and its own Continue → Step 3 | Santhosh's `brand-step-bar.service` and workflow next step | Santhosh |
 | `storyboardUrl` in `brand-storyboard.model.ts` | Move into `BRANDS_ROUTES` in `constants/routes.ts` | Santhosh (owns routes changes) |
+| Private `fmtTime` in `TrackPlaybackService` (and other m:ss copies) | Shared `formatClock` in `shared/utils/time-format.util.ts` | Owner of the playback service |
 | Storyboard reads the selected concept with 3 calls (`get`, `storyboard`, `jingle`) | One call to `GET /concepts/selected` if a public method is added to `BrandConceptsService` | Pradeepraj |
 
 **Task order with this approach**
@@ -776,6 +777,19 @@ Built from screenshot 1 (main page), with IVY components, the dark theme and `UI
 
 **Old code to replace at the end (added):** the step bar uses `BRAND_STEPS` (Campaign brief, Creative concepts, Influencers, Create videos); Figma shows Brief · Concepts · Create · Share, which is Santhosh's workflow (`brands/new-campaign`).
 
+## 15. Performance and reuse pass (21 Dec)
+
+The user asked for no UI lag, reusable code and clean-up on destroy.
+
+1. **No getters or method calls in templates.** They ran on every change-detection pass. A pure function `toStoryboardView` (`brand-storyboard.view.ts`) now builds everything once per load: summary line, total length, scene rows with their stills (looked up once in a map), still shape, earlier-version note, Music card. The template only reads fields; `@for` tracks `row.key`.
+2. **OnPush** on the page and the three section components; the page calls `markForCheck()` after a load. Child components work out their text (scene label, still class, voice initial) in `ngOnChanges`, only when inputs change.
+3. **Subscriptions:** the one load subscription is cancelled before a reload and in `ngOnDestroy`; tested.
+4. **Reuse:** m:ss formatting moved to a new global `shared/utils/time-format.util.ts` (`formatClock`), with tests. It is a new file, so no conflict with other developers; existing copies are listed to swap at the end (section 11).
+5. Shared types (`StillShape`, `AudioChoice`, `SceneView`, `StoryboardView`) live in the Storyboard model, so components don't import each other.
+6. The page no longer loads the brief (one request fewer).
+
+**Tests:** view builder (6), page (5), service (4), scene row (4), audio card (3), `formatClock` (2). 115 of 115 pass; AOT strict template check passes. Scan: no getters, no template calls, no subscription without clean-up.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -790,4 +804,5 @@ Built from screenshot 1 (main page), with IVY components, the dark theme and `UI
 - **Decided:** build the Storyboard as separate new code on our own branch, no edits to other developers' code; merge everyone in and replace the old code only at the end (section 11). Page shell stashed.
 - **Done (later):** gap list (section 12); task 3, Storyboard folder with its own service and model, only one route line in an existing file (section 13).
 - **Done (later):** clear Figma screenshots saved; task 4, main page rebuilt from them as section components (section 14).
+- **Done (later):** performance and reuse pass: view model built once, OnPush, unsubscribe on destroy, shared `formatClock` (section 15).
 - **Next:** task 5, Edit idea in place (screenshot 2) with the app's form-field inputs.
