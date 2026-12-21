@@ -8,7 +8,7 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Branch:** `feature/brands-storyboard` in ivy-app and ivy-api, from `brands/brands-campaign` (Alwin, engineers' group). Local only.
 
-**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: team message drafted (Pradeepraj, Vigneshwaran, Hemanth, Santhosh, Alwin); Figma access requested. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
+**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6). Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
 
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 depends on another engineer
 
@@ -21,23 +21,166 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 dep
 
 Flow: campaign → Creative Concepts → **Storyboard** (edit idea, voice, music, scenes, stills, approve) → production (Flicks video, Edit Suite), or for hybrid campaigns influencer selection and collaboration.
 
+## 1a. Call with Vernon (notes)
+
+Pradeep, Selash and Vernon. Speaker names in the transcript are not labelled; these are the points Vernon made.
+
+**The flow**
+
+1. The brand enters their product and what they want to say (Campaign Brief).
+2. OpenAI analyses it and gives **three creative ideas**. The client picks one (Creative Concepts, Pradeep).
+3. Pradeep's page hands the chosen idea to the **Storyboard** (Selash). The client checks it and makes changes.
+4. **Save all versions of all changes.**
+5. When the client is happy they press Next, and the Storyboard hands off to the next step.
+6. **Make your video** comes next: Pradeep and Selash together. Each scene's still is animated (Seedance or another model), then the **Edit Suite** (built by Surya) puts everything into one video for the customer.
+7. Voice and music picker: named as Shanmugam in the call; the written task says Vigneshwaran. Confirm who.
+
+**How to build it**
+
+1. **It is all Flicks.** Concept creation, scenes, stills, animation: all existing Flicks functionality. The Storyboard is a new presentation, not new functionality.
+2. **Reuse everything, build nothing new.** Flicks, Edit Suite, Clips, Pop it were built as separate capabilities; now they are put together into workflows. Brands is the first workflow; a music-label marketing workflow comes later.
+3. One version of each capability: a change to Flicks must show up in every workflow that uses it. No copies of Flicks code for Brands.
+4. **The designs are only UI.** Don't let the UI suggest new features.
+5. If a screen needs something Flicks doesn't have: **tell Vernon first** ("in Flicks we don't have this"). If he agrees, build it **into the Flicks component** and reuse it here.
+6. **Send Vernon screenshots during the day** of what was worked on; he gives feedback at night, fix it the next morning.
+7. Goal: at the end of the Brands flow, make **one full movie**.
+
+**For this task**
+
+1. Stills are generated with the existing Flicks image generation, not a new Storyboard-only service.
+2. Every Figma feature that Flicks or Brands doesn't have yet is listed in section 2 ("Not in the written task") to raise with Vernon before building.
+3. Versioning: every save creates a new concept version (already how concepts work); keep that for every Storyboard change.
+
 ## 2. Figma screens
 
-❌ **No access to the Figma file yet.** Asked in the 18 Dec work update; needed before building the layout.
+File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Screenshots received 21 Dec. The Figma is a **light wireframe, not the IVY theme**: use it for structure and behaviour only, and build with IVY components and styles (section 2a).
 
-File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Follow layout, typography, spacing, component styling and interaction states.
+| # | Screen | Node | Screenshot |
+|---|---|---|---|
+| 1 | Main Storyboard page | `193-15201` | ![](/img/brands-storyboard/01-main-page.png) |
+| 2 | Edit idea | `193-17666` | ![](/img/brands-storyboard/02-edit-idea.png) |
+| 3 | Edit individual scene | `193-16331` | ![](/img/brands-storyboard/03-edit-scene.png) |
+| 4 | Regenerate still pop-up | `193-16281` | ![](/img/brands-storyboard/04-regenerate-still.png) |
+| 5 | Still preview pop-up | `193-16316` | ![](/img/brands-storyboard/05-still-preview.png) |
+| 6 | Dragging a scene | `193-16778` | ![](/img/brands-storyboard/06-dragging-scene.png) |
+| 7 | Scene reordered | `193-17223` | ⬜ Not received (the preview screenshot came twice) |
+| 8 | Voice picker (Vigneshwaran) | `193-15644` | ![](/img/brands-storyboard/08-voice-picker.png) |
+| 9 | Music picker (Vigneshwaran) | `193-15888` | ![](/img/brands-storyboard/09-music-picker.png) |
 
-| Screen | Node |
+All names, numbers and credit values in the screenshots (Chai Co, "Quick Home Chai Magic", 10 credits, 400 credits…) are examples. Never hard-code them.
+
+### 2.1 Main page (screen 1)
+
+1. **Top bar:** brand selector (e.g. "Chai Co"), **Add credits** button, profile avatar. Left navigation as in the rest of the app.
+2. **Back to concepts** link, then the **concept title** as page heading.
+3. **Step bar:** 1 Brief · **2 Concepts** (active) · 3 Create · 4 Share. Storyboard sits **inside the Concepts step**, not as a step of its own.
+4. **Summary line:** "Concept #1 · Storyboard · 30 sec · 5 scenes" (number, total duration, scene count).
+5. **The idea** card: one-line idea, **Opening hook** (quoted), **Call to action**, **Edit** button.
+6. **Voiceover** card: on/off toggle, avatar letter, voice name and style ("Aanya – Warm, Friendly"), language and source ("Hindi · AI voice"), **Change**, audio player with waveform and length.
+7. **Music** card: on/off toggle, cover image, track name, source, genre and length ("IVY catalogue · Acoustic · 0:30"), **Change**, audio player.
+8. **Scenes** heading with **Play storyboard · 30 sec** button.
+9. **Scene row** (repeated, dynamic count): drag handle, still with an expand icon, "Scene N · Ns", **Edited** badge when changed, title, Voiceover, On-screen text, Visual; on the right **Regenerate still · N credits**, **Edit**, delete icon.
+10. **+ Add scene** (dashed box) under the last scene.
+11. **Footer:** **Use this concept** (primary), **Save and finish later**, and a credit note ("Making this video uses about N credits. You have N").
+
+### 2.2 Edit idea (screen 2)
+
+1. The idea card turns into inputs: idea, opening hook, call to action. **Cancel** and **Done**.
+2. **Suggest another** link under the hook (AI suggestion).
+3. Choice after editing: **Keep scenes as they are** or **Update scenes to match · N credits** (paid).
+
+### 2.3 Edit scene (screen 3)
+
+1. The scene row is edited in place: "Scene 2 · 5s" with a duration drop-down, title, voiceover, on-screen text, visual description.
+2. **Cancel** and **Done** next to Regenerate still.
+3. When the visual changes, a note under it says the still may no longer match the new description.
+
+### 2.4 Regenerate still pop-up (screen 4)
+
+1. Title "New stills for scene N", sub-title scene title · duration.
+2. Large preview of the selected option, label "New 1".
+3. Three choices underneath: **Current**, **New 1**, **New 2** (two new options per regeneration), the selected one ticked.
+4. Visual description text.
+5. **Try again · N credits**, **Keep current**, **Use this still**.
+
+### 2.5 Still preview pop-up (screen 5)
+
+1. Title "Scene N · title", sub-title duration · concept title.
+2. Large still, aspect ratio kept.
+3. Visual description and **Regenerate still · N credits**. Close (×).
+
+### 2.6 Dragging a scene (screen 6)
+
+1. The dragged scene card lifts with a shadow and follows the pointer.
+2. A dashed placeholder shows where it will drop; other scenes move.
+3. Screen 7 (scene reordered, not received) shows the new order with numbers updated.
+
+### 2.7 Voice picker (screen 8, shared component)
+
+1. "Choose a voice · Reads the voiceover in your video".
+2. Tabs: **IVY voices**, **Brand voices**, **Upload a recording**.
+3. Language and accent drop-downs, a "Describe a voice" search, **Filters**; chips Advertisement, Social media, Narration, Conversational.
+4. "Suggested for this concept" (matched to the brief), list with play button, name and style, description, waveform, length, tick on the chosen one.
+5. Footer: "Previews are free. The voiceover uses about N credits." **Cancel**, **Use this voice**.
+
+### 2.8 Music picker (screen 9, shared component)
+
+1. "Choose music · For <concept> · 30 sec".
+2. Tabs: **IVY catalogue**, **New jingle · N credits**, **Upload**.
+3. Search, Mood, Genre, Length, Vocals; chips Suggested for this concept, Trending on Reels, Upbeat, Calm, Festive.
+4. List with play, cover, track name, artist · genre · mood · BPM, waveform, length, tick.
+5. Footer: licence note, "Previews are free", **Cancel**, **Use this track**.
+
+### 2.9 In Figma but not in the written task (raise with Vernon before building)
+
+Per the call: anything Flicks doesn't have is raised with Vernon first, then built into Flicks.
+
+| # | Figma feature | Exists today? |
+|---|---|---|
+| 1 | **Play storyboard** (plays stills with voiceover and music in order) | No player for a storyboard |
+| 2 | **Update scenes to match · credits** after editing the idea | No; written task says never regenerate scenes automatically, and paid rewriting must use the credit confirmation |
+| 3 | **Suggest another** hook | Refine exists on concepts (`POST /refine`), no hook-only suggestion |
+| 4 | Regenerate gives **two new options** to choose from | Today one image per scene |
+| 5 | Voiceover and Music **on/off toggles** | Matches "no voiceover" / "no music", needs a saved field |
+| 6 | **Use this concept** as the footer button | Written task says Continue; confirm wording |
+| 7 | **Add credits** in the top bar, credit note in the footer | Hemanth's credit components |
+| 8 | **Edited** badge on a scene | Needs a per-scene "changed" flag |
+
+## 2a. UI approach: Figma structure, IVY components and styles
+
+The Figma is a light wireframe. Keep its **structure and behaviour**; build every part with **existing IVY components, classes and tokens** from `ivy-app/UI_GUIDELINES.md`. No new design system, no light theme, no copied Figma colours.
+
+**IVY rules to follow**
+
+1. Dark theme tokens from `src/assets/base/_variables.scss`: page `$slate-900`, cards `$slate-700`/`$slate-600`, borders `$slate-400`, muted text `$slate-200`, body text `$slate-050`, accents `$sparkle-500` and `$pink-500`, errors `$error-500`.
+2. Font Manrope; `h1.primary-heading` for the concept title, `h2.primary-color` for section headings, `h3` for pop-up titles, `h6.subtext` for labels and helper text.
+3. Spacing in multiples of 8 (4 only inside one control); radius 4px for new surfaces.
+4. Page shell: `render-blk` → `app-iconheader` → `main.main-bk > .container` → content → `footer.main-bk` with `app-iconfooter`. The Brands pages already use this with `brands-page` and `_brands-page.scss`.
+5. No inline styles; reuse `src/assets/components/` partials; no new SCSS unless no component fits.
+6. Every state: loading (`app-shrimmer-loader` / `lottie-loader`), empty (`h6.subtext`), error (`app-inline-status-message` or the inline error pattern Brands uses).
+
+**Figma part → IVY component**
+
+| Figma part | Build with |
 |---|---|
-| Main Storyboard page | `193-15201` |
-| Edit idea | `193-17666` |
-| Edit individual scene | `193-16331` |
-| Regenerate still pop-up | `193-16281` |
-| Still preview pop-up | `193-16316` |
-| Dragging a scene | `193-16778` |
-| Scene reordered | `193-17223` |
-| Voice picker (Vigneshwaran) | `193-15644` |
-| Music picker (Vigneshwaran) | `193-15888` |
+| Left nav, top bar | `app-iconheader` (existing) |
+| Brand selector, Add credits, balance | Existing header plus Hemanth's credit components (🔗) |
+| Step bar 1 Brief · 2 Concepts · 3 Create · 4 Share | `app-step-progress-bar` (as on the other Brands steps), Concepts active |
+| Back to concepts | `.quaternary` text link, as Step 2's "Edit brief" |
+| Concept title, summary line | `h1.primary-heading`, `h6.subtext` |
+| The idea card, Voiceover card, Music card | Brands card/well classes from `_brands-page.scss` (as Step 2's concept cards) |
+| Edit idea inputs | `app-input-field` / `app-textarea-field` from `form-fields`, `app-form-actions` for Cancel/Done |
+| On/off toggles | Existing switch used in the app's forms (confirm the class) |
+| Audio preview | `TrackPlaybackService.playInBar` + `app-player-bar` (as Step 2's jingle) |
+| Buttons | `.button` (primary), `.button.secondary`, `.button.tertiary`, `.quaternary` |
+| Scene row | Custom row in Brands card style (no list component fits), still via the existing image/thumbnail styles |
+| Scene edit in place | `form-fields` inputs, `app-select-field` for duration |
+| Drag and drop | `@angular/cdk/drag-drop` (already installed) with IVY colours for the drag preview and placeholder; move up/down buttons as the accessible alternative |
+| Still preview pop-up | Step 2's large frame view (`.clip-player-overlay` / `.clip-player-box`, Esc to close) |
+| Regenerate pop-up, delete confirm | Existing pop-up pattern (`.popup-del-bg > .popup-content`, `_delete-popup`), credit confirmation from Hemanth (🔗) |
+| Voice and Music pickers | Vigneshwaran's shared components (🔗); until ready, only the Change button and an integration point |
+| Generation progress in a scene | `lottie-loader` (`compact`) inside the still |
+| Footer | Brands `.grouped-btn` footer (as Step 2): Use this concept / Continue, Save and finish later |
 
 ## 3. Requirements checklist
 
@@ -341,17 +484,32 @@ Coordinate directly. **Don't wait** for every page: build and test the Storyboar
 | 20 | Organisation and brand-level data isolation | ⬜ ❌ owner-only today (21.5) |
 | 21 | Existing campaign functionality still works | ⬜ |
 
-## 6. Plan
+## 6. Plan (step by step)
 
-| # | Step | Status |
-|---|---|---|
-| 1 | Read the existing code (read-only) | ✅ Section 7 |
-| 2 | Agree with Pradeepraj: stable scene ids, how stills follow a scene, approved version, creative direction, opening image, step position. Also Vigneshwaran (picker output), Hemanth (credit component, image price), Santhosh (step position, next step), Alwin (organisation/brand access) | 🟡 21 Dec: one message to all five drafted, SK to post in the Brands channel |
-| 3 | Backend: extend concept/scene/media data, APIs, validation, migrations, tests | ⬜ |
-| 4 | Page: shell and data, creative idea, scenes, edit, reorder, add/remove, preview | ⬜ |
-| 5 | Stills: generate missing, regenerate one, per-scene states, credit boundary | ⬜ |
-| 6 | Voice and music boundary (pickers), credit estimate, approval, footer and navigation | ⬜ |
-| 7 | Tests, dev environment, demo, post in the Brands channel | ⬜ |
+| # | Step | Details | Status |
+|---|---|---|---|
+| 1 | Read the existing code | Brands campaigns, concepts, scenes, stills, media, async jobs, credits, access, shared UI | ✅ Section 7 |
+| 2 | Requirements checklist from the written task | Every point of Vernon's message, with today's state | ✅ Section 3 |
+| 3 | Figma screens and call notes | Screens described, features not in the task listed, IVY UI mapping | ✅ Sections 1a, 2, 2a |
+| 4 | Raise with Vernon | The Figma features in 2.9 that Flicks doesn't have; confirm voice/music picker owner (Shanmugam or Vigneshwaran) | ⬜ |
+| 5 | Agree data with the team | Pradeepraj: stable scene ids, approved version, creative direction, opening image. Vigneshwaran: picker output. Hemanth: credit component, image price. Santhosh: next step. Alwin: organisation/brand access | ⬜ Message drafted |
+| 6 | Page shell | Route under Concepts, `app-step-progress-bar` with Concepts active, Back to concepts, concept title, summary line, footer; loading/empty/error states; real data from `GET /concepts/selected` | ⬜ |
+| 7 | Idea card | Show idea, hook, CTA; edit in place; Cancel/Done; save as a new concept version with `base_version`; no credits; no scene regeneration | ⬜ |
+| 8 | Scenes list | Dynamic rows from the concept version, still or placeholder, total duration and count computed | ⬜ |
+| 9 | Edit scene | In-place edit, duration validation, new version saved, still kept, "may not match" note when the visual changes | ⬜ needs scene ids for 11.2 |
+| 10 | Still preview | Large view pop-up, scene info, Esc/close, back to the same position, signed URL | ⬜ |
+| 11 | Reorder | cdk drag-drop, drop placeholder, numbers update, move up/down alternative, saved order, nothing regenerated | ⬜ needs scene ids |
+| 12 | Add / remove scene | New row with empty still, confirm on remove, shared media never deleted | ⬜ |
+| 13 | Generate and regenerate stills | Existing Flicks/Brands still generation per scene; per-scene states; old still kept until success; credit confirmation boundary | ⬜ 🔗 Hemanth |
+| 14 | Voice and music | Show saved choice, Change opens the shared picker, on/off = none | ⬜ 🔗 picker owner |
+| 15 | Credit estimate | Consumed / remaining / next action; "unavailable" when no price | ⬜ 🔗 Hemanth |
+| 16 | Approve and hand off | Validate, save the approved version, Continue to the next step from the workflow config | ⬜ 🔗 Santhosh |
+| 17 | Backend | Only what's missing, in the existing concept/media tables; validation, access, conflicts, migrations, tests | ⬜ |
+| 18 | Tests | Unit tests (ivy-app specs, ivy-api Jest), functional check in the browser | ⬜ |
+| 19 | Screenshots to Vernon | During the day, per the call | ⬜ each working day |
+| 20 | Delivery | Dev URL, branch and commit, test results, short demo in the Brands channel | ⬜ |
+
+**Clean-code rule for every step:** reuse the shared services and components, no repeated code, and clean up subscriptions, timers and stored data when the page closes.
 
 ## 7. What exists today (step 1, read-only)
 
@@ -396,6 +554,6 @@ Checked on `feature/brands-storyboard`: the concept, media and Step 4 code is th
 - **Blocked:** no Figma access.
 
 **21 Dec**
-- **Done:** questions for Pradeepraj, Vigneshwaran, Hemanth, Santhosh and Alwin drafted in one Brands message.
-- **Blocked:** Figma access; answers on scene ids and the approved version before backend work.
-- **Next:** page shell (route, layout, selected concept and scenes from the current APIs) while waiting.
+- **Done:** Figma screenshots saved and each screen described; call notes with Vernon (reuse Flicks, save all versions, screenshots during the day); IVY UI mapping; step-by-step plan; team questions drafted.
+- **Open:** screen 7 (scene reordered) screenshot; Figma features not in the task to raise with Vernon; answers on scene ids and the approved version.
+- **Next:** page shell with IVY components against the current APIs.
