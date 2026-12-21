@@ -21,7 +21,7 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 | 1 | Record Vernon's decision in the docs | ✅ |
 | 2 | Tell Pradeep what the console needs from the Create permission change | ✅ Posted; all points covered in his branch |
 | 3 | Backend change: gateway reads Creations View/Create from User Management | ✅ Pradeep, `feature/Flicks-ByteDance-creations-permission` (`5ba8ab36d`): generate needs Creations Create, read needs View or Create, old generator list ignored, `GET /models` returns `access: { canGenerate, canSeeUsage }`; visibility unchanged (own jobs only). His tests pass locally (112/112). Local ivy-api switched to this branch for the browser check |
-| 4 | Console follows the server's `access` | 🟡 Done, uncommitted: `access$` from `/models` in `AiGatewayService`; one `ConsoleAccessService` decides Flick it!, Use as input, Same settings again and the Usage link; Generate shows "You do not have access" when `canGenerate` is false; older backend falls back to Creations Create. Console tests 111/111, type check OK |
+| 4 | Console buttons and the new `access` answer | ✅ Decided: **follow Music and Video**, buttons use the app permission `permissions.canCreate('creations')` (as Music's Add Music, and as the console already did in `6508b8d94`). The `access` change was tried and removed; no console change needed. Console tests 101/101 |
 | 5 | Create-button browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), Create on (buttons shown, generation works) | ⬜ SK to run, restart ivy-api first |
 | 6 | Push `feature/Flicks-ByteDance-console-followups` (10 commits on dev). Checked: no workflow runs on a feature-branch push; `environment.ts` not committed | ⬜ Waiting for SK's go |
 
@@ -34,24 +34,20 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 5. `GET /models` returns `canGenerate` and `canSeeUsage`, so the console buttons never disagree with the server.
 6. Send the branch and tip; I test with the TF user, Create off then on, and post screenshots.
 
-## 4. Console change (task 4)
+## 4. Console and `access` (task 4)
 
-| File | Change |
-|---|---|
-| `shared/api/ai-gateway.service.ts` | `GatewayAccess`, `readAccess()` (both flags must be booleans, otherwise "not said"), `access$` set from `/models` and cleared on error |
-| `ai-gateway-console/console-access.service.ts` (new) | `canGenerate()`: server answer, else app Creations Create. `canSeeUsage()`: server answer, else shown as before |
-| `console-shell` | Flick it! uses `canGenerate()`; Usage link left out when `canSeeUsage()` is false |
-| `library`, `job-detail` | Use as input / Same settings again use `canGenerate()` (was the app permission directly) |
-| `ai-gateway-console.util.ts`, `generate` | Blocked state when the server says the user cannot generate: "Generating needs the Creations Create permission" |
-| `console-access.spec.ts` (new) | 10 tests: parsing, server answer wins both ways, fallback, error clears the answer, frame buttons, Library button, Generate blocked state |
-
-**Clean-up:** the permission rule was repeated in three components; now one service. No new subscriptions or timers; `access$` is cleared on a failed `/models`, so a stale "yes" is never kept.
+1. Pradeep's `/models` now returns `access: { canGenerate, canSeeUsage }`.
+   1. `canGenerate`: true when the user's `user_section_permissions` row for `creations` has `can_create = 1` (the same as Creations Create).
+   2. `canSeeUsage`: true only for users on the labelAdmin or gatewayAdmin list in the backend `.env`; not from User Management.
+2. Decision (SK): follow Music and Video, which show buttons from the app permission, not from an API answer. The console keeps `permissions.canCreate('creations')`.
+3. Known difference to keep in mind: the app permission returns true when a user has no `creations` row, while the backend refuses; the server stays the final check (403).
+4. Usage link: shown as before; the server refuses users who are not labelAdmin or gatewayAdmin.
 
 ## End-of-day summary
 
 - **Done:**
   1. Vernon's permission decision recorded; message to Pradeep posted.
-  2. Console follows the server's access answer (111/111 tests).
+  2. Console checked against Pradeep's change: no change needed, buttons follow Creations Create like Music.
   3. Push checked and ready.
 - **Not done / waiting:**
   1. Browser check with TF (Create off, then on) and screenshots.

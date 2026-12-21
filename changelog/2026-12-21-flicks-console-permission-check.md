@@ -1,0 +1,9 @@
+---
+title: Flicks console – buttons follow Creations Create, like Music
+tags: [docs]
+---
+
+- Pradeep's backend now takes generate from Creations Create and read from Creations View or Create.
+- The console keeps the app permission for its buttons, the same way Music and Video do, so no console change is needed.
+- Browser check with the TF test user next.
+- Details: [Flicks 21 Dec](@site/docs/tasks/2026-12-21-flicks-console.md).
