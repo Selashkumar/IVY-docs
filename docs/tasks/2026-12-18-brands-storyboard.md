@@ -53,7 +53,7 @@ Pradeep, Selash and Vernon. Speaker names in the transcript are not labelled; th
 
 ## 2. Figma screens
 
-File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Screenshots received 21 Dec. The Figma is a **light wireframe, not the IVY theme**: use it for structure and behaviour only, and build with IVY components and styles (section 2a).
+File: IVY Amplify 2.0 – Brand Campaign Journey (`Zbee6ITkHPrcqNEE2zgpcb`). Screenshots received 21 Dec; **replaced the same day with clear full-resolution exports (2880 px wide)**, which are the reference for building. The Figma is a **light wireframe, not the IVY theme**: use it for structure and behaviour only, and build with IVY components and styles (section 2a).
 
 | # | Screen | Node | Screenshot |
 |---|---|---|---|
@@ -686,7 +686,7 @@ The other developers already have code in the Brands pages. Changing it now woul
 | 1 | Check the old UI (Step 2, Flick review scenes, Sparkle video scenes) and decide what the Storyboard reuses as is | ✅ user checked |
 | 2 | Gap list: Figma + written task vs what exists | ✅ section 12 |
 | 3 | Storyboard folder with its own service and model (reads existing APIs only) | ✅ 21 Dec, section 13 |
-| 4 | Page and sections as separate components: idea, voiceover, music, scenes, scene row, footer | ⬜ |
+| 4 | Page and sections as separate components: idea, voiceover, music, scenes, scene row, footer | ✅ 21 Dec, section 14 |
 | 5 | Scene edit, add/remove, still preview, per-scene stills (existing calls) | ⬜ |
 | 6 | Reorder, approved version, voice/music pickers, credits, hand-off (with Pradeepraj, Vigneshwaran, Hemanth, Santhosh) | 🔗 |
 | 7 | Tests and screenshots to Vernon during the work | ⬜ |
@@ -744,6 +744,38 @@ All new code is in `src/app/users/brands/brand-storyboard/`:
 
 **How to check it:** open `/brands/step2/<campaignId>/storyboard` for a campaign with a selected concept. Without one, the page says "Select a creative concept first".
 
+## 14. Task 4: main page from the clear Figma (21 Dec)
+
+Built from screenshot 1 (main page), with IVY components, the dark theme and `UI_GUIDELINES.md`. Everything stays in `users/brands/brand-storyboard/` (section 11).
+
+**Components**
+
+| Figma part | Built as |
+|---|---|
+| Back to concepts, concept title, steps | `app-step-progress-bar` with `customHeader` and a projected `[stepBarHeader]` block (no change to the shared component) |
+| "Concept #N · Storyboard · N sec · N scenes" | `h6.subtext`; length = sum of scene durations |
+| The idea card | `storyboard-idea` component: `h3`, idea, hook and CTA with a left rule, Edit (inactive) |
+| Voiceover and Music cards | one `storyboard-audio-card` component used twice: letter circle (voice) or square cover (music), name, details, Change (inactive). Music shows the Sparkle jingle once made |
+| Scenes heading, Play storyboard | `h2.primary-color`, `.button.tertiary` (inactive, Vernon to confirm) |
+| Scene row | `storyboard-scene` component: drag handle, still or "No still yet" with expand button, "Scene N · Ns", title, Voiceover / On-screen text / Visual, Regenerate (or Generate) still, Edit, delete (all inactive for now) |
+| + Add scene | dashed box (inactive) |
+| Footer | global `.grouped-btn`: **Use this concept** (wording confirmed by the clear Figma), Save and finish later, "Credit estimate unavailable" |
+
+**Rules followed**
+
+1. Colours only from `_variables.scss` (`$slate-*`): no hex codes; dark theme, not Figma's light wireframe.
+2. Spacing on the 8 px grid; 4 px only for corner radius; no inline styles (still shape is a class: portrait 9:16, landscape 16:9, square 1:1).
+3. No invented numbers: credit costs from Figma (10, 60, 400, 1,500) are not shown; they come from Hemanth's pricing.
+4. Buttons whose step is not built yet are shown as in Figma but disabled, so the layout matches and nothing pretends to work.
+5. Loader: `app-lottie-loader` (as on the other Brands pages). The guidelines' `app-shrimmer-loader` does not exist in this codebase; `app-inline-status-message` is success-only, so errors use the Brands `red-txt` pattern.
+6. The page no longer loads the brief: brand context is the top bar's, as in Figma.
+
+**Not yet (later steps):** Voiceover/Music on/off toggles (no saved field yet, and no shared switch component), audio waveform players, "Edited" badge, drag and drop.
+
+**Tests:** new specs for the scene row (4) and audio card (3), page spec updated (10). Brands specs 112 of 112 pass; AOT strict template check passes.
+
+**Old code to replace at the end (added):** the step bar uses `BRAND_STEPS` (Campaign brief, Creative concepts, Influencers, Create videos); Figma shows Brief · Concepts · Create · Share, which is Santhosh's workflow (`brands/new-campaign`).
+
 ## End-of-day summary
 
 **18 Dec**
@@ -757,4 +789,5 @@ All new code is in `src/app/users/brands/brand-storyboard/`:
 - **Done (later):** analysed the UI the team already built (section 10.1); Step 2 already covers idea/scene editing, add/remove, refine, stills, still view, jingle and versions. Wrote the task order (10.2). Page shell put on hold.
 - **Decided:** build the Storyboard as separate new code on our own branch, no edits to other developers' code; merge everyone in and replace the old code only at the end (section 11). Page shell stashed.
 - **Done (later):** gap list (section 12); task 3, Storyboard folder with its own service and model, only one route line in an existing file (section 13).
-- **Next:** task 4, split the page into section components (idea, voiceover, music, scenes, scene row, footer).
+- **Done (later):** clear Figma screenshots saved; task 4, main page rebuilt from them as section components (section 14).
+- **Next:** task 5, Edit idea in place (screenshot 2) with the app's form-field inputs.
