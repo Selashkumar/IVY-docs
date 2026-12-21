@@ -970,6 +970,14 @@ Note: the finished pages use 8px corners (UI_GUIDELINES says 4px), so the Storyb
 7. Stale version: open the page in two tabs, save in one, then save in the other: the 409 message shows, edits stay.
 8. Stop the API, save: "We could not save your changes…", edits stay.
 
+## 22. Commit (21 Dec)
+
+| Repo | Branch | Commit | What |
+|---|---|---|---|
+| ivy-app | `feature/brands-storyboard` | `7f5d4f052` feat(brands): Storyboard page with in-place idea edit | 25 files: the `brand-storyboard` folder, `shared/utils/time-format.util` (+ spec), the route line in `user.routes.ts`. `environment.ts` left out. Not pushed |
+
+Contents: main page (tasks 3–4), performance pass (15), Figma match (19), Music and Video page look (20), edit idea (21). 131/131 tests, build check passes.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -985,4 +993,7 @@ Note: the finished pages use 8px corners (UI_GUIDELINES says 4px), so the Storyb
 - **Done (later):** gap list (section 12); task 3, Storyboard folder with its own service and model, only one route line in an existing file (section 13).
 - **Done (later):** clear Figma screenshots saved; task 4, main page rebuilt from them as section components (section 14).
 - **Done (later):** performance and reuse pass: view model built once, OnPush, unsubscribe on destroy, shared `formatClock` (section 15).
-- **Next:** task 5, Edit idea in place (screenshot 2) with the app's form-field inputs.
+- **Done (later):** existing component check (16), local test data (17), status and review steps (18), Figma match (19), same look as the Music and Video pages (20).
+- **Done (later):** task 5, edit the idea in place (21). Page committed on `feature/brands-storyboard` as `7f5d4f052`, not pushed (22).
+- **Waiting:** Vernon on the shared Flick scene component (16).
+- **Next:** task 6, edit one scene in place (screenshot 3).
