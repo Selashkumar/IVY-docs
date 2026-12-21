@@ -1018,6 +1018,22 @@ The user checked task 6 in the browser against Figma.
 
 143/143 tests, build check passes.
 
+## 25. Second round of fixes after the browser check (21 Dec)
+
+The user checked again in the browser (screenshot 13).
+
+| Found | Fix |
+|---|---|
+| The length list was the browser's own white list with a scrollbar | Replaced by the app's action menu (`assets/components/action-dropdown`, the same menu as Flick's scene menu): dark list under "5s ⌄", the current length in `$sparkle-500`, a thin `$slate-400` scrollbar, closes on a pick or a click outside |
+| The voiceover box showed a scrollbar | Voiceover and visual boxes grow to fit their text. New shared directive `textarea[appAutoGrow]` in `src/app/shared/directives/`, usable on any page |
+| Edit on the idea did nothing while a scene was open | No more locking: Edit on another card closes the open one and opens the new one. Its changes are already saved, because leaving a field saves it. If a save is running, the switch waits for it, and is dropped if the save fails (so the message stays visible) |
+| The idea did not save on clicking away | The idea now saves each field when you leave it, as the scenes do, with Saving… / ✓ Saved. "Keep scenes as they are" saves what is left and closes, as Done |
+| Saving… / ✓ Saved on the scene title | Covered by a new page test that renders the real page and cards, types, clicks away and checks Saving… then ✓ Saved |
+
+**Code.** The idea card and the scene row now share one base, `in-place-edit.ts` (`InPlaceEdit`). It holds the form, the change check, saving on leave, ✓ Saved, and running a Done or save pressed during a save once it ends. Each card only says which fields it has. Done stays clickable while saving; it waits for the save.
+
+**Tests.** New `brand-storyboard.page.spec.ts` renders the page with the real cards and covers the scene title, the length menu, idea Edit while a scene is open, and switching during a save. 148 of 148 storyboard tests pass, and the build check passes. A colleague's `EnrichedProfilePanelComponent` test timed out once when the whole Brands folder ran together. It passes on its own, and this work does not touch it.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1036,5 +1052,5 @@ The user checked task 6 in the browser against Figma.
 - **Done (later):** existing component check (16), local test data (17), status and review steps (18), Figma match (19), same look as the Music and Video pages (20).
 - **Done (later):** task 5, edit the idea in place (21). Page committed on `feature/brands-storyboard` as `7f5d4f052`, not pushed (22).
 - **Waiting:** Vernon on the shared Flick scene component (16).
-- **Done (later):** task 6, edit one scene in place (23). Not committed yet: waiting for the browser check.
+- **Done (later):** task 6, edit one scene in place (23), with two rounds of fixes after the browser check (24, 25). Not committed yet: waiting for the user's check.
 - **Next:** task 7, generate and regenerate stills (screenshot 4).
