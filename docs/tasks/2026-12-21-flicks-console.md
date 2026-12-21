@@ -21,7 +21,7 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 | 1 | Record Vernon's decision in the docs | ✅ |
 | 2 | Tell Pradeep what the console needs from the Create permission change | ✅ Posted; all points covered in his branch |
 | 3 | Backend change: gateway reads Creations View/Create from User Management | ✅ Pradeep, `feature/Flicks-ByteDance-creations-permission` (`5ba8ab36d`): generate needs Creations Create, read needs View or Create, old generator list ignored, `GET /models` returns `access: { canGenerate, canSeeUsage }`; visibility unchanged (own jobs only). His tests pass locally (112/112). Local ivy-api switched to this branch for the browser check |
-| 4 | Console buttons and the new `access` answer | ✅ Decided: **follow Music and Video**, buttons use the app permission `permissions.canCreate('creations')` (as Music's Add Music, and as the console already did in `6508b8d94`). The `access` change was tried and removed; no console change needed. Console tests 101/101 |
+| 4 | Console buttons and Usage follow the app permission | 🟡 Follow Music and Video: buttons use `permissions.canCreate('creations')` (already in `6508b8d94`). New: Usage link also needs Creations Create (uncommitted, 103/103). Backend Usage rule: Pradeep |
 | 5 | Create-button browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), Create on (buttons shown, generation works) | ⬜ SK to run, restart ivy-api first |
 | 6 | Push `feature/Flicks-ByteDance-console-followups` (10 commits on dev). Checked: no workflow runs on a feature-branch push; `environment.ts` not committed | ⬜ Waiting for SK's go |
 
@@ -41,7 +41,8 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
    2. `canSeeUsage`: true only for users on the labelAdmin or gatewayAdmin list in the backend `.env`; not from User Management.
 2. Decision (SK): follow Music and Video, which show buttons from the app permission, not from an API answer. The console keeps `permissions.canCreate('creations')`.
 3. Known difference to keep in mind: the app permission returns true when a user has no `creations` row, while the backend refuses; the server stays the final check (403).
-4. Usage link: shown as before; the server refuses users who are not labelAdmin or gatewayAdmin.
+4. **Usage link (SK, 21 Dec): shown only with Creations Create**, the same rule as Flick it!. `console-shell` filters the Usage page button with `permissions.canCreate('creations')`; 2 new tests in `create-permission.spec.ts`. Console tests 103/103, type check OK. Uncommitted.
+5. Backend still allows Usage only for labelAdmin and gatewayAdmin, so a user with Create sees the link but gets "no access" until Pradeep changes it. Asked him to open Usage with Creations Create (showing that user's own spend).
 
 ## End-of-day summary
 
