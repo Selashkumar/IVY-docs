@@ -790,6 +790,45 @@ The user asked for no UI lag, reusable code and clean-up on destroy.
 
 **Tests:** view builder (6), page (5), service (4), scene row (4), audio card (3), `formatClock` (2). 115 of 115 pass; AOT strict template check passes. Scan: no getters, no template calls, no subscription without clean-up.
 
+## 16. Existing component check (21 Dec)
+
+Checked every part of the Storyboard against what the app already has, with Vernon's rules (it is all Flicks, reuse, one version of each capability, raise anything Flicks lacks).
+
+**A. Shared components and styles, used as they are**
+
+| Storyboard part | Existing | Status |
+|---|---|---|
+| Page shell, header, footer | `render-blk`, `app-iconheader`, `app-iconfooter` | ✅ used |
+| Back link, title, steps | `app-step-progress-bar` (`customHeader` slot) | ✅ used |
+| Loading | `app-lottie-loader` | ✅ used |
+| Buttons, footer bar | global `.button`, `.secondary`, `.tertiary`, `.quaternary`, `.grouped-btn` | ✅ used |
+| Concept, stills, jingle data | `BrandConceptsService` | ✅ used, not changed |
+| Edit idea / edit scene inputs | `form-fields`: `app-input-field`, `app-select-field`, `app-form-actions` | for tasks 5–6 |
+| Confirm pop-ups (delete scene, discard) | `_delete-popup` partial (`.popup-del-bg`), as Step 2 | for later tasks |
+| Jingle / voice preview playback | `TrackPlaybackService.playInBar` + `app-player-bar`, as Step 2 | for the audio task |
+| Drag and drop | `@angular/cdk/drag-drop` (installed) | for the reorder task |
+| Scene actions menu (if needed on small screens) | global `action-dropdown` partial, as Flick and Step 2 | available |
+
+**B. Exists, but only written inside another page (no component to import)**
+
+| Storyboard part | Where it is today | Note |
+|---|---|---|
+| **Scene card**: still, title, prompt, Regenerate, duplicate, move, delete | **Flick** `music-flick` "Review scenes" (`fl-scene*`, page-scoped styles). Static demo data | Closest match. Vernon: the Storyboard is Flicks; one Flicks version |
+| Scene with frame + Visual / Voiceover / On-screen | Brands Step 2 Preview panel (`concept-preview-scene`) | Page-scoped |
+| Large still view | Step 2 frame view and Clips detail (`clip-player-*`), page-scoped | For the still preview task |
+| Section wells | Spark (`sp-section`, `sp-lyrics`), page-scoped | – |
+| Summary card | PopIt `app-sd-audio-characteristics` | Audio-specific inputs, does not fit the idea card |
+
+**C. Does not exist anywhere**
+
+1. On/off switch component (each module styles its own).
+2. Audio row with waveform.
+3. Drag-handle and expand icons.
+4. Regenerate pop-up with Current / New 1 / New 2.
+5. A component for the idea card or the voice/music cards.
+
+**Decision needed (scene card):** per Vernon, the scene card should be **one Flicks component**, not a second copy. Option: build it once as a new shared Flick scene component (new files, so no conflict), use it in the Storyboard now, and at the end swap `music-flick`'s inline copy (and Step 2's preview scene) to it (section 11). Its layout differs from Figma's row, so raise with Vernon first ("in Flicks we don't have this layout").
+
 ## End-of-day summary
 
 **18 Dec**
