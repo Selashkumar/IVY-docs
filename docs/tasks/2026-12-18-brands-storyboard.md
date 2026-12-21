@@ -978,6 +978,33 @@ Note: the finished pages use 8px corners (UI_GUIDELINES says 4px), so the Storyb
 
 Contents: main page (tasks 3–4), performance pass (15), Figma match (19), Music and Video page look (20), edit idea (21). 131/131 tests, build check passes.
 
+## 23. Task 6: edit one scene in place (21 Dec, Figma 03)
+
+**Built**
+
+| Part | What it does |
+|---|---|
+| Edit (scene row) | Opens that row in place; the row is raised on Spark's tile surface (`$slate-700`, 8px). Regenerate still stays; Edit and Delete give way to "✓ Saved" and Done (Figma) |
+| Fields | Scene title, Length (dropdown 1–90 s, the API's range), Voiceover, On-screen text, Visual, with the shared `app-input-field`; API limits 120 / 1000 / 200 / 1000 characters |
+| Saving | Figma has no Save button, only "Saved": a changed field is saved when it is left, a new length at once. Each save is a new concept version with the existing concept save (that scene changed, the rest as it is). "Saving…", then "✓ Saved" until the next change |
+| Done | Saves what is left, then closes; nothing changed: closes. Pressed while a save runs, it waits for that save, then closes (dropped if the save fails) |
+| Still note | "Once you're done, regenerate the still so it matches the new visual direction." once the visual changed and the scene has a still (Figma) |
+| One edit at a time | While the idea or a scene is open, the other Edit buttons are off |
+| Errors | Same as the idea (409, 422, other); 422 paths `scenes.<i>.<field>` shown under that scene's fields; edits stay |
+| Code | One save path and one subscription for idea and scenes (`runSave`), shared `EditState`; service `saveScene` reuses `BrandConceptsService.save`; the scene form and its subscriptions are dropped when editing ends. 141/141 tests, build check passes |
+
+**Not built:** the "Edited" badge (no changed flag in the data, Vernon to confirm). **Known gap:** as with the idea, any save marks the stills as from an earlier version (scene ids, Pradeepraj).
+
+**Test steps** (campaign 1; `node brands-storyboard-seed.js add` resets it)
+
+1. Scene 2 Edit: the row is raised, fields show the scene values, other Edit buttons and the idea Edit are greyed out.
+2. Change the title, click outside: "Saving…", then "✓ Saved"; the header line still shows the scene's length.
+3. Pick a new length: saved at once; the page summary and Play storyboard total change.
+4. Change the visual: the redraw note appears.
+5. Type in a field and click Done straight away: it saves, then closes, showing the new text.
+6. Edit, Done without changes: closes.
+7. Two tabs: save the scene in one, then in the other: the 409 message, edits stay.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -996,4 +1023,5 @@ Contents: main page (tasks 3–4), performance pass (15), Figma match (19), Musi
 - **Done (later):** existing component check (16), local test data (17), status and review steps (18), Figma match (19), same look as the Music and Video pages (20).
 - **Done (later):** task 5, edit the idea in place (21). Page committed on `feature/brands-storyboard` as `7f5d4f052`, not pushed (22).
 - **Waiting:** Vernon on the shared Flick scene component (16).
-- **Next:** task 6, edit one scene in place (screenshot 3).
+- **Done (later):** task 6, edit one scene in place (23). Not committed yet: waiting for the browser check.
+- **Next:** task 7, generate and regenerate stills (screenshot 4).
