@@ -920,6 +920,27 @@ Compared my browser screenshot with Figma 01 section by section. Rule from the u
 
 Not added, because there is no data and nothing is invented: "10 credits" on Regenerate still and the credit sentence in the footer (Hemanth's pricing), the "Edited" badge (Vernon to confirm), a chosen voice (Vigneshwaran). The switch, Change, Edit, Delete and Regenerate are in Figma's place and greyed out until their tasks. The title follows the guideline size (h1 20px), not Figma's larger title. Checks: build check passes, 119/119 tests.
 
+## 20. Same look as the Music and Video pages (21 Dec)
+
+Rule from the user: no new colours, font sizes or spacing; copy what the finished Music and Video pages use. Every Storyboard value now comes from one of them:
+
+| Storyboard part | Copied from | Values |
+|---|---|---|
+| Cards (idea, voiceover, music) | Spark tile `.sp-version` (PopIt `sd-know-card`) | `$slate-700`, 8px radius, 24px padding (16px on phones) |
+| Card title row | Spark `.sp-panel-title` | 12px under the title |
+| Labels and values | Spark details, Flick scene | `h6.subtext` label, global `p` text, `h3` titles, `h6.subtext` scene line (not bold) |
+| Dividers, left rules, waveform | Spark `.sp-detail` | 1px `$slate-400` |
+| Still box | Flick `.fl-scene-still` | `$slate-500`, 8px radius |
+| Expand button | Flick `.fl-board-arrow` | round, 1px `$slate-400`, `$slate-900`, `$sparkle-500` icon |
+| Avatar, cover | Spark `.sp-next`, Flick `.fl-scene-num` | `$slate-500` |
+| Play / pause | Spark `.sd-chip-play` | 34px, `$sparkle-500` circle to play, `$pink-500` to pause |
+| On/off switch | shared table `.ct-toggle-switch` | 36×20, 16px thumb, thumb `$sparkle-500` when on; track `$slate-300` (the table uses hex #686868, nearest token) |
+| + Add scene | Video clips editor `.seq-ghost` | 1px dashed `$slate-400`, 8px radius |
+| Disabled controls | shared table switch | opacity 0.35 |
+| Buttons, headings, footer bar | global `.button` variants, `h1`–`h6`, `.grouped-btn` | unchanged |
+
+Note: the finished pages use 8px corners (UI_GUIDELINES says 4px), so the Storyboard follows the pages. Checks: build check passes, 119/119 tests.
+
 ## End-of-day summary
 
 **18 Dec**
