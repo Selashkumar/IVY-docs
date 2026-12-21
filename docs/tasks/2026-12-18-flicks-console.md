@@ -33,8 +33,8 @@ Still needs approval: production deploys, real security or access changes, new s
 |---|---|---|
 | 1 | Permission matrix (Vernon, 17 Dec 8:00 PM): short, review only | ✅ Done and posted in #flick (section 3). Waiting for Vernon/Pradeep to confirm the mapping |
 | 2 | Simulated demo recording (Seedance, end to end) | ✅ Recorded 18 Dec 11:05 and posted in #flick; captioned and cut: `Flicks-console-17Dec-evidence/6-01-demo-simulated-seedance-end-to-end-captioned.mp4` (2 min 38 s, 3.9 MB). Cut: the opening Dashboard and ~4 s where the Open button showed a token link. Captions say the "Real test" items are local test files added by hand to the local database, not Seedance output. Not in the video: failure and slow job (need Pradeep's simulated trigger), duplicate submit (tests only) |
-| 3 | Browser check of the create-button change (`6508b8d94`) | ⏸ Tried with the UI-created test user TF (Creations View, Create, Approve, Delete all on): Jobs and Library say "You do not have access", so the buttons are never reached. Cause: the gateway reads roles only from the `.env` list (TF has none; SK has generator and gatewayAdmin) and ignores User Management (finding F5). Vernon, 16 Dec: "generation requires explicit authorised Generator capability, not admin status alone". Asked Vernon in #flick which way to go (see section 3a). Waiting for his answer |
-| 4 | Push the console branch after Write access | ❌ Waiting for Write access |
+| 3 | Browser check of the create-button change (`6508b8d94`) | ⏸ TF (UI-created, Creations View/Create/Approve/Delete on) gets "You do not have access": the gateway reads roles only from the `.env` list (finding F5). **Vernon decided 18 Dec 9:38 PM: Creations Create is the generate permission** (section 3a). Redo with TF once Pradeep's backend change is in |
+| 4 | Push the console branch after Write access | 🟡 Write on ivy-app granted by Beno 18 Dec 9:56 PM (after protect-dev-stage was applied). Branch `feature/Flicks-ByteDance-console-followups` checked: 10 commits on dev, no workflow runs on a feature-branch push. Push when SK says |
 | 5 | **Library batch change** (Vernon 11:59, handed over by Pradeep 12:16): run `feature/Flicks-ByteDance-library-metadata` (`b62fded65`) against my real local database (only tested with mocks), label isolation, switch the Library to `GET /jobs?include=assets` + `POST /assets/urls`, count requests before/after | ✅ Committed `e0b46fbf5`; browser checked against Pradeep's branch (2 calls per page) |
 | 6 | **Runway in the console** (Vernon 10:47, Pradeep 11:39): branch `feature/Flicks-ByteDance-runway-pricing` (`550e0dbe7`), gen4.5 and gen4-turbo | ✅ Committed `748bec75e`; browser checked on Pradeep's branch (simulated) |
 | 7 | **capabilities.form** (proposed by me, Pradeep 3:51 PM, approved by Vernon 4:59 PM): Generate built from the server's form block | ✅ Committed `34bc798ef` and `be3f2deff`; browser checked against `08d28f81c` (simulated). Waiting for Pradeep to publish the two image combination rules |
@@ -47,6 +47,14 @@ A user created in User Management with Creations View, Create, Approve and Delet
 2. Use the existing Creations "Create" as the Generate permission, and remove the separate generate access in the backend role list.
 
 Rules already set by Vernon: generation needs an explicit Generator permission, not admin status alone (16 Dec); keep the current backend checks, no `.env` role additions, no authorisation change until decided (17 Dec 8:00 PM, 18 Dec 4:59 PM). Nothing changed until he answers.
+
+**Vernon's answer (18 Dec, 9:38 PM):** "use the existing Creations Create permission for generation. We do not need a separate Generate permission. Follow the existing Amplify User Management model and maintain label-level access restrictions."
+
+1. Backend (Pradeep, starting Mon 21 Dec): the gateway takes generate from Creations Create in User Management, and keeps label-level restrictions.
+2. Console: Flick it!, Use as input and Same settings again already follow Creations Create (`6508b8d94`). Check against Pradeep's change; no separate Generate toggle.
+3. Then redo task 3 with TF: Create off → buttons hidden and generation refused; Create on → buttons shown and generation allowed.
+
+**Same evening (for context):** the real test runs were done on Cloud Run within budget: Seedance 4 of 4 and Runway 5 of 5, USD 3.42 in total (Pradeep 10:39 PM). Clips sent to Vernon as zip files.
 
 ## 3. Permission matrix
 
