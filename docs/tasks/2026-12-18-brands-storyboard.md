@@ -1181,7 +1181,7 @@ Tests: Storyboard and shared scenes 85 of 85; all Brands and shared 178 of 178; 
 | Code written twice | The idea, one scene and the scene list now share one save in the service (`saveScenesOrIdea`); the page shares one error message helper |
 | A scene without a still showed only "Still 6", no box | The still box was `$slate-500`, the page's own colour. It now sits one step off its surface: `$slate-700` on the page, `$slate-500` in the still pop-up, an open row and a lifted row (`--scene-still-bg`). Same for 9:16, 16:9 and 1:1 boxes |
 | The lifted row had a scrollbar and did not look like Figma 06 | Its height follows its content, no scrollbar; on the cards' surface with the card padding, rounded, with a shadow |
-| No tilt, not smooth | The lifted row leans the way it moves (down: clockwise as in Figma, up: the other way, 1.5°), eases back level when held still (160 ms) and on drop; 240 ms ease. The other rows slide (250 ms) |
+| No tilt, not smooth | The lifted row leans the way it moves (down: anticlockwise, up: clockwise, 1.5°; flipped after the browser check), eases back level when held still (160 ms) and on drop; 240 ms ease. The other rows slide (250 ms) |
 | Flicker after a drop | Rows had the scene number as their key, which changes on a move, so every row was drawn again. Each scene now keeps a page-only key when it moves (`sceneKeys`), so rows are moved, not redrawn |
 
 Tests after the fixes: all Brands and shared 180 of 180; build check passes.
