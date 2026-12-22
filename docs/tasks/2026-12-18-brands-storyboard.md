@@ -1107,7 +1107,8 @@ Built as a common component (section 26): `app-still-options-dialog` in `src/app
 
 | Issue | Fix |
 |---|---|
-| The pop-up was taller than the screen and showed the browser's grey scrollbar | The large preview gives up height first (`--scene-still-max-height` on the still box, never below 160px), so the pop-up fits the screen. On very short screens a thin scrollbar in the page's colours |
+| The pop-up was taller than the screen and showed the browser's grey scrollbar | 720px wide as in Figma; on a short screen the whole box gets narrower (never below 400px) so the stills keep their 16:9 frame and everything fits. Only on a very short screen a thin scrollbar in the page's colours |
+| Did not look like Figma 04 (second check) | Plain × instead of the round button; preview kept 16:9 (it was squashed); spacing between parts 16px as in Figma; Try again on the content's left edge. IVY buttons, colours and dark theme kept; no credit number on Try again (no price data) |
 | Try again and Use this still were greyed out | The user's decision: this is the front end, so both are active now. The API hook-up is listed in [Pending](../pending.md) 1.2, item 2 |
 
 Tests after the fixes: Storyboard and shared scenes 70 of 70; build check passes.
