@@ -1092,16 +1092,25 @@ Built as a common component (section 26): `app-still-options-dialog` in `src/app
 | Large preview | The chosen still in a wide frame, the whole still shown, its name ("New 1") on the corner |
 | Choices | Current (the scene's still), New 1, New 2. The chosen one is outlined in `$sparkle-500` with a tick; clicking another previews it. New 1 is chosen when it opens, as in Figma |
 | Visual | The scene's visual description |
-| Try again | Shown, off: drawing new stills needs the API (Pending 1.2, item 2). No credit number, because there is no price data yet |
+| Try again | Active; sends `retry`. Nothing is drawn until the API is hooked up (Pending 1.2, item 2). No credit number yet |
 | Keep current | Closes the pop-up, nothing changed |
-| Use this still | On only for a drawn new still; there are none until the API exists |
+| Use this still | Active; sends the chosen option's id and closes the pop-up. Saving it as the scene's still waits for the API |
 | Close | ×, Esc or a click outside |
 
 **Look.** Overlay as the Clips details page's floating player (used by Step 2's frame view), box on the cards' surface and padding (`_scenes.scss`), global buttons. The still box got two options for this: fill a wide frame, and hide the expand button.
 
 **Code.** Plain data in (`StillOptionsView`, worked out once by the page when it opens), events out (`closed`, `retry`, `used`). Tests: 164 of 164 (new: the pop-up, Regenerate on the scene row, the pop-up data, the page opening and closing it); build check passes.
 
-**How to check:** open campaign 1's Storyboard. Click **Regenerate still** on a scene: the pop-up opens with "New stills for scene N", New 1 chosen. Click **Current**: the preview shows the scene's still. Try again and Use this still are greyed out. Close with **Keep current**, ×, Esc or a click outside. Campaign 2 scenes 3 and 4 (no still): Generate still is greyed out.
+**How to check:** open campaign 1's Storyboard. Click **Regenerate still** on a scene: the pop-up opens with "New stills for scene N", New 1 chosen. Click **Current**: the preview shows the scene's still. Close with **Keep current**, **Use this still**, ×, Esc or a click outside. Campaign 2 scenes 3 and 4 (no still): Generate still is greyed out (item 1 of the plan).
+
+**Fixes after the browser check (22 Dec).**
+
+| Issue | Fix |
+|---|---|
+| The pop-up was taller than the screen and showed the browser's grey scrollbar | The large preview gives up height first (`--scene-still-max-height` on the still box, never below 160px), so the pop-up fits the screen. On very short screens a thin scrollbar in the page's colours |
+| Try again and Use this still were greyed out | The user's decision: this is the front end, so both are active now. The API hook-up is listed in [Pending](../pending.md) 1.2, item 2 |
+
+Tests after the fixes: Storyboard and shared scenes 70 of 70; build check passes.
 
 ## End-of-day summary
 
@@ -1130,4 +1139,5 @@ Built as a common component (section 26): `app-still-options-dialog` in `src/app
 - **Done:** the Storyboard's scene parts moved into common components in `src/app/shared/scenes/` (section 26), Flick untouched. 155 of 155 tests. Committed `9579537c9`.
 - **Done:** today's plan sent; the four unneeded stashes removed (section 27).
 - **Done:** task 7, regenerate still pop-up, UI only, as a common component (section 28). 164 of 164 tests.
+- **Done:** fixes after the browser check: the pop-up fits the screen, Try again and Use this still active; back end hook-up listed in Pending.
 - **Next:** the still preview pop-up (Figma 05).

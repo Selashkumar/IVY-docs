@@ -36,7 +36,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | # | Item | Status | Why it is not in the task |
 |---|---|---|---|
 | 1 | **Flick screens switch to the common components** (section 26) | ⏸ Future | Vernon, 22 Dec: Flick's current UI is outdated and changes to Matt's design. Flick code is being changed on other branches, so it is not touched now |
-| 2 | Regenerate still in the API: two options per redraw, keep the current still until one is chosen, redrawing one scene after an edit must not hide the other scenes' stills (stills are kept per concept version), price on the button | ⏸ Future | User's decision, 21 Dec: build the UI only for now |
+| 2 | Regenerate still, back end hook-up (pop-up is front end only, section 28): Try again draws two new options; Use this still saves the chosen one as the scene's still; Current / New 1 / New 2 show the real stills; keep the current still until one is chosen; redrawing one scene after an edit must not hide the other scenes' stills (kept per concept version); credit price on Try again | ⏸ Future | User's decision, 21–22 Dec: front end first, the API later |
 | 3 | Figma features not in the written task: Play storyboard, Update scenes to match · credits, Suggest another hook, voiceover and music on/off switches, Edited badge per scene, "Use this concept" wording | ⬜ 🔗 | Vernon to confirm (section 2.9). Shown in place, not active |
 | 4 | Data not in the API yet: creative direction field, opening scene image, single-scene save by id | ⬜ 🔗 | Pradeepraj (gap list, section 12) |
 | 5 | Organisation / brand access (today owner only) | ⬜ 🔗 | Alwin |
