@@ -50,11 +50,10 @@ Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./t
 
 | # | Item | From | Status | Needs |
 |---|---|---|---|---|
-| 1 | Browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), then Create on (buttons shown, generation works); post the result to Pradeep | 21 Dec task 5 | ⬜ | Me; restart ivy-api first |
-| 2 | Answer Pradeep: own jobs only, or all jobs in my labels like Music | 21 Dec | ⬜ | Me |
-| 3 | Failed and slow job in the simulated demo | 18 Dec task 2 | ⬜ 🔗 | Pradeep's simulated trigger |
-| 4 | Image combination rules from the server's `form` block (today kept in the console: a last frame needs a first frame, frames not mixed with references) | 18 Dec task 7 | ⬜ 🔗 | Pradeep to publish them |
-| 5 | Library before/after network evidence with the batch version | 17 Dec 7.1 | ⬜ | Me |
+| 1 | Answer Pradeep: own jobs only, or all jobs in my labels like Music | 21 Dec | ⬜ | Me |
+| 2 | Failed and slow job in the simulated demo | 18 Dec task 2 | ⬜ 🔗 | Pradeep's simulated trigger |
+| 3 | Image combination rules from the server's `form` block (today kept in the console: a last frame needs a first frame, frames not mixed with references) | 18 Dec task 7 | ⬜ 🔗 | Pradeep to publish them |
+| 4 | Library before/after network evidence with the batch version | 17 Dec 7.1 | ⬜ | Me |
 
 ### 2.2 Additional
 

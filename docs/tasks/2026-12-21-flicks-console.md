@@ -22,7 +22,7 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 | 2 | Tell Pradeep what the console needs from the Create permission change | ✅ Posted; all points covered in his branch |
 | 3 | Backend change: gateway reads Creations View/Create from User Management | ✅ Pradeep, `feature/Flicks-ByteDance-creations-permission`. `5ba8ab36d`: generate needs Creations Create, read needs View or Create, old generator list ignored. `0f311fe29` (12:02 PM): Usage opens for Creations Create (own spend only; label admin and gateway admin keep wider views; view-only gets 403), `access` removed from `/models` as asked. Local ivy-api on `0f311fe29`; gateway suite 602 passed, 100 skipped (MySQL integration). Still own jobs only; "all jobs in my labels" like Music is an open question |
 | 4 | Console buttons and Usage follow the app permission | ✅ Committed `13ba19f16` and `d5d5cfc1f`: buttons and the Usage link use `permissions.canCreate('creations')` like Music; Usage no-access text; unused code removed. 103/103 |
-| 5 | Create-button browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), Create on (buttons shown, generation works) | ⬜ SK to run, restart ivy-api first |
+| 5 | Create-button browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), Create on (buttons shown, generation works) | ✅ Done 21 Dec, result shared with Pradeep |
 | 6 | Push `feature/Flicks-ByteDance-console-followups` | ✅ Pushed; GitHub tip `d5d5cfc1f` matches local (12 commits on dev). No PR yet |
 
 Open items (task 5, the answer to Pradeep) are on [Pending](../pending.md), section 2.
