@@ -13,16 +13,16 @@ Status key: ⬜ to do · 🔗 needs another engineer · ⏸ later, by decision
 
 ## 1. Brands – Storyboard (Task 04)
 
-Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28), still preview pop-up (section 29).
+Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28), still preview pop-up (section 29), add / delete / reorder scenes (section 30).
 
 ### 1.1 Under Task 04
 
 | # | Item | Figma | Status | Needs |
 |---|---|---|---|---|
-| 1 | Generate missing stills, per-scene states (generating, ready, failed) | 01, 04 | ⬜ | Me |
+| 1 | ~~Generate missing stills, per-scene states~~ | – | ➖ Dropped 22 Dec | Not in Matt's Figma; the user's call: only the Storyboard's Figma screens are ours |
 | 2 | Still preview pop-up | 05 | ✅ 22 Dec, front end (section 29) | Me |
-| 3 | Add and delete scene (confirm when a still exists) | 01 | ⬜ | Me |
-| 4 | Drag and keyboard reorder, saved | 06, 07 | ⬜ 🔗 | Scene ids: Pradeepraj |
+| 3 | Add and delete scene | 01 | ✅ 22 Dec (section 30) | Me |
+| 4 | Drag and keyboard reorder, saved | 06, 07 | ✅ 22 Dec (section 30); stills after a reload: Pending 1.2, item 6 | Me |
 | 5 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
 | 6 | Music picker (catalogue, upload) | 09 | ⬜ 🔗 | Vigneshwaran |
 | 7 | Credit estimate, cost before paid actions | 01, 04 | ⬜ 🔗 | Hemanth |
@@ -40,6 +40,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 3 | Figma features not in the written task: Play storyboard, Update scenes to match · credits, Suggest another hook, voiceover and music on/off switches, Edited badge per scene, "Use this concept" wording | ⬜ 🔗 | Vernon to confirm (section 2.9). Shown in place, not active |
 | 4 | Data not in the API yet: creative direction field, opening scene image, single-scene save by id | ⬜ 🔗 | Pradeepraj (gap list, section 12) |
 | 5 | Organisation / brand access (today owner only) | ⬜ 🔗 | Alwin |
+| 6 | Stills after a reorder or delete, once the page is reloaded: the API keeps stills by scene number, so a moved scene shows the still of the scene now at its old number. On the page they follow their scenes until a reload | ⬜ 🔗 | Needs scene ids (Pradeepraj, gap list section 12) |
 
 ## 2. Flicks console
 

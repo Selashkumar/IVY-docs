@@ -1140,6 +1140,53 @@ Tests: Storyboard and shared scenes 75 of 75 (new: expand button, preview mode, 
 
 **How to check:** campaign 1's Storyboard. On a scene with a still, click the round expand button on the still: the preview opens with "Scene N · title", "Ns · concept", the still large, the visual and Regenerate still. Click **Regenerate still**: the same pop-up shows "New stills for scene N" with the three choices. Close with ×, Esc or a click outside.
 
+## 30. Add, delete and reorder scenes (22 Dec, Figma 01, 06, 07)
+
+The user's call (22 Dec): no still states (not in Matt's Figma; other developers own other screens). Only the Storyboard's Figma screens, starting with what was still missing: Add scene, Delete, drag and drop.
+
+**API check first.** The concept save (PUT with `base_version`) already takes a changed scene list: 1 to 12 scenes for a manual edit, renumbered 1..n in the order sent, every scene text optional (`conceptRules.js`). So add, delete and reorder use the same save; no API change.
+
+| Part | What it does | Copied from |
+|---|---|---|
+| **+ Add scene** | Adds an empty 5s scene at the end, saves, then opens it to fill in. At 12 scenes the box gives way to "A storyboard has up to 12 scenes." | Step 2's Add scene (5s default) |
+| **Delete** (bin icon) | Asks first: "Do you really want to delete this scene?", "Scene N · title is removed from this storyboard." (+ "Its still is removed with it."), **Yes, go ahead!** / **No, cancel the deletion**. Hidden when only one scene is left | The app's delete pop-up (global `.popup-blk`), as on the Music details page; Step 2 hides Remove at one scene |
+| **Drag** (handle) | The row lifts on the cards' surface with a shadow; a dashed slot shows where it lands; the other rows slide (Figma 06). Numbers update at once and each still moves with its scene (Figma 07) | Angular CDK drag and drop (already installed); slot as the Add scene box's dashed border |
+| **Arrow up / down** on the handle | The same move by keyboard; the focus stays on the moved scene's handle | – |
+| Saving | The new list shows at once, "Saving…" under Scenes. If the save fails, the list goes back as it was with the message (409: reload; else "We could not save the scene changes. Please try again.") | Step 2's wording |
+| An open card | Closes first (its changes are already saved on leaving a field). With an unsaved failed edit open, the list does not change: "Finish the open edit first…" | – |
+
+**Code.**
+- Shared `scene-row`: the handle is a button with `cdkDragHandle`, arrow keys give `moveRequested(-1 / 1)`; the bin is active, `deleteRequested`, `canDelete` input; drag preview and slot styles on the row itself, so Flick gets the same look.
+- `scene.model.ts`: `SCENE_LIMITS.minScenes` / `maxScenes` (1, 12).
+- `brand-storyboard.view.ts`: `newScene()`, `withScenes(data, scenes)` renumbers and moves each still with its scene.
+- `brand-storyboard.service.ts`: `saveScenes(view, next)`, the same concept save.
+- Page: `addScene`, `askDeleteScene` / `confirmDeleteScene`, `dropScene`, `moveSceneBy`, one `changeScenes` path; one save at a time for the idea, a scene or the list.
+
+**Known gap.** The API keeps stills by scene number. On the page each still follows its scene; after a reload a moved scene shows the still stored under its new number. Needs scene ids (Pradeepraj): [Pending](../pending.md) 1.2, item 6.
+
+Tests: Storyboard and shared scenes 85 of 85; all Brands and shared 178 of 178; build check passes.
+
+**How to check** (campaign 1's Storyboard):
+1. **+ Add scene**: a new empty "Scene N · 5s" appears at the end and opens to fill in.
+2. Bin on a scene: the confirm opens. **No, cancel the deletion** keeps it; **Yes, go ahead!** removes it and the numbers and total update.
+3. Drag a scene by its handle (⋮⋮) below another: it lifts, a dashed slot shows, the numbers update after the drop, its still goes with it.
+4. Click a handle, then press arrow down / up: the scene moves one place.
+5. Delete down to one scene: its bin is gone.
+
+### 30.1 Storyboard Figma: what is still not built
+
+| # | Figma part | Screen | Why not yet | Pending |
+|---|---|---|---|---|
+| 1 | Voice picker (Change on Voiceover) | 08 | Voice data | 1.1, item 5 (Vigneshwaran) |
+| 2 | Music picker (Change on Music) | 09 | Catalogue and upload data | 1.1, item 6 (Vigneshwaran) |
+| 3 | "· 10 credits" on Regenerate still and Try again; footer credit note; Add credits | 01, 04 | Credit prices | 1.1, item 7 (Hemanth) |
+| 4 | Play storyboard · 30 sec | 01 | Not in the written task | 1.2, item 3 (Vernon) |
+| 5 | Voiceover and Music on/off switches | 01 | Needs a saved field | 1.2, item 3 (Vernon) |
+| 6 | **Edited** badge on a scene | 01, 06, 07 | Needs a per-scene "changed" flag | 1.2, item 3 (Vernon) |
+| 7 | Suggest another hook, Update scenes to match · credits | 02 | Not in the written task | 1.2, item 3 (Vernon) |
+| 8 | Regenerate still drawing and saving (pop-up is front end) | 04, 05 | API | 1.2, item 2 |
+| 9 | Brand selector in the top bar | all | The shared app header (other team) | – |
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1169,4 +1216,5 @@ Tests: Storyboard and shared scenes 75 of 75 (new: expand button, preview mode, 
 - **Done:** task 7, regenerate still pop-up, UI only, as a common component (section 28). 164 of 164 tests.
 - **Done:** fixes after the browser check: the pop-up fits the screen, Try again and Use this still active; back end hook-up listed in Pending.
 - **Done:** still preview pop-up (Figma 05) as the preview view of the same pop-up component (section 29). 75 of 75 Storyboard and scene tests.
-- **Next:** generate missing stills with per-scene states (Pending 1.1, item 1).
+- **Decided:** no still states (not in Figma, other developers' screens); only the Storyboard's Figma screens.
+- **Done:** Add scene, Delete with confirm, drag and drop and arrow-key reorder, all saved with the existing concept save (section 30). 178 of 178 Brands and shared tests. What the Figma still has unbuilt: section 30.1.
