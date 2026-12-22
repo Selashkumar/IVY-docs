@@ -1173,6 +1173,19 @@ Tests: Storyboard and shared scenes 85 of 85; all Brands and shared 178 of 178; 
 4. Click a handle, then press arrow down / up: the scene moves one place.
 5. Delete down to one scene: its bin is gone.
 
+**Fixes after the browser check (22 Dec).**
+
+| Issue | Fix |
+|---|---|
+| "Make a new component for the delete confirm?" | Checked: the app has no shared pop-up confirm component (`app-delete-confirmation` is an inline table-row confirm tied to `artist_id`). Every page writes the global `.popup-blk` pop-up, as the Music details page does; the Storyboard does the same. No new component |
+| Code written twice | The idea, one scene and the scene list now share one save in the service (`saveScenesOrIdea`); the page shares one error message helper |
+| A scene without a still showed only "Still 6", no box | The still box was `$slate-500`, the page's own colour. It now sits one step off its surface: `$slate-700` on the page, `$slate-500` in the still pop-up, an open row and a lifted row (`--scene-still-bg`). Same for 9:16, 16:9 and 1:1 boxes |
+| The lifted row had a scrollbar and did not look like Figma 06 | Its height follows its content, no scrollbar; on the cards' surface with the card padding, rounded, with a shadow |
+| No tilt, not smooth | The lifted row leans the way it moves (down: clockwise as in Figma, up: the other way, 1.5°), eases back level when held still (160 ms) and on drop; 240 ms ease. The other rows slide (250 ms) |
+| Flicker after a drop | Rows had the scene number as their key, which changes on a move, so every row was drawn again. Each scene now keeps a page-only key when it moves (`sceneKeys`), so rows are moved, not redrawn |
+
+Tests after the fixes: all Brands and shared 180 of 180; build check passes.
+
 ### 30.1 Storyboard Figma: what is still not built
 
 | # | Figma part | Screen | Why not yet | Pending |
@@ -1218,3 +1231,4 @@ Tests: Storyboard and shared scenes 85 of 85; all Brands and shared 178 of 178; 
 - **Done:** still preview pop-up (Figma 05) as the preview view of the same pop-up component (section 29). 75 of 75 Storyboard and scene tests.
 - **Decided:** no still states (not in Figma, other developers' screens); only the Storyboard's Figma screens.
 - **Done:** Add scene, Delete with confirm, drag and drop and arrow-key reorder, all saved with the existing concept save (section 30). 178 of 178 Brands and shared tests. What the Figma still has unbuilt: section 30.1.
+- **Done:** fixes after the browser check: empty still box visible, drag like Figma 06 (tilt, smooth, no scrollbar, no flicker), one save path; the delete confirm stays the app's global pop-up (no shared component exists).
