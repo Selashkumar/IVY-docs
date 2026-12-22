@@ -1049,6 +1049,20 @@ The user checked again in the browser (screenshot 13).
 3. Layout from Matt's wireframes, look from the IVY dark theme only. OnPush, values worked out once, everything cleaned up on destroy.
 4. The Brands-only parts stay in `brand-storyboard/`: the page, the idea card, the service and the view model.
 
+**Done (22 Dec), Storyboard side.** Only names and places changed; the look and behaviour are the same.
+
+| Common part | File (`src/app/shared/scenes/`) | Was |
+|---|---|---|
+| Types: scene fields, still, still shape, audio choice, edit state, scene limits | `scene.model.ts` | Brands Storyboard model |
+| Card and field styles (`scene-card`, `scene-field`, `scene-field-inline`) | `_scenes.scss` | `_storyboard.scss` |
+| Edit in place base | `in-place-edit.ts` | Storyboard folder |
+| `app-scene-row` | `scene-row/` | `app-storyboard-scene` |
+| `app-scene-still` (new, split out of the row) | `scene-still/` | part of the scene row |
+| `app-scene-length-menu` (new, split out of the row) | `scene-length-menu/` | part of the scene row |
+| `app-audio-card` | `audio-card/` | `app-storyboard-audio-card` |
+
+The Brands folder keeps the page, the idea card, the service, the view and the Brands model. The common parts take plain data (scene fields and a still image) and never import a Brands model or service. Moved with `git mv`, so history is kept. Tests: 155 of 155 (Brands and shared scene parts, 5 new for the still and the length menu); build check passes.
+
 **Flick is not changed now.** Flick code is being changed on other branches, so the Flick screens switch to these components later, after those branches are merged. This is on [Pending](../pending.md), section 1.2, item 1.
 
 ## End-of-day summary
@@ -1075,4 +1089,5 @@ The user checked again in the browser (screenshot 13).
 **22 Dec**
 - **Decided (Vernon):** designs follow Matt's wireframes; the current Flick UI is not copied. Plan for common components shared by the Storyboard and Flick written (section 26).
 - **Done:** all open items from every task page gathered on one [Pending](../pending.md) page, split into items under a task and additional items.
-- **Next:** move the Storyboard's scene parts into the common components (Storyboard side only), then the regenerate still pop-up UI (Figma 04).
+- **Done:** the Storyboard's scene parts moved into common components in `src/app/shared/scenes/` (section 26), Flick untouched. 155 of 155 tests.
+- **Next:** the regenerate still pop-up UI (Figma 04), as a common component.
