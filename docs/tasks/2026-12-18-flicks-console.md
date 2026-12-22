@@ -27,6 +27,8 @@ Still needs approval: production deploys, real security or access changes, new s
 
 **Priority:** Flicks first. Brands Task 04 (Storyboard) starts once the open Flicks items below are done; it has its own page: [Brands – Storyboard](./2026-12-18-brands-storyboard.md).
 
+Open items from this list are on [Pending](../pending.md), section 2.
+
 **Order:** 5 Library batch change → 6 Runway in the console → 3 browser check of the create buttons. 4 (push) waits for Write access.
 
 | # | Task | Status |

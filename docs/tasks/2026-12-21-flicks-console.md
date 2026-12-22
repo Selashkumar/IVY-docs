@@ -25,6 +25,8 @@ Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 wai
 | 5 | Create-button browser check with the TF test user: Create off (buttons hidden, Generate blocked, server 403), Create on (buttons shown, generation works) | ⬜ SK to run, restart ivy-api first |
 | 6 | Push `feature/Flicks-ByteDance-console-followups` | ✅ Pushed; GitHub tip `d5d5cfc1f` matches local (12 commits on dev). No PR yet |
 
+Open items (task 5, the answer to Pradeep) are on [Pending](../pending.md), section 2.
+
 ## 3. Message to Pradeep (draft)
 
 1. Generate allowed with Creations Create, instead of the backend role list.

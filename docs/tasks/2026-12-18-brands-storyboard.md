@@ -140,7 +140,7 @@ All names, numbers and credit values in the screenshots (Chai Co, "Quick Home Ch
 
 ### 2.9 In Figma but not in the written task (raise with Vernon before building)
 
-Per the call: anything Flicks doesn't have is raised with Vernon first, then built into Flicks.
+Per the call: anything Flicks doesn't have is raised with Vernon first, then built into Flicks. Still open: [Pending](../pending.md), 1.2 item 3.
 
 | # | Figma feature | Exists today? |
 |---|---|---|
@@ -493,6 +493,8 @@ Coordinate directly. **Don't wait** for every page: build and test the Storyboar
 
 ## 6. Plan (step by step)
 
+The plan as written on 21 Dec, kept as a record. What is still open is on [Pending](../pending.md).
+
 | # | Step | Details | Status |
 |---|---|---|---|
 | 1 | Read the existing code | Brands campaigns, concepts, scenes, stills, media, async jobs, credits, access, shared UI | ✅ Section 7 |
@@ -627,6 +629,8 @@ The team says most of the UI is already built. Checked every ivy-app and ivy-api
 **Not found on any branch:** a Brands Storyboard page, stable scene ids, a voice picker, a music picker, a Brands credit component or pricing service, drag-and-drop of scenes.
 
 ### 10.2 Task order
+
+Kept as a record (replaced by section 11). What is still open is on [Pending](../pending.md).
 
 | # | Task | With | Status |
 |---|---|---|---|
@@ -886,22 +890,7 @@ Checked through the API's own read functions: all five read back as above, jingl
 
 ### Remaining
 
-| # | Task | Figma | Needs |
-|---|---|---|---|
-| 1 | Edit the idea in place, save as a new version (409 on stale) | 02 | Next, me |
-| 2 | Edit one scene in place | 03 | Me; single-scene save by id: Pradeepraj |
-| 3 | Generate missing stills, regenerate one still, per-scene states | 04 | Me; two options to choose from: Vernon |
-| 4 | Still preview pop-up | 05 | Me |
-| 5 | Add and delete scene (confirm when a still exists) | – | Me |
-| 6 | Drag and keyboard reorder, saved | 06, 07 | Me; scene ids: Pradeepraj |
-| 7 | Voice picker | 08 | Voice data: Vigneshwaran |
-| 8 | Music picker (catalogue, upload) | 09 | Vigneshwaran |
-| 9 | Play storyboard, Edited badge, hook "Suggest another" | – | Vernon to confirm |
-| 10 | Credit estimate, cost before paid actions | – | Hemanth |
-| 11 | Approved storyboard version and hand-off to Flicks | – | Pradeepraj / team |
-| 12 | Shared Flick scene component (one version of Flicks) | – | Vernon's answer (section 16) |
-| 13 | Next step by workflow (Santhosh's `brands/new-campaign`) | – | Santhosh |
-| 14 | Final swap: merge everyone's work, link from the list and Step 2, remove old code (section 11) | – | Last |
+Moved to [Pending](../pending.md), section 1.
 
 ## 19. Figma match pass (21 Dec)
 
@@ -1034,6 +1023,34 @@ The user checked again in the browser (screenshot 13).
 
 **Tests.** New `brand-storyboard.page.spec.ts` renders the page with the real cards and covers the scene title, the length menu, idea Edit while a scene is open, and switching during a save. 148 of 148 storyboard tests pass, and the build check passes. A colleague's `EnrichedProfilePanelComponent` test timed out once when the whole Brands folder ran together. It passes on its own, and this work does not touch it.
 
+## 26. Common components for the Storyboard and Flick (22 Dec)
+
+**Vernon, 22 Dec 7:56 AM:** "designs have to be just like what is there on the wireframes that Matt has designed - the flicks UI that you see is outdated and will all be changed to what Matt is doing now."
+
+**What this means:**
+1. Matt's wireframes give the layout, fields and order. The look is the IVY dark theme (UI_GUIDELINES, `_variables.scss`), as agreed at the start (section 2a).
+2. The current Flick screens are not copied any more. Three looks taken from Flick so far will follow Matt's wireframes instead: the edit field box, the still box with its expand arrow, and the length menu.
+3. The scene parts are built once, as common components that the Storyboard uses now and the Flick screens use later. This matches Vernon's rule of one version of each capability.
+
+**Plan.** Common components go in a shared folder (`src/app/shared/scenes/`), not in the Brands folder:
+
+| # | Common component | Made from | Used by |
+|---|---|---|---|
+| 1 | Scene row: still, "Scene N · Ns", title, voiceover, on-screen text, visual, actions, edit in place | `storyboard-scene` | Storyboard now, Flick later |
+| 2 | Still box: shape (portrait, landscape, square), placeholder "Still N", expand, generating and failed states | part of `storyboard-scene` | Scene row, both pop-ups |
+| 3 | Length menu "Ns ⌄" | part of `storyboard-scene` | Scene row |
+| 4 | Audio card: voiceover or music, switch, play, waveform, Change | `storyboard-audio-card` | Storyboard now, Flick later |
+| 5 | Edit in place base: saves a field when it is left, Saving… / ✓ Saved, Done | `in-place-edit.ts` | Scene row, idea card |
+| 6 | Regenerate still pop-up (Figma 04) and still preview pop-up (Figma 05) | new, UI only | Storyboard now, Flick later |
+
+**Rules for the common components:**
+1. Plain data in, events out. They never call an API and never import a Brands or Flick service or model. Each page keeps its own service and does the saving.
+2. Neutral names (scene, still, audio), not "storyboard" or "flick".
+3. Layout from Matt's wireframes, look from the IVY dark theme only. OnPush, values worked out once, everything cleaned up on destroy.
+4. The Brands-only parts stay in `brand-storyboard/`: the page, the idea card, the service and the view model.
+
+**Flick is not changed now.** Flick code is being changed on other branches, so the Flick screens switch to these components later, after those branches are merged. This is on [Pending](../pending.md), section 1.2, item 1.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1054,3 +1071,8 @@ The user checked again in the browser (screenshot 13).
 - **Waiting:** Vernon on the shared Flick scene component (16).
 - **Done (later):** task 6, edit one scene in place (23), with two rounds of fixes after the browser check (24, 25). Not committed yet: waiting for the user's check.
 - **Next:** task 7, generate and regenerate stills (screenshot 4).
+
+**22 Dec**
+- **Decided (Vernon):** designs follow Matt's wireframes; the current Flick UI is not copied. Plan for common components shared by the Storyboard and Flick written (section 26).
+- **Done:** all open items from every task page gathered on one [Pending](../pending.md) page, split into items under a task and additional items.
+- **Next:** move the Storyboard's scene parts into the common components (Storyboard side only), then the regenerate still pop-up UI (Figma 04).

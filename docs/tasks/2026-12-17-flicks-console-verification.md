@@ -106,22 +106,20 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 
 | | Item | Status |
 |---|---|---|
-| 7.1 | Before/after network evidence (Library) | 🟡 After (lazy: 12 cards, 12 link requests) in `3-02`. The 1–2 call version needs Pradeep's batch change (held for Vernon's review) |
+| 7.1 | Before/after network evidence (Library), open item on [Pending](../pending.md) | 🟡 After (lazy: 12 cards, 12 link requests) in `3-02`. The 1–2 call version needs Pradeep's batch change (held for Vernon's review) |
 | 7.2 | Test results (console + backend) | ✅ Console 51/51, type check clean. Backend 409 tests checked in ivy-api |
 | 7.3 | Short workflow recording | ✅ 18 Dec: captioned simulated end-to-end demo `6-01-demo-simulated-seedance-end-to-end-captioned.mp4`, posted in #flick. Media-link recordings `3-08`, `3-09` |
 | 7.4 | Screenshots per change | ✅ 22 screenshots + 2 recordings in `Pictures/Screenshots/Flicks-console-17Dec-evidence/`, named by change (`1-` banner, `2-` 409, `3-` media links, `5-` permissions), captions in `README.txt`. The clips in `3-05`–`3-09` are local test files, not generated output |
 
 ## 8. Coordination (design only, no implementation)
 
-| | Item | Status | Notes |
-|---|---|---|---|
-| 8.1 | Secure media auth design with Pradeep (scoped cookie/session instead of token link) – for review only | ⬜ | |
-| 8.2 | Library paginated metadata contract with Pradeep | ⬜ | |
+Moved to [Pending](../pending.md), section 2.2.
 
 ## 9. After Write access
 
-| | Item | Status |
-|---|---|---|
+Done: Write on ivy-app granted by Beno on 18 Dec, and the branch was pushed on 21 Dec ([21 Dec](./2026-12-21-flicks-console.md)).
+
+---|---|---|
 | 9.1 | Beno grants Write on ivy-app and confirms trigger clearance | ⬜ |
 | 9.2 | Create isolated review branch, one commit per change | ⬜ |
 | 9.3 | Approved SHAs left unchanged | ⬜ |
@@ -134,7 +132,7 @@ Baseline expected: 25–35 metadata calls per page. Target: 1–2. Media lazy-lo
 |---|---|---|---|
 | F1 | **"Flick it!" button follows the app page permission, not the gateway role.** The button shows only when `creations → can_create = 1` (table `user_section_permissions`). The server allows generation only with the gateway `generator` role (`AI_GATEWAY_ROLE_ALLOWLIST`). My local user (no `user_type`, no `is_admin`, no rows) falls back to view-only, so the button was hidden even though I have the generator role. | A user can see the button but be denied (page permission without role), or have the role but not see the button (role without page permission). | 🟡 Confirmed in the browser with the `admin` test profile (button shown, server refuses). Fix needs option A from the permissions report (`GET /models` returns `canGenerate` / `canSeeUsage`). Asked Pradeep and Vernon. Local workaround: `node flicks-gateway-roles.js page on` |
 | F2 | Library fetched every media link at once and never refreshed them. | Broken images after 10 minutes; extra calls. | ✅ Fixed in change 3 (lazy, refreshed) |
-| F3 | Job detail "Open" button puts the token link in the address bar and history. | Against the API contract (never show a token link). | ⬜ Not changed: not in Vernon's list, so the button stays. Raise with Vernon/Pradeep as a separate item if needed |
+| F3 | Job detail "Open" button puts the token link in the address bar and history. | Against the API contract (never show a token link). | ⬜ Not changed: not in Vernon's list, so the button stays. Open item on [Pending](../pending.md) |
 | F4 | **"Use as input" (Library) and "Same settings again" (Job detail) were shown to everyone.** Only Flick it! checked the create permission. | A view-only user could fill in the whole form and only then be refused. | ✅ Fixed in change 4: same rule as Flick it! and Music's Add Music (`canCreate('creations')`) |
 | F5 | **Flicks permissions do not work like Music and Video.** Music uses User Management and shows a view-only user all content of their labels. The gateway ignores User Management (own role list in the backend `.env`) and a gateway viewer sees only their own jobs. A new local user with view-only Creations got "You do not have access", then an empty list after being added as viewer. | Users set up in User Management get a different result on Flicks than on Music. Backend design (`policy.js`: default deny, roles only from config), not a frontend bug. | ⬜ Report with options A/B/C and 4 questions: [Flicks console permissions compared with Music](https://claude.ai/artifact/XVtYmBcmNYn5Yg58tNohj3). Sent to Pradeep. No backend change by me (`be0d5dbaf` unchanged) |
 
