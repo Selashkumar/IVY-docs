@@ -28,7 +28,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 7 | Credit estimate, cost before paid actions | 01, 04 | ⬜ 🔗 | Hemanth |
 | 8 | Approved storyboard version and hand-off to Flicks / Edit Suite | – | ⬜ 🔗 | Pradeepraj / team |
 | 9 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
-| 10 | Final swap: merge everyone's work, link from the campaign list and Step 2, remove old code (section 11) | – | ⬜ Last | Me |
+| 10 | Final swap: merge everyone's work (16 new commits on `brands/brands-campaign` on 22 Dec), link from the campaign list and Step 2, remove Step 2's old Storyboard parts (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene), decide what Step 2's Edit panel keeps (section 31) | – | ⬜ Later (user, 22 Dec) | Me |
 | 11 | Tests, screenshots to Vernon, delivery (dev URL, demo in the Brands channel) | – | ⬜ Each step | Me |
 
 ### 1.2 Additional

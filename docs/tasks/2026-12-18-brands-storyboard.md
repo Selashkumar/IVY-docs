@@ -1200,6 +1200,12 @@ Tests after the fixes: all Brands and shared 180 of 180; build check passes.
 | 8 | Regenerate still drawing and saving (pop-up is front end) | 04, 05 | API | 1.2, item 2 |
 | 9 | Brand selector in the top bar | all | The shared app header (other team) | – |
 
+## 31. Review summary for the UI review (22 Dec)
+
+Everything built so far on one page, for the review with the senior: [Brands – Task 04 Storyboard, review summary](./2026-12-22-brands-storyboard-review.md). Commits, what each Figma screen does, every new and edited file, components with their inputs and outputs, services, existing code used, API calls, packages (none added), tests, open items.
+
+**Deferred (user, 22 Dec):** removing the old Storyboard parts from Step 2 (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene in the Edit panel) and what Step 2's Edit panel keeps. Done another time, after merging the 16 new commits on `brands/brands-campaign` (Santhosh's workflow and step bar).
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1232,3 +1238,4 @@ Tests after the fixes: all Brands and shared 180 of 180; build check passes.
 - **Decided:** no still states (not in Figma, other developers' screens); only the Storyboard's Figma screens.
 - **Done:** Add scene, Delete with confirm, drag and drop and arrow-key reorder, all saved with the existing concept save (section 30). 178 of 178 Brands and shared tests. What the Figma still has unbuilt: section 30.1.
 - **Done:** fixes after the browser check: empty still box visible, drag like Figma 06 (tilt, smooth, no scrollbar, no flicker), one save path; the delete confirm stays the app's global pop-up (no shared component exists).
+- **Done:** review summary page for the UI review (section 31). **Deferred:** removing the old Storyboard parts from Step 2.
