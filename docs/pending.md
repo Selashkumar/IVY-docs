@@ -30,13 +30,15 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 9 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
 | 10 | Final swap: merge everyone's work (16 new commits on `brands/brands-campaign` on 22 Dec), link from the campaign list and Step 2, remove Step 2's old Storyboard parts (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene), decide what Step 2's Edit panel keeps (section 31) | – | ⬜ Later (user, 22 Dec) | Me |
 | 11 | Tests, screenshots to Vernon, delivery (dev URL, demo in the Brands channel) | – | ⬜ Each step | Me |
+| 12 | **Matt's new Figma (22 Dec), plan in section 32:** common confirm pop-up; regenerate still 10 → 11 → 12 with undo (replaces the Figma 04 choose view); Play storyboard player; Make your video; Edit your storyboard? | 10–20 | ⬜ 23 Dec | Me; credits Hemanth; questions section 32.4 |
+| 13 | UI check and review with Santhosh, then the backend work (section 32.5) | – | ⬜ After 12 | Me, Santhosh |
 
 ### 1.2 Additional
 
 | # | Item | Status | Why it is not in the task |
 |---|---|---|---|
 | 1 | **Flick screens switch to the common components** (section 26) | ⏸ Future | Vernon, 22 Dec: Flick's current UI is outdated and changes to Matt's design. Flick code is being changed on other branches, so it is not touched now |
-| 2 | Regenerate still, back end hook-up (pop-up is front end only, section 28): Try again draws two new options; Use this still saves the chosen one as the scene's still; Current / New 1 / New 2 show the real stills; keep the current still until one is chosen; redrawing one scene after an edit must not hide the other scenes' stills (kept per concept version); credit price on Try again | ⏸ Future | User's decision, 21–22 Dec: front end first, the API later |
+| 2 | Regenerate still, back end hook-up (new flow in section 32: one new still, optional note, undo; was section 28): Try again draws two new options; Use this still saves the chosen one as the scene's still; Current / New 1 / New 2 show the real stills; keep the current still until one is chosen; redrawing one scene after an edit must not hide the other scenes' stills (kept per concept version); credit price on Try again | ⏸ Future | User's decision, 21–22 Dec: front end first, the API later |
 | 3 | Figma features not in the written task: Play storyboard, Update scenes to match · credits, Suggest another hook, voiceover and music on/off switches, Edited badge per scene, "Use this concept" wording | ⬜ 🔗 | Vernon to confirm (section 2.9). Shown in place, not active |
 | 4 | Data not in the API yet: creative direction field, opening scene image, single-scene save by id | ⬜ 🔗 | Pradeepraj (gap list, section 12) |
 | 5 | Organisation / brand access (today owner only) | ⬜ 🔗 | Alwin |

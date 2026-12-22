@@ -1206,6 +1206,82 @@ Everything built so far on one page, for the review with the senior: [Brands –
 
 **Deferred (user, 22 Dec):** removing the old Storyboard parts from Step 2 (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene in the Edit panel) and what Step 2's Edit panel keeps. Done another time, after merging the 16 new commits on `brands/brands-campaign` (Santhosh's workflow and step bar).
 
+## 32. Matt's new Figma changes (received 22 Dec evening): plan for 23 Dec
+
+Eleven new screens. They change the regenerate still flow, add Play storyboard, and add two credit confirmations around making the video. Same rules as before: Matt's layout, fields and order; IVY dark theme; reuse what exists, one version of each part.
+
+### 32.1 The screens
+
+| # | Screen | Image |
+|---|---|---|
+| 10 | Regenerate Scene N still (confirm) | ![](/img/brands-storyboard/10-regenerate-still-confirm.png) |
+| 11 | Regenerating Scene N still… | ![](/img/brands-storyboard/11-regenerating-still.png) |
+| 12 | New still ready | ![](/img/brands-storyboard/12-new-still-ready.png) |
+| 13 | Play storyboard, scene 1 of 5 | ![](/img/brands-storyboard/13-play-scene-1.png) |
+| 14 | Play storyboard, scene 2 of 5 | ![](/img/brands-storyboard/14-play-scene-2.png) |
+| 15 | Play storyboard, scene 3 of 5 | ![](/img/brands-storyboard/15-play-scene-3.png) |
+| 16 | Play storyboard, scene 4 of 5 | ![](/img/brands-storyboard/16-play-scene-4.png) |
+| 17 | Play storyboard, scene 5 of 5 | ![](/img/brands-storyboard/17-play-scene-5.png) |
+| 18 | Play storyboard, end (Replay / Close) | ![](/img/brands-storyboard/18-play-end.png) |
+| 19 | Make your video (confirm) | ![](/img/brands-storyboard/19-make-your-video.png) |
+| 20 | Edit your storyboard? (confirm) | ![](/img/brands-storyboard/20-edit-your-storyboard.png) |
+
+### 32.2 What each one is
+
+**A. Regenerate still, one new still with undo (10, 11, 12).** Replaces Figma 04 (Current / New 1 / New 2 to choose from).
+1. **10 Confirm:** "Regenerate Scene 1 still"; "Busy morning at home. IVY Amplify makes a new still from this scene. You can undo it afterwards."; the current still large; **What should change? (optional)** text box ("e.g. brighter kitchen, show the pack"); rows **Regenerating this still · 10 credits** and **Your balance · 24,940 credits**; **Regenerate · 10 credits** and **Cancel**.
+2. **11 Working:** spinner; "Regenerating Scene 1 still…"; "This takes a few seconds. Your new still will appear in the scene."; the still faded; the same two rows; **Regenerating…** button, off.
+3. **12 Done:** tick; "New still ready"; "Scene 1 has a new still. You can undo it from the scene if you prefer the old one."; the new still with the expand button; **Credits used · 10 credits**, **Your balance**; **View storyboard**.
+4. Opened from **Regenerate still** on a scene row and from the still preview (Figma 05).
+5. **Undo** on the scene after a regenerate (not drawn in these screens; the text says it is "from the scene").
+
+**B. Play storyboard (13–18).** The **Play storyboard · N sec** button becomes active.
+1. Title "Quick Home Chai Magic · 30 sec"; under it "Scene 2 of 5 · Introducing the tea bags"; × to close.
+2. The scene's still large, its **on-screen text** as a caption at the bottom ("Whole spices, real flavour").
+3. Play / pause, a progress bar in **one segment per scene, each as long as its scene**, filled as it plays; time "0:11 / 0:30".
+4. Note: "**Preview only.** This is an animated storyboard to help you check pacing, timing and structure. Your finished video is made in the next step."
+5. **18 End:** "End of storyboard", **Replay** and **Close** in the middle, bar full, "0:30 / 0:30".
+
+**C. Make your video (19).** Opened by **Use this concept** in the footer.
+1. "Make your video"; "Here's what goes into your video. It takes a few minutes to make, and you can leave this page while it works."
+2. **In this video:** Concept (title), Storyboard (5 scenes · 30 sec), Voiceover (Aanya – Warm, Friendly · Hindi), Music (Chai Mornings · IVY catalogue), **Making your video · 400 credits**, Your balance.
+3. **Make video · 400 credits** and **Back to storyboard**.
+
+**D. Edit your storyboard? (20).** When the storyboard is opened again after a video was made.
+1. "Edit your storyboard?"; "Changing scenes means making your video again. Your current video stays saved until the new one is ready."
+2. **Making your video again · 400 credits**, Your balance.
+3. **Go to storyboard** and **Cancel**.
+
+### 32.3 Build plan (front end first, as before)
+
+| # | Task | Reuse / where | Notes |
+|---|---|---|---|
+| 1 | **One common confirm pop-up** for 10, 11, 12, 19, 20: optional icon (tick or spinner), title, text, optional still, optional text box, label / value rows (cost in bold), primary and secondary button | New `shared/scenes` component (neutral name, e.g. `app-summary-dialog`); overlay and box from `still-dialog` moved into one shared mixin in `_scenes.scss`, so both pop-ups share the look | One component, content from a view object (as `still-dialog`); no getters; OnPush |
+| 2 | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
+| 3 | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
+| 4 | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
+| 5 | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
+| 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
+| 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
+| 8 | Tests, docs, screenshots | – | – |
+
+### 32.4 Questions to ask before or while building
+
+| # | Question | Who |
+|---|---|---|
+| 1 | Credit numbers and balance: which pricing and balance source? (The app has `getSparkCredits()` for Sparkle credits and Step 4's cost estimate.) Until then, show the rows without numbers or hide them? | Hemanth, Vernon |
+| 2 | Where is **Undo** on the scene row after a new still? | Matt / Vernon |
+| 3 | Does Play storyboard play the voiceover and music, or stills and captions only? | Vernon |
+| 4 | Where does **Edit your storyboard?** appear (which page and button)? | Vernon / Santhosh |
+| 5 | Does **Make video** go to Step 3 (Create) or straight to making the video? | Santhosh (workflow) |
+
+### 32.5 Backend for these (after the UI review with Santhosh)
+
+1. Regenerate one scene's still with the optional "What should change?" note (the existing `POST /concepts/:id/storyboard` with `scene_numbers`, plus the note in the still prompt).
+2. Keep the previous still so the scene can **Undo** to it.
+3. Stills kept per scene id, not number, so reorder and delete keep the right stills after a reload (Pradeepraj).
+4. Credit charge and balance once Hemanth's pricing is ready.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1239,3 +1315,4 @@ Everything built so far on one page, for the review with the senior: [Brands –
 - **Done:** Add scene, Delete with confirm, drag and drop and arrow-key reorder, all saved with the existing concept save (section 30). 178 of 178 Brands and shared tests. What the Figma still has unbuilt: section 30.1.
 - **Done:** fixes after the browser check: empty still box visible, drag like Figma 06 (tilt, smooth, no scrollbar, no flicker), one save path; the delete confirm stays the app's global pop-up (no shared component exists).
 - **Done:** review summary page for the UI review (section 31). **Deferred:** removing the old Storyboard parts from Step 2.
+- **Received:** Matt's new Figma changes (11 screens): regenerate still with undo, Play storyboard, Make your video and Edit your storyboard? confirmations. Plan for 23 Dec in section 32.
