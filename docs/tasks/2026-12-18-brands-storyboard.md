@@ -1257,8 +1257,8 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | # | Task | Reuse / where | Notes |
 |---|---|---|---|
 | 1 ✅ 22 Dec | **One common confirm pop-up** for 10, 11, 12, 19, 20: optional icon (tick or spinner), title, text, optional still, optional text box, label / value rows (cost in bold), primary and secondary button | New `shared/scenes` component (neutral name, e.g. `app-summary-dialog`); overlay and box from `still-dialog` moved into one shared mixin in `_scenes.scss`, so both pop-ups share the look | One component, content from a view object (as `still-dialog`); no getters; OnPush |
-| 2 | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
-| 3 | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
+| 2 ✅ 22 Dec | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
+| 3 ✅ 22 Dec | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
 | 4 | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
 | 5 | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
 | 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
@@ -1270,6 +1270,16 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 - Outputs: `confirmed` (with the typed note), `closed` (second button, Esc, click outside; never while busy), `expand`.
 - Overlay, box and × moved into shared mixins in `_scenes.scss` (`scene-dialog-overlay`, `scene-dialog-box`, `scene-dialog-close`); the still pop-up uses them too, its look unchanged. Box 520px wide.
 - Not on the page yet: it shows from task 2. Tests: 5 new; all Brands and shared 185 of 185; build check passes.
+
+**Tasks 2 and 3 done (22 Dec):** Regenerate still now opens the summary pop-up; the Figma 04 choose view is gone.
+1. **Where it opens:** Regenerate still on a scene row, and Regenerate still in the still preview (05), which closes the preview first.
+2. **10 Confirm:** "Regenerate Scene N still", the scene title in the text, the current still, the **What should change? (optional)** box, **Regenerate** and **Cancel**.
+3. **11 Working:** the app loader, "Regenerating Scene N still…", the still faded, **Regenerating…** off. Esc and a click outside do nothing while it works.
+4. **12 Done:** tick, "New still ready", the still with its expand button (opens the preview), **View storyboard** closes.
+5. **Front end only:** 11 shows for 2.5 s, then 12. The still on the row does not change yet, and the typed note is not sent yet; both come with the backend work (32.5). The wait's timer is cleared on close and when leaving the page.
+6. **Credits:** no numbers until Hemanth's shared pricing is in, so no credit lines and the button says **Regenerate**. The page passes `null` today; with `{ cost, balance }` the lines and "Regenerate · 10 credits" show as in Figma (balance after = balance − cost on 12).
+7. **Code:** `toRegenerateView(row, step, credits)` in `brand-storyboard.view.ts` builds each step; types `RegenerateStep` and `StillCredits` in `brand-storyboard.model.ts`. `still-dialog` is preview only now: `StillDialogView` is `title`, `subtitle`, `visual`, `still`, `placeholder`, `label`; outputs `regenerate` and `closed`. Removed: `StillDialogMode`, `StillOption`, the choose markup and styles, `retry` and `used`.
+8. **Tests:** 189 of 189 (Brands and shared); build check passes.
 
 ### 32.4 Questions to ask before or while building
 
