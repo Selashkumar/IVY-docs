@@ -1259,7 +1259,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 1 ✅ 22 Dec | **One common confirm pop-up** for 10, 11, 12, 19, 20: optional icon (tick or spinner), title, text, optional still, optional text box, label / value rows (cost in bold), primary and secondary button | New `shared/scenes` component (neutral name, e.g. `app-summary-dialog`); overlay and box from `still-dialog` moved into one shared mixin in `_scenes.scss`, so both pop-ups share the look | One component, content from a view object (as `still-dialog`); no getters; OnPush |
 | 2 ✅ 22 Dec | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
 | 3 ✅ 22 Dec | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
-| 4 | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
+| 4 ✅ 22 Dec | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
 | 5 | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
 | 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
 | 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
@@ -1281,12 +1281,19 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 7. **Code:** `toRegenerateView(row, step, credits)` in `brand-storyboard.view.ts` builds each step; types `RegenerateStep` and `StillCredits` in `brand-storyboard.model.ts`. `still-dialog` is preview only now: `StillDialogView` is `title`, `subtitle`, `visual`, `still`, `placeholder`, `label`; outputs `regenerate` and `closed`. Removed: `StillDialogMode`, `StillOption`, the choose markup and styles, `retry` and `used`.
 8. **Tests:** 189 of 189 (Brands and shared); build check passes.
 
+**Task 4 done (22 Dec): Undo on a scene.**
+1. After a regenerate reaches **New still ready** (12), that scene's row shows **Undo**, next to Regenerate still, before Edit (a link like Edit). Matt did not draw where it sits: placed there for now, to confirm (32.4).
+2. Several scenes can show Undo at once. It goes with its scene when scenes are moved; deleting the scene removes it. Hidden while the row is being edited, like Edit.
+3. **Front end only:** the still does not really change yet, so Undo only removes the button; kept on the page until reload. With the backend, Undo puts the previous still back (32.5).
+4. **Code:** `app-scene-row` input `canUndo`, output `undoRequested`, label "Undo Scene N's new still" worked out in `afterChanges`. The page keeps `undoable` (row key → true), a new object on each change, read in the template as `undoable[row.key]` (no method call); `undoStill(row)`; `withoutKey` helper.
+5. **Tests:** 191 of 191 (Brands and shared); build check passes.
+
 ### 32.4 Questions to ask before or while building
 
 | # | Question | Who |
 |---|---|---|
-| 1 | Credit numbers and balance: which pricing and balance source? (The app has `getSparkCredits()` for Sparkle credits and Step 4's cost estimate.) Until then, show the rows without numbers or hide them? | Hemanth, Vernon |
-| 2 | Where is **Undo** on the scene row after a new still? | Matt / Vernon |
+| 1 | Credit numbers and balance: which pricing and balance source? (The app has `getSparkCredits()` for Sparkle credits and Step 4's cost estimate.) Figma's numbers (10 credits, 24,940) show as static placeholders until then. | Hemanth, Vernon |
+| 2 | Where is **Undo** on the scene row after a new still? Built for now as a link next to Regenerate still, before Edit. | Matt / Vernon |
 | 3 | Does Play storyboard play the voiceover and music, or stills and captions only? | Vernon |
 | 4 | Where does **Edit your storyboard?** appear (which page and button)? | Vernon / Santhosh |
 | 5 | Does **Make video** go to Step 3 (Create) or straight to making the video? | Santhosh (workflow) |
