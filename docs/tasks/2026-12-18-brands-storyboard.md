@@ -1256,7 +1256,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 
 | # | Task | Reuse / where | Notes |
 |---|---|---|---|
-| 1 | **One common confirm pop-up** for 10, 11, 12, 19, 20: optional icon (tick or spinner), title, text, optional still, optional text box, label / value rows (cost in bold), primary and secondary button | New `shared/scenes` component (neutral name, e.g. `app-summary-dialog`); overlay and box from `still-dialog` moved into one shared mixin in `_scenes.scss`, so both pop-ups share the look | One component, content from a view object (as `still-dialog`); no getters; OnPush |
+| 1 ✅ 22 Dec | **One common confirm pop-up** for 10, 11, 12, 19, 20: optional icon (tick or spinner), title, text, optional still, optional text box, label / value rows (cost in bold), primary and secondary button | New `shared/scenes` component (neutral name, e.g. `app-summary-dialog`); overlay and box from `still-dialog` moved into one shared mixin in `_scenes.scss`, so both pop-ups share the look | One component, content from a view object (as `still-dialog`); no getters; OnPush |
 | 2 | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
 | 3 | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
 | 4 | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
@@ -1264,6 +1264,12 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
 | 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
 | 8 | Tests, docs, screenshots | – | – |
+
+**Task 1 done (22 Dec):** `app-summary-dialog` in `src/app/shared/scenes/summary-dialog/`.
+- Input `view: SummaryDialogView` (in `scene.model.ts`): `icon` ('done' tick, 'busy' = the app's `app-lottie-loader` compact, or none), `title`, `text`, `still` (16:9 frame, `faded`, `expandable`), `note` (optional text box), `rowsHeading`, `rows` (label / value, `strong` for a cost), `primary` (`label`, `busy`), `secondary`.
+- Outputs: `confirmed` (with the typed note), `closed` (second button, Esc, click outside; never while busy), `expand`.
+- Overlay, box and × moved into shared mixins in `_scenes.scss` (`scene-dialog-overlay`, `scene-dialog-box`, `scene-dialog-close`); the still pop-up uses them too, its look unchanged. Box 520px wide.
+- Not on the page yet: it shows from task 2. Tests: 5 new; all Brands and shared 185 of 185; build check passes.
 
 ### 32.4 Questions to ask before or while building
 
