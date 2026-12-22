@@ -1065,6 +1065,22 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 
 **Flick is not changed now.** Flick code is being changed on other branches, so the Flick screens switch to these components later, after those branches are merged. This is on [Pending](../pending.md), section 1.2, item 1.
 
+## 27. Plan and clean-up (22 Dec)
+
+**Today's plan (sent to Vernon):**
+1. Common scene components following Matt's wireframes, for the Storyboard now and the Flick screens later. ✅ Committed `9579537c9`.
+2. Regenerate still pop-up (Figma 04) and still preview pop-up (Figma 05), UI only.
+3. Generate missing stills with each scene's state, and add and delete scene.
+
+**Stashes removed (22 Dec).** None was needed any more. Each can still be brought back for a while with `git stash apply <id>`.
+
+| Stash | What it was | Why removed | Id |
+|---|---|---|---|
+| Task 6 backup (21 Dec) | Edit scene in place | Committed in a newer form (`0e44b417c`) | `576012ca2` |
+| GitHub Desktop's own | Older copy of the page | Committed in full (`e8cdfa749`) and changed since | `9fa45257c` |
+| Page shell (on hold, 21 Dec) | Route and service changes in other developers' files | Against the build approach (section 11); nothing uses it | `4c1aed35a` |
+| Local `baseUrl` (`perf/bundle-optimization`) | `baseUrl: http://localhost:4000` | The same change is already in the local `environment.ts` (never committed) | `4cbcd46cd` |
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1089,5 +1105,6 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 **22 Dec**
 - **Decided (Vernon):** designs follow Matt's wireframes; the current Flick UI is not copied. Plan for common components shared by the Storyboard and Flick written (section 26).
 - **Done:** all open items from every task page gathered on one [Pending](../pending.md) page, split into items under a task and additional items.
-- **Done:** the Storyboard's scene parts moved into common components in `src/app/shared/scenes/` (section 26), Flick untouched. 155 of 155 tests.
+- **Done:** the Storyboard's scene parts moved into common components in `src/app/shared/scenes/` (section 26), Flick untouched. 155 of 155 tests. Committed `9579537c9`.
+- **Done:** today's plan sent; the four unneeded stashes removed (section 27).
 - **Next:** the regenerate still pop-up UI (Figma 04), as a common component.
