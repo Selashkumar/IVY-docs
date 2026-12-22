@@ -1083,7 +1083,7 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 
 ## 28. Task 7: regenerate still pop-up, UI only (22 Dec, Figma 04)
 
-Built as a common component (section 26): `app-still-options-dialog` in `src/app/shared/scenes/still-options-dialog/`.
+Built as a common component (section 26). First named `app-still-options-dialog`; since section 29 it is `app-still-dialog` in `src/app/shared/scenes/still-dialog/`, the choose view.
 
 | Part | What it does |
 |---|---|
@@ -1113,6 +1113,33 @@ Built as a common component (section 26): `app-still-options-dialog` in `src/app
 
 Tests after the fixes: Storyboard and shared scenes 70 of 70; build check passes.
 
+## 29. Still preview pop-up (22 Dec, Figma 05), same component as Figma 04
+
+The user's call: one pop-up component, its content changed by input, not a second pop-up. `app-still-options-dialog` was renamed `app-still-dialog` (not committed yet, so nothing else used the old name) and `StillDialogView` got a `mode`.
+
+| `mode` | Figma | Shows |
+|---|---|---|
+| `preview` | 05 | "Scene 1 · Busy morning at home", "6s · concept title", the still large in a 16:9 frame, Visual on the left, **Regenerate still** on the right |
+| `choose` | 04 | As in section 28: Current / New 1 / New 2, Try again, Keep current, Use this still |
+
+| Part | What it does |
+|---|---|
+| Expand button on the still (scene row) | Active now (was shown, off). Shown only on a drawn still. Opens the pop-up in `preview` |
+| Regenerate still in the preview | The same pop-up switches to `choose` for that scene |
+| Regenerate still on the scene row | Opens the pop-up in `choose` directly, as before |
+| Close | ×, Esc or a click outside, in both modes |
+
+**Code.**
+- `scene.model.ts`: `StillDialogMode = 'preview' | 'choose'`, and `mode` on `StillDialogView`.
+- `scene-still`: `expand` output; `scene-row`: `previewRequested` output.
+- `still-dialog`: one template, the parts picked by `view.mode`; new `regenerate` output.
+- Page: `toStillDialogView(row, mode, conceptTitle)` builds the view once when the pop-up opens; `openStillDialog(row, mode)`, `switchStillDialogToChoose()`, `closeStillDialog()`.
+- Flick can use the same pop-up later with its own view data (Pending 1.2, item 1).
+
+Tests: Storyboard and shared scenes 75 of 75 (new: expand button, preview mode, the preview data, the page going from the preview to the choices); build check passes.
+
+**How to check:** campaign 1's Storyboard. On a scene with a still, click the round expand button on the still: the preview opens with "Scene N · title", "Ns · concept", the still large, the visual and Regenerate still. Click **Regenerate still**: the same pop-up shows "New stills for scene N" with the three choices. Close with ×, Esc or a click outside.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1141,4 +1168,5 @@ Tests after the fixes: Storyboard and shared scenes 70 of 70; build check passes
 - **Done:** today's plan sent; the four unneeded stashes removed (section 27).
 - **Done:** task 7, regenerate still pop-up, UI only, as a common component (section 28). 164 of 164 tests.
 - **Done:** fixes after the browser check: the pop-up fits the screen, Try again and Use this still active; back end hook-up listed in Pending.
-- **Next:** the still preview pop-up (Figma 05).
+- **Done:** still preview pop-up (Figma 05) as the preview view of the same pop-up component (section 29). 75 of 75 Storyboard and scene tests.
+- **Next:** generate missing stills with per-scene states (Pending 1.1, item 1).

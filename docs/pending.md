@@ -13,14 +13,14 @@ Status key: ⬜ to do · 🔗 needs another engineer · ⏸ later, by decision
 
 ## 1. Brands – Storyboard (Task 04)
 
-Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28).
+Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28), still preview pop-up (section 29).
 
 ### 1.1 Under Task 04
 
 | # | Item | Figma | Status | Needs |
 |---|---|---|---|---|
 | 1 | Generate missing stills, per-scene states (generating, ready, failed) | 01, 04 | ⬜ | Me |
-| 2 | Still preview pop-up | 05 | ⬜ | Me |
+| 2 | Still preview pop-up | 05 | ✅ 22 Dec, front end (section 29) | Me |
 | 3 | Add and delete scene (confirm when a still exists) | 01 | ⬜ | Me |
 | 4 | Drag and keyboard reorder, saved | 06, 07 | ⬜ 🔗 | Scene ids: Pradeepraj |
 | 5 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
