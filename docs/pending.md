@@ -13,24 +13,23 @@ Status key: ⬜ to do · 🔗 needs another engineer · ⏸ later, by decision
 
 ## 1. Brands – Storyboard (Task 04)
 
-Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26).
+Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28).
 
 ### 1.1 Under Task 04
 
 | # | Item | Figma | Status | Needs |
 |---|---|---|---|---|
-| 1 | Regenerate still pop-up: **UI only**, as a common component (title, large preview, Current / New 1 / New 2, visual, Try again, Keep current, Use this still) | 04 | ⬜ | Me |
-| 2 | Generate missing stills, per-scene states (generating, ready, failed) | 01, 04 | ⬜ | Me |
-| 3 | Still preview pop-up | 05 | ⬜ | Me |
-| 4 | Add and delete scene (confirm when a still exists) | 01 | ⬜ | Me |
-| 5 | Drag and keyboard reorder, saved | 06, 07 | ⬜ 🔗 | Scene ids: Pradeepraj |
-| 6 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
-| 7 | Music picker (catalogue, upload) | 09 | ⬜ 🔗 | Vigneshwaran |
-| 8 | Credit estimate, cost before paid actions | 01, 04 | ⬜ 🔗 | Hemanth |
-| 9 | Approved storyboard version and hand-off to Flicks / Edit Suite | – | ⬜ 🔗 | Pradeepraj / team |
-| 10 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
-| 11 | Final swap: merge everyone's work, link from the campaign list and Step 2, remove old code (section 11) | – | ⬜ Last | Me |
-| 12 | Tests, screenshots to Vernon, delivery (dev URL, demo in the Brands channel) | – | ⬜ Each step | Me |
+| 1 | Generate missing stills, per-scene states (generating, ready, failed) | 01, 04 | ⬜ | Me |
+| 2 | Still preview pop-up | 05 | ⬜ | Me |
+| 3 | Add and delete scene (confirm when a still exists) | 01 | ⬜ | Me |
+| 4 | Drag and keyboard reorder, saved | 06, 07 | ⬜ 🔗 | Scene ids: Pradeepraj |
+| 5 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
+| 6 | Music picker (catalogue, upload) | 09 | ⬜ 🔗 | Vigneshwaran |
+| 7 | Credit estimate, cost before paid actions | 01, 04 | ⬜ 🔗 | Hemanth |
+| 8 | Approved storyboard version and hand-off to Flicks / Edit Suite | – | ⬜ 🔗 | Pradeepraj / team |
+| 9 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
+| 10 | Final swap: merge everyone's work, link from the campaign list and Step 2, remove old code (section 11) | – | ⬜ Last | Me |
+| 11 | Tests, screenshots to Vernon, delivery (dev URL, demo in the Brands channel) | – | ⬜ Each step | Me |
 
 ### 1.2 Additional
 

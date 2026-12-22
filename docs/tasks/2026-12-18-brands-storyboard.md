@@ -1081,6 +1081,28 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 | Page shell (on hold, 21 Dec) | Route and service changes in other developers' files | Against the build approach (section 11); nothing uses it | `4c1aed35a` |
 | Local `baseUrl` (`perf/bundle-optimization`) | `baseUrl: http://localhost:4000` | The same change is already in the local `environment.ts` (never committed) | `4cbcd46cd` |
 
+## 28. Task 7: regenerate still pop-up, UI only (22 Dec, Figma 04)
+
+Built as a common component (section 26): `app-still-options-dialog` in `src/app/shared/scenes/still-options-dialog/`.
+
+| Part | What it does |
+|---|---|
+| Regenerate still (scene row) | On when the scene has a still, and opens the pop-up. Generate still (no still yet) stays off until item 2 of the plan |
+| Title and subtitle | "New stills for scene N", "scene title · Ns" |
+| Large preview | The chosen still in a wide frame, the whole still shown, its name ("New 1") on the corner |
+| Choices | Current (the scene's still), New 1, New 2. The chosen one is outlined in `$sparkle-500` with a tick; clicking another previews it. New 1 is chosen when it opens, as in Figma |
+| Visual | The scene's visual description |
+| Try again | Shown, off: drawing new stills needs the API (Pending 1.2, item 2). No credit number, because there is no price data yet |
+| Keep current | Closes the pop-up, nothing changed |
+| Use this still | On only for a drawn new still; there are none until the API exists |
+| Close | ×, Esc or a click outside |
+
+**Look.** Overlay as the Clips details page's floating player (used by Step 2's frame view), box on the cards' surface and padding (`_scenes.scss`), global buttons. The still box got two options for this: fill a wide frame, and hide the expand button.
+
+**Code.** Plain data in (`StillOptionsView`, worked out once by the page when it opens), events out (`closed`, `retry`, `used`). Tests: 164 of 164 (new: the pop-up, Regenerate on the scene row, the pop-up data, the page opening and closing it); build check passes.
+
+**How to check:** open campaign 1's Storyboard. Click **Regenerate still** on a scene: the pop-up opens with "New stills for scene N", New 1 chosen. Click **Current**: the preview shows the scene's still. Try again and Use this still are greyed out. Close with **Keep current**, ×, Esc or a click outside. Campaign 2 scenes 3 and 4 (no still): Generate still is greyed out.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1107,4 +1129,5 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 - **Done:** all open items from every task page gathered on one [Pending](../pending.md) page, split into items under a task and additional items.
 - **Done:** the Storyboard's scene parts moved into common components in `src/app/shared/scenes/` (section 26), Flick untouched. 155 of 155 tests. Committed `9579537c9`.
 - **Done:** today's plan sent; the four unneeded stashes removed (section 27).
-- **Next:** the regenerate still pop-up UI (Figma 04), as a common component.
+- **Done:** task 7, regenerate still pop-up, UI only, as a common component (section 28). 164 of 164 tests.
+- **Next:** the still preview pop-up (Figma 05).
