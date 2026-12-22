@@ -1277,7 +1277,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 3. **11 Working:** the app loader, "Regenerating Scene N still…", the still faded, **Regenerating…** off. Esc and a click outside do nothing while it works.
 4. **12 Done:** tick, "New still ready", the still with its expand button (opens the preview), **View storyboard** closes.
 5. **Front end only:** 11 shows for 2.5 s, then 12. The still on the row does not change yet, and the typed note is not sent yet; both come with the backend work (32.5). The wait's timer is cleared on close and when leaving the page.
-6. **Credits:** no numbers until Hemanth's shared pricing is in, so no credit lines and the button says **Regenerate**. The page passes `null` today; with `{ cost, balance }` the lines and "Regenerate · 10 credits" show as in Figma (balance after = balance − cost on 12).
+6. **Credits (static for now):** Figma's numbers are shown: **Regenerating this still · 10 credits**, **Your balance · 24,940 credits**, button **Regenerate · 10 credits**; on 12 **Credits used · 10 credits** and **Your balance · 24,930 credits** (balance − cost). They are one constant, `STATIC_STILL_CREDITS` in `brand-storyboard.component.ts`; with the backend work the shared pricing (Hemanth) and the real balance replace it. Passing `null` hides the lines and the number on the button.
 7. **Code:** `toRegenerateView(row, step, credits)` in `brand-storyboard.view.ts` builds each step; types `RegenerateStep` and `StillCredits` in `brand-storyboard.model.ts`. `still-dialog` is preview only now: `StillDialogView` is `title`, `subtitle`, `visual`, `still`, `placeholder`, `label`; outputs `regenerate` and `closed`. Removed: `StillDialogMode`, `StillOption`, the choose markup and styles, `retry` and `used`.
 8. **Tests:** 189 of 189 (Brands and shared); build check passes.
 
@@ -1295,6 +1295,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 
 1. Regenerate one scene's still with the optional "What should change?" note (the existing `POST /concepts/:id/storyboard` with `scene_numbers`, plus the note in the still prompt).
 2. Keep the previous still so the scene can **Undo** to it.
+- Replace the static regenerate credits (`STATIC_STILL_CREDITS`: 10 credits, balance 24,940) with the real cost and balance.
 3. Stills kept per scene id, not number, so reorder and delete keep the right stills after a reload (Pradeepraj).
 4. Credit charge and balance once Hemanth's pricing is ready.
 

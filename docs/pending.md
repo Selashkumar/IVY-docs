@@ -25,7 +25,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 4 | Drag and keyboard reorder, saved | 06, 07 | ✅ 22 Dec (section 30); stills after a reload: Pending 1.2, item 6 | Me |
 | 5 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
 | 6 | Music picker (catalogue, upload) | 09 | ⬜ 🔗 | Vigneshwaran |
-| 7 | Credit estimate, cost before paid actions | 01, 04 | ⬜ 🔗 | Hemanth |
+| 7 | Credit estimate, cost before paid actions (regenerate pop-up shows static Figma numbers until then) | 01, 04, 10–12 | ⬜ 🔗 | Hemanth |
 | 8 | Approved storyboard version and hand-off to Flicks / Edit Suite | – | ⬜ 🔗 | Pradeepraj / team |
 | 9 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
 | 10 | Final swap: merge everyone's work (16 new commits on `brands/brands-campaign` on 22 Dec), link from the campaign list and Step 2, remove Step 2's old Storyboard parts (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene), decide what Step 2's Edit panel keeps (section 31) | – | ⬜ Later (user, 22 Dec) | Me |
@@ -38,7 +38,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | # | Item | Status | Why it is not in the task |
 |---|---|---|---|
 | 1 | **Flick screens switch to the common components** (section 26) | ⏸ Future | Vernon, 22 Dec: Flick's current UI is outdated and changes to Matt's design. Flick code is being changed on other branches, so it is not touched now |
-| 2 | Regenerate still, back end hook-up (new flow in section 32: one new still, optional note, undo; was section 28): Try again draws two new options; Use this still saves the chosen one as the scene's still; Current / New 1 / New 2 show the real stills; keep the current still until one is chosen; redrawing one scene after an edit must not hide the other scenes' stills (kept per concept version); credit price on Try again | ⏸ Future | User's decision, 21–22 Dec: front end first, the API later |
+| 2 | Regenerate still, back end hook-up (front end done 22 Dec, section 32): Regenerate sends the scene and the optional "What should change?" note; the new still shows on the row; the previous still is kept for Undo; replace the static credits (`STATIC_STILL_CREDITS`: 10 credits, balance 24,940) with the real cost and balance; redrawing one scene must not hide the other scenes' stills (kept per concept version) | ⏸ Future | User's decision, 21–22 Dec: front end first, the API later |
 | 3 | Figma features not in the written task: Play storyboard, Update scenes to match · credits, Suggest another hook, voiceover and music on/off switches, Edited badge per scene, "Use this concept" wording | ⬜ 🔗 | Vernon to confirm (section 2.9). Shown in place, not active |
 | 4 | Data not in the API yet: creative direction field, opening scene image, single-scene save by id | ⬜ 🔗 | Pradeepraj (gap list, section 12) |
 | 5 | Organisation / brand access (today owner only) | ⬜ 🔗 | Alwin |
