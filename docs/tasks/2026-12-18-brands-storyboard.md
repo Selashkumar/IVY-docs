@@ -1779,6 +1779,16 @@ Four controls are now links with `role="button"`, as the app writes them everywh
 
 **Checks:** ivy-app ngc clean, 409 of 409; ivy-api 621 passed, the same 3 old failures.
 
+## 49. Fixes after the browser check: Add scene, first still, idea buttons (23 Dec)
+
+1. **+ Add scene:** back to the dashed full-width slot (the user preferred it). It is the existing Video clips editor pattern (`.seq-ghost`, 1px dashed `$slate-400`), at 4px radius; disabled uses the global `button:disabled`.
+2. **Generate still on a new row did nothing:** the row's button was off for any scene without a still, and the page ignored the click ("a later step" that was never built). Now:
+   - the button is on and opens the same pop-up with "Generate" wording: "Generate Scene N still", "Drawing this still · About N credits", "Generate · about N credits", then "Drawing Scene N still…" and "Scene N has its still";
+   - it uses the same paid one-scene request as Regenerate (the backend already accepts a scene with no still);
+   - a first still that fails returns to the confirm with "IVY could not draw this still. Your credits were returned, so you can try again." (before, it would have said "New still ready").
+   - 3 tests added, 2 updated; 412 of 412, ngc clean.
+3. **"Update scenes to match" and "✦ Suggest another" show "not set up" locally:** both need IVY's concept writer (OpenAI). The local `.env` has no `OPENAI_API_KEY` and no `OPENAI_SEARCH_MODEL`, so the API answers 503 "Concept writing isn't set up yet." This is expected locally; the code paths are covered by tests. To try them for real: a dev or stage server with the key, or a key added locally by the user (a paid call).
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1833,4 +1843,5 @@ Four controls are now links with `role="button"`, as the app writes them everywh
 - **Done:** UI guidelines pass and duplicate check (section 45); full end-to-end backend test, one bug fixed (section 46).
 - **Done:** regenerate loader as the design ring; Suggest another and paid Update scenes to match; existing buttons only (sections 45, 47).
 - **Done:** reuse check of all our code against the project, working rules page and project inventory (section 48).
+- **Done:** Add scene back to the dashed slot; Generate still on a new scene; why the idea buttons say "not set up" locally (section 49).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
