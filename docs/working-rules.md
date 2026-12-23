@@ -52,6 +52,7 @@ No new button classes, no size/colour/radius overrides on top of these. A contro
 5. **Loading:** `app-lottie-loader` for page loading; the ring spinner for a working pop-up. The guideline's `app-shrimmer-loader` does not exist.
 6. **No inline styles**, including `[style.x]` bindings; use classes.
 7. **Where the guidelines are silent,** copy the value from a finished page (Music, Video) and name the source in a comment.
+8. **Inputs look like the Music and Video pages:** every input box, text area, select, label, placeholder, focus, error and disabled state uses the same form-field components (`app-input-field`, `app-textarea-field`, `app-select-field`, `app-checkbox-field`, `app-form-section`, `app-form-actions` in `components/newcomponents/form-fields`) or, where one cannot fit, exactly the same classes and values. Colours and fonts for headings, labels, quiet text, cards and borders match those pages too.
 8. **Every state is designed:** loading, empty, error, busy, done, not enough credits, estimate unavailable. A state not in the design follows the existing app pattern and is listed for a design check.
 9. **Credits are always estimates:** "About N credits", "Your balance". If the quote fails: "Estimate unavailable", and the paid button is off.
 
@@ -69,9 +70,10 @@ No new button classes, no size/colour/radius overrides on top of these. A contro
 1. **Own branch per task** (for example `feature/brands-storyboard-v2` in ivy-app and `feature/brands-storyboard-api` in ivy-api), made from the latest shared branch (`brands/brands-campaign`).
 2. **Never edit other developers' files.** Use them as they are. Missing API calls or helpers go in our own new files.
 3. **Agreed exceptions only,** written in the task page (for the Storyboard: Pradeepraj's `mediaService.js` and `conceptCredits.js`, the one route line in `user.routes.ts`, the controller and route lines for our endpoints).
-4. **Shared parts we build** go in neutral shared folders (`src/app/shared/scenes`, `src/app/shared/directives`, `src/app/shared/utils`) so other pages can use them.
+4. **Reusable components we build** go straight into the app's component folder, one folder per component (`src/app/components/newcomponents/<component>/`, e.g. `newcomponents/media-edit-row/`), with a common name that says what it is, not where it is used (`image-viewer`, `duration-dropdown`, `confirm-summary-dialog`). One component with mode, size and shape inputs beats several near-copies, so other pages find and use them. Non-component files (shared styles, models, helpers, directives) stay in shared folders (`src/app/shared/scenes`, `src/app/shared/utils`, `src/app/shared/directives`).
 5. **Old code the new feature replaces** is listed in the task page and removed only at the end, after merging everyone in.
 6. **Keep up to date:** pull the shared branch often, check what teammates pushed, note whether it affects us or can be reused.
+7. **Merge direction:** bring the shared branch INTO our branch; our work reaches the shared branch only through a PR. If the shared branch was force-pushed (git shows "forced-update"), do not merge: make a fresh branch from it and bring our commits across (`cherry-pick`).
 
 ## 6. Backend rules
 
@@ -131,6 +133,8 @@ No new button classes, no size/colour/radius overrides on top of these. A contro
 - [ ] Reused existing components, buttons, styles, services and helpers; new code only with a reason
 - [ ] Only existing button classes; no overrides
 - [ ] Values from guidelines and variables only; 8px grid, 4px radius
+- [ ] Inputs, labels, colours and fonts match the Music and Video pages (same form-field components)
+- [ ] Reusable components in `components/newcomponents/`
 - [ ] Every state handled (loading, empty, error, busy, estimate unavailable)
 - [ ] No template getters or calls; OnPush; subscriptions and timers cleaned up
 - [ ] No edits to other developers' files (or listed agreed exceptions)

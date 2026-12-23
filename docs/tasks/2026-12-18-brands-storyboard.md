@@ -1789,6 +1789,52 @@ Four controls are now links with `role="button"`, as the app writes them everywh
    - 3 tests added, 2 updated; 412 of 412, ngc clean.
 3. **"Update scenes to match" and "✦ Suggest another" show "not set up" locally:** both need IVY's concept writer (OpenAI). The local `.env` has no `OPENAI_API_KEY` and no `OPENAI_SEARCH_MODEL`, so the API answers 503 "Concept writing isn't set up yet." This is expected locally; the code paths are covered by tests. To try them for real: a dev or stage server with the key, or a key added locally by the user (a paid call).
 
+## 50. Components moved, renamed and merged; inputs as Music and Video; backend on the new shared branch (23 Dec)
+
+**Components (ivy-app).** Each reusable component now lives straight in `src/app/components/newcomponents/<name>/`, with a common name. Non-component files stay in `src/app/shared/scenes/` (`_scenes.scss`, `scene.model.ts`, `in-place-edit.ts`, `drag-tilt`).
+
+| Was (`shared/scenes/…`) | Now (`components/newcomponents/…`) |
+|---|---|
+| audio-card | `audio-card` (same name) |
+| scene-length-menu | `duration-dropdown` (`app-duration-dropdown`) |
+| scene-row | `media-edit-row` (`app-media-edit-row`) |
+| summary-dialog | `confirm-summary-dialog` (`app-confirm-summary-dialog`) |
+| scene-still, still-dialog, storyboard-player | one component, `image-viewer` (`app-image-viewer`) |
+
+**`app-image-viewer`.** One component for the still box, the large still pop-up and Play storyboard:
+
+- `mode`: `frame`, `preview` or `slideshow`
+- `size`: `auto`, `large` (288px), `medium` (192px), `small` (136px) or `fill` (16:9, in pop-ups); `auto` follows the shape
+- `aspectRatio`: portrait, square or landscape
+- content: `still`, `placeholder`, `label`, `expandable`, `faded`, or `view` for the pop-up modes
+- outputs: `expand`, `regenerate`, `closed`
+
+Esc and click-outside close only the pop-up modes. The slideshow timer is cleared on close and destroy.
+
+**Length picker.** It was briefly swapped for `app-select-field`. The user found it did not look right, so the original picker was restored and kept, renamed `duration-dropdown`.
+
+**Inputs as on the Music and Video pages.** Idea card and scene edit fields use `app-input-field`; voiceover, visual and the pop-up note use `app-field-wrapper` around our auto-grow box. The look is the same as Music:
+
+- transparent box, `$slate-400` border, 8px radius
+- `.floating-label` labels and `.field-error` under the field
+- label background transparent on our darker cards (open: remove if it must match Music exactly)
+
+Why not `app-textarea-field`: its auto-resize leaves a small scrollbar and does not grow when IVY fills the text.
+
+**Front-end checks:** ngc clean, 416 of 416.
+
+**Backend: new shared branch and the credit wallet (ivy-api).**
+
+1. `brands/brands-campaign` was force-pushed upstream (Hemanth's credit management). The old base commits are gone, so merging our branch into it gave 12 conflicts. The merge was also in the wrong direction (ours into the shared branch).
+2. Fixed: the merge was cancelled. The new branch `feature/brands-storyboard-api-v2` was made from the new shared branch, and our one commit (`17c6370cb`, now `42adca7ed`) was brought onto it without conflicts.
+3. Wallet wiring (uncommitted):
+   - `storyboard_image` uses the wallet's `storyboard_image` price (15)
+   - `update_scenes` uses `concept_regenerate` (20), like the creative concepts
+   - a drawn paid still and a saved scene update now settle their reservation once; failures are released, never settled
+   - 3 tests added
+4. Backend checks: 630 passed, the same 3 old failures.
+5. Local: Hemanth's 3 new migrations are not run yet. Outside tests, credits now come from the org wallet, so local testing needs the wallet data, or `BRANDS_CREDITS_PROVIDER=dev` for the old in-memory credits.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1844,4 +1890,5 @@ Four controls are now links with `role="button"`, as the app writes them everywh
 - **Done:** regenerate loader as the design ring; Suggest another and paid Update scenes to match; existing buttons only (sections 45, 47).
 - **Done:** reuse check of all our code against the project, working rules page and project inventory (section 48).
 - **Done:** Add scene back to the dashed slot; Generate still on a new scene; why the idea buttons say "not set up" locally (section 49).
+- **Done:** components moved to `newcomponents`, renamed and merged into `image-viewer`; inputs as Music and Video; backend moved to a fresh branch on the force-pushed shared branch and wired to the credit wallet (section 50).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
