@@ -1382,6 +1382,25 @@ Screenshots and a PDF report for the Slack update, kept in `C:\Users\IVY\Picture
 
 Edit your storyboard? (Figma 20) has no screenshot: it is not wired to a page yet. The report is made from the images by a small script (base64 HTML printed to PDF with headless Chrome), so it opens on any computer.
 
+## 35. Moved to `feature/brands-storyboard-v2` (23 Dec)
+
+The team's shared branch `brands/brands-campaign` had 18 new commits since this work started. A new branch, `feature/brands-storyboard-v2`, was made from its latest commit (`f3fae0ebd`) and this task's commits were copied on top (the Revert / Reapply pair left out, as they cancel). The old `feature/brands-storyboard` is kept as it was.
+
+- Our 10 commits: `git log --oneline origin/brands/brands-campaign..feature/brands-storyboard-v2`.
+- Only `user.routes.ts` was changed on both sides; git merged it (New Campaign, Storyboard and Credit history routes all there).
+- Build passes; 318 brands, scenes and time-format tests pass (205 ours).
+
+**New on the shared branch and what it means for the Storyboard**
+
+| Change | By | Effect on us |
+|---|---|---|
+| Production method workflow (`brand-campaign-workflow.ts`) and `BrandStepBarService` | Santhosh | **Must adopt.** Our page still has its own fixed four steps and Make video goes to Step 3. Use `stepBars.for(campaignId, 'concepts')` for the bar and badge, and `bar.goNext()` / `bar.nextRoute()` for Make video. For "Let IVY Amplify create for me" the next step (Create) has no page yet, so Make video must stay off there. |
+| Credits API and state (`credit.service.ts`, `credit-balance.service.ts`, `credit.model.ts`) | Hemanth | **Can use.** Balance from `CreditBalanceService.balance$` (`available`) replaces `STATIC_BALANCE`; cost from `getQuote(operation)`; reserve / settle / release around a real regenerate. Their `storyboardImageOperation()` says 15 credits a scene image; our placeholder says 10: confirm with Hemanth. Their `CreditConfirmOperation` describes a credit confirm pop-up not built yet; our `app-summary-dialog` already does this, so offer it to avoid two pop-ups. |
+| New Campaign page, routes `NEW` | Santhosh | None. |
+| Brief step (Step 1) rework | Alwin | None. |
+| Step 3 booking modes, Step 4 bar | Santhosh | None. |
+| Chip select field, selectable cards, upload clips, header account menu, `_brands-page.scss` select-arrow fix | Santhosh / Hemanth | None; the select-arrow fix applies to our page too (shared partial). |
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1425,4 +1444,5 @@ Edit your storyboard? (Figma 20) has no screenshot: it is not wired to a page ye
 - **Done:** everything committed (`4795ef691` to `d8431049f`), 205 of 205 tests, build check passes.
 - **Done:** team handover doc (section 33); review summary page and this page brought up to date.
 - **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
+- **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
