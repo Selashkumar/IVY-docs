@@ -1500,6 +1500,10 @@ ivy-api folder on branch `feature/brands-storyboard-api`, uncommitted. Packages 
 
 **Results:** brands backend tests 571 passed, 3 failed. The same 3 fail on `brands/brands-campaign` without this change: they predate it (Pradeepraj's opening-image change keeps the opening image on regenerate; the tests "drawing every scene again varies every scene" and the two "regenerate removes the old images" tests still expect the old behaviour). Left for Pradeepraj; to tell him.
 
+**Fix the same day:** stills drawn before scene ids carry no `scene_id`. Once such a concept is saved its scenes get ids, and the first version of B1 matched nothing, so every older still disappeared. Now a scene with no still of its own falls back to those older stills by position (the old rule), so existing campaigns keep their stills. New test "stills drawn before scene ids are still shown, by position, once the scenes have ids"; 572 brands tests pass (same 3 old failures).
+
+**Testing by hand:** the local seed script (`GitHub/test/brands-storyboard-seed.js`) now gives every seeded scene a `scene_id` and stamps it on its still. The local database needs the shared branch's pending migrations first (17 were pending on 23 Dec, including `20261218120000-brand-concepts-opening-image-credits-brief-version`, which adds `scene_id`); `add` failed with "Unknown column 'scene_id'" until then.
+
 **Front end:** nothing yet; it matches stills by scene number today and moves to `sceneId` in B7.
 
 ## End-of-day summary
