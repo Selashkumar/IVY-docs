@@ -1426,7 +1426,31 @@ So OpenAI for the Storyboard's stills is **not a new implementation**: it is the
 
 ## 38. Backend plan (23 Dec)
 
-Shared with the team as a doc: [Brands Storyboard – backend plan](https://claude.ai/artifact/APVh71SGmAc4uVdBrerkQZ). Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api `origin/brands/brands-campaign` (`e730d7304`).
+Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api `origin/brands/brands-campaign` (`e730d7304`). This section is the full plan. Nothing in it adds a new table, a new AI provider or a copy of existing code.
+
+**What already exists, by owner**
+
+| Area | Exists | Owner |
+|---|---|---|
+| Scene ids | Every saved scene gets a stable `scene_id`, kept across edits and reorder; still rows store it too | Pradeepraj |
+| Stills | `POST /concepts/:id/storyboard` with `scene_numbers`, async (202 + poll), one row per still in `brand_concept_media` | Pradeepraj / Alwin |
+| Image model | Existing OpenAI image provider (`gpt-image-2`), product images and character sheet as references (section 36) | Alwin |
+| Credit entry point for concepts | `conceptCredits.js`: quote, charge, refund | Pradeepraj |
+| Shared credits | Wallet, transactions, pricing tables and seed | Hemanth |
+| Quote endpoint | `GET /concepts/quote?action=…` | Pradeepraj |
+| Concept save | `PUT /concepts/:id` with `base_version`, new version per save, 409 if stale | Pradeepraj |
+| Step workflow | Production method decides the steps and the next page | Santhosh |
+
+**Gaps the Storyboard needs**
+
+1. Stills read by scene number, so an edit or reorder can lose a scene's still or show another scene's.
+2. Drawing a still takes no credits and has no confirmation.
+3. No way to pass the "What should change?" note into the still prompt.
+4. While a still is redrawn the old one disappears; on failure it is gone.
+5. No Undo back to the previous still.
+6. Make your video shows a placeholder cost and balance.
+
+**Not in this plan:** voice and music pickers (Vigneshwaran); the approved storyboard version and hand-off to video generation and the Edit Suite (after Vernon confirms the flow); organisation-level access (team decision).
 
 **Found in ivy-api**
 
@@ -1495,5 +1519,5 @@ Shared with the team as a doc: [Brands Storyboard – backend plan](https://clau
 - **Done:** team handover doc (section 33); review summary page and this page brought up to date.
 - **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
 - **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
-- **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written and shared (section 38).
+- **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written (section 38).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
