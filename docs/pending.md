@@ -30,7 +30,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 9 | Next step by workflow (`brands/new-campaign`) | – | ⬜ 🔗 | Santhosh |
 | 10 | Final swap: merge everyone's work (16 new commits on `brands/brands-campaign` on 22 Dec), link from the campaign list and Step 2, remove Step 2's old Storyboard parts (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene), decide what Step 2's Edit panel keeps (section 31) | – | ⬜ Later (user, 22 Dec) | Me |
 | 11 | Tests, screenshots to Vernon, delivery (dev URL, demo in the Brands channel) | – | ⬜ Each step | Me |
-| 12 | **Matt's new Figma (22 Dec), plan in section 32:** common confirm pop-up; regenerate still 10 → 11 → 12 with undo (replaces the Figma 04 choose view); Play storyboard player; Make your video; Edit your storyboard? | 10–20 | 🔄 22 Dec: pop-up, regenerate 10 → 12, choose view removal and Undo (front end) done; player, 19, 20 next | Me; credits Hemanth; questions section 32.4 |
+| 12 | **Matt's new Figma (22 Dec), plan in section 32:** common confirm pop-up; regenerate still 10 → 11 → 12 with undo (replaces the Figma 04 choose view); Play storyboard player; Make your video; Edit your storyboard? | 10–20 | 🔄 22 Dec: pop-up, regenerate 10 → 12, choose view removal and Undo (front end) done; 23 Dec: player done; 19, 20 next | Me; credits Hemanth; questions section 32.4 |
 | 13 | UI check and review with Santhosh, then the backend work (section 32.5) | – | ⬜ After 12 | Me, Santhosh |
 
 ### 1.2 Additional

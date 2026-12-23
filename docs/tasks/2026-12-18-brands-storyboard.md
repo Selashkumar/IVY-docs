@@ -1260,7 +1260,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 2 ✅ 22 Dec | **Regenerate still flow** 10 → 11 → 12 on the page; Regenerate still on the row and in the preview open step 10 | Summary pop-up (task 1), `app-scene-still` (fill, expand) | Front end: step 11 shows while a fake wait runs, then 12; the real call comes with the backend work |
 | 3 ✅ 22 Dec | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
 | 4 ✅ 22 Dec | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
-| 5 | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
+| 5 ✅ 23 Dec | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
 | 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
 | 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
 | 8 | Tests, docs, screenshots | – | – |
@@ -1287,6 +1287,15 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 3. **Front end only:** the still does not really change yet, so Undo only removes the button; kept on the page until reload. With the backend, Undo puts the previous still back (32.5).
 4. **Code:** `app-scene-row` input `canUndo`, output `undoRequested`, label "Undo Scene N's new still" worked out in `afterChanges`. The page keeps `undoable` (row key → true), a new object on each change, read in the template as `undoable[row.key]` (no method call); `undoStill(row)`; `withoutKey` helper.
 5. **Tests:** 191 of 191 (Brands and shared); build check passes.
+
+**Task 5 done (23 Dec): Play storyboard player.**
+1. **Play storyboard · N sec** is active now (off only with no scenes). It opens the player, which starts playing at once.
+2. **Playing (13–17):** "Concept · N sec"; "Scene k of n · title"; the scene's still in a 16:9 frame with its **on-screen text** as a caption (none when empty); play / pause (Spark's round button, as on the Music card); the bar in one segment per scene, each as wide as its scene is long, filled as it plays; "0:11 / 0:30"; the **Preview only** note.
+3. **End (18):** "End of storyboard", bar full, **Replay** and **Close** in the frame; play also starts again.
+4. Closes on ×, Close, Esc or a click outside. Plays the scenes as they are on the page at that moment (after moves and edits). Stills only: no voiceover or music yet (question 3 below).
+5. **Code:** new common `app-storyboard-player` in `src/app/shared/scenes/storyboard-player/`: input `view: StoryboardPlayerView` (`title`, `scenes: PlayerScene[]` with `title`, `seconds`, `still`, `placeholder`, `label`, `caption`; types in `scene.model.ts`), output `closed`. One 100 ms timer, stopped on pause, end, close and destroy. Everything the template shows (scene, subtitle, bar fills, time) is worked out on each tick; OnPush. Page: `toPlayerView(view)` in `brand-storyboard.view.ts`, `openPlayer()` / `closePlayer()`.
+6. **Shared styles:** Spark's round play / pause button moved into the mixin `scene-play-button` in `_scenes.scss`; the Music card and the player both use it (Music card look unchanged).
+7. **Tests:** 199 of 199 (Brands and shared); build check passes.
 
 ### 32.4 Questions to ask before or while building
 
