@@ -1562,7 +1562,44 @@ Selash's rules for the lifted scene while dragging:
 
 **Tests:** 5 motion tests (lean before moving, top speed, level when resting, resume from the current angle, level before leaning the other way) and 6 directive tests (lean then follow, offset redrawn on each move, top speed, level when resting, settle on drop and stop listening, listens outside Angular). Build passes; 351 tests pass.
 
-**In parallel:** backend steps B2–B5 run by a helper agent in `ivy-api` (results in the next section when done).
+**In parallel:** backend steps B2–B5 were built by a helper agent in `ivy-api` (section 42).
+
+## 42. Backend B2–B5 done (23 Dec)
+
+Built by a helper agent while the drag work went on, then checked: changed files, test run, the paid redraw, refunds and Undo read through. `ivy-api` branch `feature/brands-storyboard-api`, uncommitted.
+
+**Files:** `conceptCredits.js`, `mediaService.js`, `brandConceptController.js`, `brandConceptRoute.js`, `brandConceptMediaModel.js`, `__tests__/unit/brand-concept-media-api.test.js`, new migration `migrations/20261223120000-brand-concept-media-undone-at.js`.
+
+**B2. Price of a still.** Action `storyboard_image` in `conceptCredits` (dev fixture price `BRANDS_STORYBOARD_IMAGE_CREDITS`, default 15; no other hard-coded price). `GET /concepts/quote?action=storyboard_image` → `{ action, credits, balance, balance_after, sufficient, provider }`.
+
+**B3. Regenerate one scene.** `POST /concepts/:conceptId/storyboard` with `{ scene_ids: [sceneId], instruction?, cost_ack: { total_credits }, idempotency_key, aspect_ratio? }`.
+
+| Status | When |
+|---|---|
+| 202 | Charged once; only that scene drawing; storyboard returned |
+| 200 | Same idempotency key again: nothing drawn or charged |
+| 422 | Not exactly one scene id; `scene_ids` with `scene_numbers`; `instruction` not text or over 500; `instruction` without `scene_ids`; `new_characters` with `scene_ids`; no `cost_ack` / key |
+| 409 | Price changed; concept generating; any still of the concept drawing |
+| 402 | Too few credits |
+| 503 | Could not queue (refunded) |
+
+The note is added to the scene's prompt as the user's requested change, on both the stub/Flick prompt and the OpenAI planned prompt. Refunds (once per still, `params.refunded`) for a failed, stuck or not-queued paid still; opening-image rows never. Aspect ratio defaults to the storyboard's newest still. Full storyboard and `scene_numbers` redraws stay free. Also fixed: a Flick submit no longer wipes the row's `params`.
+
+**B4. Keep the old still.** While a scene's newest row is generating or failed, `image_url` is its last ready still; `status` / `error` come from the newest row. New frame fields `previous_shown` and `can_undo` (two or more ready, not-undone stills and not drawing). Applies to free redraws too.
+
+**B5. Undo.** `POST /concepts/:conceptId/storyboard/:sceneId/undo` (no body) → 200 with the storyboard; 404 unknown/bad scene, concept or another user's; 409 while drawing or with only one still. Sets `undone_at` on the newest ready still (kept, no refund, repeated undo walks back one at a time). Undone rows are ignored everywhere, including the concept card's opening image.
+
+**Migration:** nullable `undone_at` DATE on `brand_concept_media` (idempotent, `down` removes it). Run on the local database on 23 Dec (needed: every storyboard read now filters on it).
+
+**Tests:** 15 new (one-scene block, plus the note reaching the OpenAI planned prompt). `npx jest __tests__/unit/brand`: 587 passed, same 3 old failures, 12 skipped.
+
+**Open questions**
+
+1. One drawing per concept at a time: regenerating scene 2 while scene 5 draws is a 409 (existing rule). Allow two scenes at once?
+2. Retrying with the key of a failed attempt returns the storyboard and draws nothing: the front end must make a new key for every confirmation.
+3. Undo after a failed redraw sets aside the newest ready still; the failed attempt stays newest, so the scene still shows "failed". Should undo also clear a failed attempt?
+4. Two refunds racing for the same failed still could both pass the `params.refunded` check; the shared credit service's refund must be idempotent by transaction id (Hemanth).
+5. Content without scene ids: undo is a 404 (nothing to match); every saved concept has ids now.
 
 ## End-of-day summary
 
@@ -1612,4 +1649,5 @@ Selash's rules for the lifted scene while dragging:
 - **Done:** B1, stills follow their scene id, in ivy-api (section 39).
 - **Done:** smoother scene drag with the shared `appDragTilt` directive (section 40).
 - **Done:** drag motion as specified: lean first, top speed, level when resting, level before reversing (section 41).
+- **Done:** backend B2–B5: still price, regenerate one scene with the note, keep the old still, Undo (section 42).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
