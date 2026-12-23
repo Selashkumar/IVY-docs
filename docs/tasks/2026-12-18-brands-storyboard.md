@@ -1520,6 +1520,8 @@ The Storyboard page lost its tilt code (`tiltDrag`, `endDrag`, `setTilt`, the le
 
 **Tests:** 4 directive tests (lean direction, level when still and on drop, stops listening on end, listens outside Angular); the page's old tilt test removed. Build passes; 344 tests pass.
 
+**Second fix (still felt stuck when passing another scene):** the page rule that makes the other rows slide (`.sb-scene-list.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) { transition: transform 250ms }`) also matched the lifted copy: it sits inside the list (`cdkDragPreviewContainer="parent"`) and keeps the `cdk-drag` class. CDK moves that copy by `transform` on every pointer move, so it trailed 250 ms behind the pointer. The rule now also has `:not(.cdk-drag-preview)`. The tilt's own transition (rotate on the inner row) is unaffected. No other drag styles exist in the app.
+
 ## End-of-day summary
 
 **18 Dec**
