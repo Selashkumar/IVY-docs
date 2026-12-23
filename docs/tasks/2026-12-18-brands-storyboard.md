@@ -1506,6 +1506,20 @@ ivy-api folder on branch `feature/brands-storyboard-api`, uncommitted. Packages 
 
 **Front end:** nothing yet; it matches stills by scene number today and moves to `sceneId` in B7.
 
+## 40. Smoother scene drag (23 Dec)
+
+Dragging a scene felt rough. Cause, all from the tilt (not the drag itself):
+
+1. The page listened to `cdkDragMoved`. CDK runs that event inside Angular, so every pointer move ran change detection across the whole app (zone-based), dozens of times a second.
+2. The "level again" timer was restarted on every move inside Angular: one more app-wide check per move.
+3. The tilt was a custom property on the whole scene list, so every row (stills, text) was restyled on every move.
+
+**Fix:** new shared directive `appDragTilt` (`src/app/shared/scenes/drag-tilt/drag-tilt.directive.ts`), used next to `cdkDrag`. It only uses the drag's start and end; while a drag runs it reads `pointermove` outside Angular, sets `--scene-drag-tilt` at most once per frame (`requestAnimationFrame`) on the lifted copy (`.cdk-drag-preview`) only, levels after 160 ms still and at once on drop, and removes its listener on end and on destroy. Same look as before (1.5°, 160 ms).
+
+The Storyboard page lost its tilt code (`tiltDrag`, `endDrag`, `setTilt`, the level timer, the `#sceneList` reference and the two constants). `scene-row.component.scss` comment updated; styles unchanged.
+
+**Tests:** 4 directive tests (lean direction, level when still and on drop, stops listening on end, listens outside Angular); the page's old tilt test removed. Build passes; 344 tests pass.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1552,4 +1566,5 @@ ivy-api folder on branch `feature/brands-storyboard-api`, uncommitted. Packages 
 - **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
 - **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written (section 38).
 - **Done:** B1, stills follow their scene id, in ivy-api (section 39).
+- **Done:** smoother scene drag with the shared `appDragTilt` directive (section 40).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
