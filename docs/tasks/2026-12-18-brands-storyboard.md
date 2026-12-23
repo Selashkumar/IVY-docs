@@ -1262,7 +1262,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 4 ✅ 22 Dec | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
 | 5 ✅ 23 Dec | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
 | 6 ✅ 23 Dec | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
-| 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
+| 7 ✅ 23 Dec (not wired) | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
 | 8 | Tests, docs, screenshots | – | – |
 
 **Task 1 done (22 Dec):** `app-summary-dialog` in `src/app/shared/scenes/summary-dialog/`.
@@ -1308,6 +1308,13 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 6. **Code comments:** no Figma, designer or screen-number references in code (user's rule, 23 Dec); those stay in these docs only. All earlier ones were removed.
 7. **Tests:** 203 of 203 (Brands and shared); build check passes.
 
+**Task 7 done, not wired (23 Dec): Edit your storyboard?**
+1. Built as data for the common summary pop-up: `toEditStoryboardView(credits)` in `brand-storyboard.view.ts`. Title, text as designed, **Making your video again · 400 credits** (bold), **Your balance**, **Go to storyboard** and **Cancel**. No credit lines when `credits` is null.
+2. **Not shown anywhere yet.** Its "Go to storyboard" means it opens from the page that has the made video (Create step, Santhosh's workflow) and leads to the Storyboard. The campaign data has no "video made" information yet.
+3. **To wire it** (that page): `<app-summary-dialog [view]="toEditStoryboardView(credits)">` built once in the component, `confirmed` → navigate to `storyboardUrl(campaignId)`, `closed` → close. No new component.
+4. Balance in the design is 24,540 (after one video); the real balance comes from the backend.
+5. **Tests:** 205 of 205 (Brands and shared); build check passes.
+
 ### 32.4 Questions to ask before or while building
 
 | # | Question | Who |
@@ -1315,7 +1322,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 1 | Credit numbers and balance: which pricing and balance source? (The app has `getSparkCredits()` for Sparkle credits and Step 4's cost estimate.) Figma's numbers (10 credits, 24,940) show as static placeholders until then. | Hemanth, Vernon |
 | 2 | Where is **Undo** on the scene row after a new still? Built for now as a link next to Regenerate still, before Edit. | Matt / Vernon |
 | 3 | Does Play storyboard play the voiceover and music, or stills and captions only? | Vernon |
-| 4 | Where does **Edit your storyboard?** appear (which page and button)? | Vernon / Santhosh |
+| 4 | Where does **Edit your storyboard?** appear (which page and button)? Built, waiting for its entry point; how does a page know a video was made? | Vernon / Santhosh |
 | 5 | Does **Make video** go to Step 3 (Create) or straight to making the video? | Santhosh (workflow) |
 
 ### 32.5 Backend for these (after the UI review with Santhosh)
