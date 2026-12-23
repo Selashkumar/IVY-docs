@@ -1293,9 +1293,11 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 2. **Playing (13–17):** "Concept · N sec"; "Scene k of n · title"; the scene's still in a 16:9 frame with its **on-screen text** as a caption (none when empty); play / pause (Spark's round button, as on the Music card); the bar in one segment per scene, each as wide as its scene is long, filled as it plays; "0:11 / 0:30"; the **Preview only** note.
 3. **End (18):** "End of storyboard", bar full, **Replay** and **Close** in the frame; play also starts again.
 4. Closes on ×, Close, Esc or a click outside. Plays the scenes as they are on the page at that moment (after moves and edits). Stills only: no voiceover or music yet (question 3 below).
-5. **Code:** new common `app-storyboard-player` in `src/app/shared/scenes/storyboard-player/`: input `view: StoryboardPlayerView` (`title`, `scenes: PlayerScene[]` with `title`, `seconds`, `still`, `placeholder`, `label`, `caption`; types in `scene.model.ts`), output `closed`. One 100 ms timer, stopped on pause, end, close and destroy. Everything the template shows (scene, subtitle, bar fills, time) is worked out on each tick; OnPush. Page: `toPlayerView(view)` in `brand-storyboard.view.ts`, `openPlayer()` / `closePlayer()`.
-6. **Shared styles:** Spark's round play / pause button moved into the mixin `scene-play-button` in `_scenes.scss`; the Music card and the player both use it (Music card look unchanged).
-7. **Tests:** 199 of 199 (Brands and shared); build check passes.
+5. **Code:** new common `app-storyboard-player` in `src/app/shared/scenes/storyboard-player/`, holding only the playing: input `view: StoryboardPlayerView` (`title`, `scenes: PlayerScene[]` with `title`, `seconds`, `still`, `placeholder`, `label`, `caption`; types in `scene.model.ts`), output `closed`. One 100 ms timer, stopped on pause, end, close and destroy. What the template shows (scene, bar fills, time, play label) is worked out on each tick; OnPush. Page: `toPlayerView(view)` in `brand-storyboard.view.ts`, `openPlayer()` / `closePlayer()`.
+6. **Reuse (user's review, 23 Dec):** the player draws itself **inside the still pop-up** (`app-still-dialog`), not its own copy: overlay, box, title and line, ×, the 16:9 still, Esc and click outside all come from it.
+   - `app-still-dialog` gained: input `wide` (960px box for the player; 720px preview stays), a slot on the still (`stillOverlay`: the caption, or Replay / Close at the end) and a slot below it (the controls and note). `StillDialogView.visual` is `null` for the player, which hides Visual and Regenerate still.
+   - Spark's round play / pause button moved into the mixin `scene-play-button` in `_scenes.scss`; the Music card and the player both use it (Music card look unchanged).
+7. **Tests:** 200 of 200 (Brands and shared); build check passes.
 
 ### 32.4 Questions to ask before or while building
 
