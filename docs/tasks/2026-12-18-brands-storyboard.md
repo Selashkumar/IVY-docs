@@ -1537,6 +1537,8 @@ For 150–210 px nothing moves while the copy slides over the next scene, then t
 
 **Feasible with CDK's public API:** on drag start CDK makes the placeholder, attaches the preview, emits `cdkDragStarted`, and only then measures the rows (`dropContainer.start()`). So rows made compact in the `cdkDragStarted` handler are what CDK measures. The page must scroll by the height the rows above lose, so the held row stays under the pointer, and restore on drop.
 
+**Decision (23 Dec, Selash):** keep full rows as in the design. No compact drag mode. Each swap keeps needing about 150–210 px of pointer travel (a property of CDK's pointer-based sorting with 357 px rows); arrow up / down on a scene's handle still moves it one place at a time. The earlier fixes stay (no change detection per move, tilt on the lifted copy only, 100 ms ease on the copy). Revisit with the compact mode above if users find it hard.
+
 ## End-of-day summary
 
 **18 Dec**
