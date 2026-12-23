@@ -1450,6 +1450,17 @@ Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api 
 5. No Undo back to the previous still.
 6. Make your video shows a placeholder cost and balance.
 
+**Answers (23 Dec)**
+
+| Who | Question | Answer | What it changes |
+|---|---|---|---|
+| Pradeepraj | May I change `mediaService.js` and `conceptCredits.js`? | Yes | B1–B5 are made in his files directly |
+| Hemanth | 15 credits per still? | No: the price is configurable and shown as an **estimate** | Never hard-code a cost: always the quote (pricing table); the pop-ups word it as an estimate. Who connects `conceptCredits` to the wallet: still open |
+| Vernon | Does Undo give the credits back? | No | B5 has no refund: the undone still's credits stay spent |
+| Santhosh | Make video off for IVY-only campaigns (next step has no page)? | Yes | B7: Make video follows `bar.nextRoute()` and is off when it is null |
+
+**Setup done:** ivy-api worktree `C:\Users\IVY\Documents\GitHub\ivy-api-storyboard` on branch `feature/brands-storyboard-api` from `origin/brands/brands-campaign` `e730d7304` (local only). The main ivy-api folder stays on its Flicks branch.
+
 **Not in this plan:** voice and music pickers (Vigneshwaran); the approved storyboard version and hand-off to video generation and the Edit Suite (after Vernon confirms the flow); organisation-level access (team decision).
 
 **Found in ivy-api**
