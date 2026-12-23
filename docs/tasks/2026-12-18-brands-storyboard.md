@@ -1459,7 +1459,7 @@ Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api 
 | Vernon | Does Undo give the credits back? | No | B5 has no refund: the undone still's credits stay spent |
 | Santhosh | Make video off for IVY-only campaigns (next step has no page)? | Yes | B7: Make video follows `bar.nextRoute()` and is off when it is null |
 
-**Setup done:** ivy-api worktree `C:\Users\IVY\Documents\GitHub\ivy-api-storyboard` on branch `feature/brands-storyboard-api` from `origin/brands/brands-campaign` `e730d7304` (local only). The main ivy-api folder stays on its Flicks branch.
+**Setup done:** branch `feature/brands-storyboard-api` from `origin/brands/brands-campaign` `e730d7304` (local only), checked out in the normal `ivy-api` folder. A separate worktree folder was tried first and removed the same day: one folder is simpler, and the Flicks branch had nothing uncommitted or unpushed, so switching was safe.
 
 **Not in this plan:** voice and music pickers (Vigneshwaran); the approved storyboard version and hand-off to video generation and the Edit Suite (after Vernon confirms the flow); organisation-level access (team decision).
 
@@ -1488,7 +1488,7 @@ Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api 
 
 ## 39. B1 done: stills follow their scene id (23 Dec)
 
-ivy-api worktree `ivy-api-storyboard`, branch `feature/brands-storyboard-api`, uncommitted. Packages installed there with `npm ci` (no `.env` copied).
+ivy-api folder on branch `feature/brands-storyboard-api`, uncommitted. Packages reinstalled with `npm ci` for this branch (no `.env` touched).
 
 **Change** (`src/service/brands/media/mediaService.js`, Pradeepraj agreed): new `framePicks()` used by the storyboard read.
 
@@ -1547,5 +1547,5 @@ ivy-api worktree `ivy-api-storyboard`, branch `feature/brands-storyboard-api`, u
 - **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
 - **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
 - **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written (section 38).
-- **Done:** B1, stills follow their scene id, in the ivy-api worktree (section 39).
+- **Done:** B1, stills follow their scene id, in ivy-api (section 39).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
