@@ -1486,6 +1486,22 @@ Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api 
 
 **Before coding:** agree with Pradeepraj who changes `mediaService.js` / `conceptCredits.js` and the frame shape; Hemanth on connecting `conceptCredits` to the wallet and the 15-credit price; Vernon on whether Undo refunds; Santhosh on Make video for IVY-only campaigns. ivy-api work goes in a separate worktree so the checked-out Flicks branch is not switched.
 
+## 39. B1 done: stills follow their scene id (23 Dec)
+
+ivy-api worktree `ivy-api-storyboard`, branch `feature/brands-storyboard-api`, uncommitted. Packages installed there with `npm ci` (no `.env` copied).
+
+**Change** (`src/service/brands/media/mediaService.js`, Pradeepraj agreed): new `framePicks()` used by the storyboard read.
+
+1. When every scene of the concept's **current** version has a `scene_id`, each scene shows its own newest still from any version (matched on `brand_concept_media.scene_id`). Edits and reorders keep the right still; a new scene shows none; a removed scene drops out.
+2. Content without scene ids keeps the original rule (the newest drawn version, by scene number).
+3. Each frame now also returns `scene_id` and `concept_version` (the version its still was drawn from). Top-level fields are unchanged, so `current: false` still means some stills come from an older version.
+
+**Tests** (`__tests__/unit/brand-concept-media-api.test.js`, new block "stills follow their scene (scene ids)"): scene id and version on every frame; reorder keeps each still; edit / add / remove; old content fallback. All four fail on the old code and pass on the new.
+
+**Results:** brands backend tests 571 passed, 3 failed. The same 3 fail on `brands/brands-campaign` without this change: they predate it (Pradeepraj's opening-image change keeps the opening image on regenerate; the tests "drawing every scene again varies every scene" and the two "regenerate removes the old images" tests still expect the old behaviour). Left for Pradeepraj; to tell him.
+
+**Front end:** nothing yet; it matches stills by scene number today and moves to `sceneId` in B7.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1531,4 +1547,5 @@ Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api 
 - **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
 - **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
 - **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written (section 38).
+- **Done:** B1, stills follow their scene id, in the ivy-api worktree (section 39).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
