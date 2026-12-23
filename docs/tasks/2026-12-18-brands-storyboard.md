@@ -1358,7 +1358,7 @@ A doc for the whole team, so everyone knows which parts I built, who owns what, 
 Screenshots and a PDF report for the Slack update, kept in `C:\Users\IVY\Pictures\story board review` (Slack takes at most 10 images, so the PDF carries them all).
 
 - **22 Dec:** `Brands Storyboard - progress 22 Dec.pdf`, 12 screens (main page to still preview, with the old New stills pop-up).
-- **23 Dec:** `Brands Storyboard - progress 23 Dec.pdf`, 18 screens, with an intro (working now, changed since 22 Dec, not yet). The images were renamed into walk-through order:
+- **23 Dec:** `Brands Storyboard - progress 23 Dec.pdf`, 17 screens, with an intro (working now, changed since 22 Dec, not yet). The images were renamed into walk-through order. The old still preview and New stills images (11 and 12 from 22 Dec) were removed, as that pop-up was replaced, and the new screens were numbered on from 11:
 
 | # | Image | Shows |
 |---|---|---|
@@ -1372,14 +1372,13 @@ Screenshots and a PDF report for the Slack update, kept in `C:\Users\IVY\Picture
 | 08 | `08 Add scene.png` | + Add scene |
 | 09 | `09 Delete scene.png` | Delete confirm |
 | 10 | `10 Reorder scenes.png` | Drag with tilt |
-| 11 | `11 Still preview.png` | Still preview (Figma 05) |
-| 12 | `12 Regenerate still - confirm.png` | Figma 10 |
-| 13 | `13 Regenerate still - regenerating.png` | Figma 11 |
-| 14 | `14 Regenerate still - new still ready.png` | Figma 12 |
-| 15 | `15 Undo on the scene.png` | Undo on the row |
-| 16 | `16 Play storyboard.png` | Figma 13–17 |
-| 17 | `17 Play storyboard - end.png` | Figma 18 |
-| 18 | `18 Make your video.png` | Figma 19 |
+| 11 | `11 Regenerate still - confirm.png` | Figma 10 |
+| 12 | `12 Regenerate still - regenerating.png` | Figma 11 |
+| 13 | `13 Regenerate still - new still ready.png` | Figma 12 |
+| 14 | `14 Undo on the scene.png` | Undo on the row |
+| 15 | `15 Play storyboard.png` | Figma 13–17 |
+| 16 | `16 Play storyboard - end.png` | Figma 18 |
+| 17 | `17 Make your video.png` | Figma 19 |
 
 Edit your storyboard? (Figma 20) has no screenshot: it is not wired to a page yet. The report is made from the images by a small script (base64 HTML printed to PDF with headless Chrome), so it opens on any computer.
 
@@ -1425,5 +1424,5 @@ Edit your storyboard? (Figma 20) has no screenshot: it is not wired to a page ye
 - **Done:** Make your video from Use this concept (task 6); Edit your storyboard? content (task 7, not wired: entry point with Santhosh and Vernon).
 - **Done:** everything committed (`4795ef691` to `d8431049f`), 205 of 205 tests, build check passes.
 - **Done:** team handover doc (section 33); review summary page and this page brought up to date.
-- **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 18 screens (section 34).
+- **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
