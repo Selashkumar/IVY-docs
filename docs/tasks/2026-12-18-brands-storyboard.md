@@ -1415,6 +1415,42 @@ So OpenAI for the Storyboard's stills is **not a new implementation**: it is the
 
 **Decision (23 Dec):** go with the existing OpenAI path. Vernon was informed in the Brands group (not asked): the Storyboard uses the existing stills endpoint, redraws only the chosen scene, and adds the "What should change?" note to that scene's prompt. No new image code or provider; a later move to the Flicks gateway is a backend switch.
 
+## 37. Front end brought up to date (23 Dec, afternoon)
+
+`brands/brands-campaign` had 8 more commits (Pradeepraj: revised Creative concepts, credit confirm on Step 1, opening scene images; Santhosh: small changes). Our work was still uncommitted on `feature/brands-storyboard-v2`, so: stash (with new files), fast-forward to `98ea039af`, stash back. No conflicts.
+
+1. `environment.ts`: the shared branch now holds the same `baseUrl` edit as the local one, so it no longer shows as changed. Still never commit it.
+2. `ConceptScene` now has a required `sceneId` (stable scene id from the API). Fixed: `newScene()` sends `sceneId: null` (the API gives a new scene its id); test fixtures carry the new concept fields.
+3. Pradeepraj added `BRANDS_ROUTES.STORYBOARD` = `/brands/storyboard/:campaignId/:conceptId`, a "coming soon" placeholder that Step 2 opens. Our page should take that route instead of `step2/:id/storyboard` (backend plan B7).
+4. Build passes; 341 brands, scenes and time-format tests pass.
+
+## 38. Backend plan (23 Dec)
+
+Shared with the team as a doc: [Brands Storyboard – backend plan](https://claude.ai/artifact/APVh71SGmAc4uVdBrerkQZ). Built from this page (sections 1a, 3.10–3.19, 32.5, 36) and a read of ivy-api `origin/brands/brands-campaign` (`e730d7304`).
+
+**Found in ivy-api**
+
+1. Scenes have a stable `scene_id` (`conceptRules.js`); still rows store it, but the storyboard read still picks stills by scene number at the latest drawn version.
+2. `POST /concepts/:id/storyboard` takes no credits today.
+3. `conceptCredits.js` (Pradeepraj) is the single entry point for concept credits: `quote`, `charge` (`cost_ack`, idempotency key, 409 on a price change, 402 when too low), `refund`; dev fixture until the shared service is wired. It looks for `src/service/credits/creditService.js`; Hemanth's is `creditWalletService.js` (reserve / settle / release), not connected yet.
+4. Hemanth's pricing seed: `storyboard_image` 15 credits, `video_per_second` 30.
+5. `GET /concepts/quote?action=` returns credits, balance and balance after; `video_estimate` already exists.
+
+**Steps**
+
+| # | Step |
+|---|---|
+| B1 | Stills by scene id (newest ready still per `scene_id`, any version; scene-number fallback for old data) |
+| B2 | `storyboard_image` quote action |
+| B3 | Regenerate one scene: `scene_ids`, `instruction` (max 500), `cost_ack`, `idempotency_key`; charge once, refund on failure |
+| B4 | Keep the last good still while redrawing and after a failure |
+| B5 | Undo: `POST /concepts/:id/storyboard/:sceneId/undo`, nullable `undone_at` on `brand_concept_media` (one migration) |
+| B6 | Make your video cost from the `video_estimate` quote |
+| B7 | Front end hook-up: quotes instead of placeholders, regenerate, Undo, Pradeepraj's Storyboard route, step bar and Make video from the step workflow |
+| B8 | Unit tests with the stub provider and dev credit fixture (no paid calls) |
+
+**Before coding:** agree with Pradeepraj who changes `mediaService.js` / `conceptCredits.js` and the frame shape; Hemanth on connecting `conceptCredits` to the wallet and the 15-credit price; Vernon on whether Undo refunds; Santhosh on Make video for IVY-only campaigns. ivy-api work goes in a separate worktree so the checked-out Flicks branch is not switched.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1459,4 +1495,5 @@ So OpenAI for the Storyboard's stills is **not a new implementation**: it is the
 - **Done:** team handover doc (section 33); review summary page and this page brought up to date.
 - **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 17 screens (section 34).
 - **Done:** moved to `feature/brands-storyboard-v2` on top of the latest `brands/brands-campaign`; analysis of the new shared changes (section 35).
+- **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written and shared (section 38).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
