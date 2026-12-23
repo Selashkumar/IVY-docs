@@ -1261,7 +1261,7 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 | 3 ✅ 22 Dec | **Remove the Figma 04 choose view** (Current / New 1 / New 2, Try again, Keep current, Use this still) from `still-dialog`; it keeps the preview (05) only | `still-dialog`, `toStillDialogView`, specs | Replaced by task 2; one version only |
 | 4 ✅ 22 Dec | **Undo** on a scene after a new still | Scene row | Needs the old still kept (backend). Front end: keep the previous still on the page until reload. Ask Matt where Undo sits on the row (not drawn) |
 | 5 ✅ 23 Dec | **Play storyboard player** 13–18 | New common `shared/scenes` component (e.g. `app-storyboard-player`); `app-scene-still` (fill), `formatClock` | Timer per scene by its length; segments sized by length; pause / play / replay; × and Esc; timer cleared on close and destroy |
-| 6 | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
+| 6 ✅ 23 Dec | **Make your video** 19 from Use this concept | Summary pop-up (task 1) | Make video goes to today's next step (Step 3) until Santhosh's workflow is merged |
 | 7 | **Edit your storyboard?** 20 | Summary pop-up (task 1) | Its entry point is outside this page (after a video exists); build it, wire it when that page is known |
 | 8 | Tests, docs, screenshots | – | – |
 
@@ -1298,6 +1298,15 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
    - `app-still-dialog` gained: input `wide` (960px box for the player; 720px preview stays), a slot on the still (`stillOverlay`: the caption, or Replay / Close at the end) and a slot below it (the controls and note). `StillDialogView.visual` is `null` for the player, which hides Visual and Regenerate still.
    - Spark's round play / pause button moved into the mixin `scene-play-button` in `_scenes.scss`; the Music card and the player both use it (Music card look unchanged).
 7. **Tests:** 200 of 200 (Brands and shared); build check passes.
+
+**Task 6 done (23 Dec): Make your video.**
+1. **Use this concept** (footer) now opens **Make your video** in the common summary pop-up, no new component.
+2. Text as designed; **In this video**: Concept (title), Storyboard ("5 scenes · 30 sec", from the page now), Voiceover (**Not chosen yet**: the voice picker is not on the page yet), Music (name · source, e.g. "Sparkle jingle · IVY Sparkle"; "Not chosen yet" without music), **Making your video · 400 credits** (bold), **Your balance · 24,940 credits**.
+3. **Make video · 400 credits** goes to today's next step (Step 3) until Santhosh's workflow decides it; starting the video comes with the backend. **Back to storyboard**, Esc or a click outside close it.
+4. **Credits:** static like the regenerate pop-up: one balance (24,940) shared by both; costs 10 (still) and 400 (video), constants in `brand-storyboard.component.ts` (`STATIC_BALANCE`, `STATIC_STILL_CREDITS`, `STATIC_VIDEO_CREDITS`).
+5. **Code:** `toMakeVideoView(view, credits)` in `brand-storyboard.view.ts`; page `openMakeVideo()`, `closeMakeVideo()`, `makeVideo()` (was `continue()`). `StillCredits` renamed `Credits` (cost of any paid action plus balance). `AudioChoice` gained `source` ("IVY Sparkle"; '' for a voice).
+6. **Code comments:** no Figma, designer or screen-number references in code (user's rule, 23 Dec); those stay in these docs only. All earlier ones were removed.
+7. **Tests:** 203 of 203 (Brands and shared); build check passes.
 
 ### 32.4 Questions to ask before or while building
 
