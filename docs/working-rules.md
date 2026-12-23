@@ -73,7 +73,7 @@ No new button classes, no size/colour/radius overrides on top of these. A contro
 4. **Reusable components we build** go straight into the app's component folder, one folder per component (`src/app/components/newcomponents/<component>/`, e.g. `newcomponents/media-edit-row/`), with a common name that says what it is, not where it is used (`image-viewer`, `duration-dropdown`, `confirm-summary-dialog`). One component with mode, size and shape inputs beats several near-copies, so other pages find and use them. Non-component files (shared styles, models, helpers, directives) stay in shared folders (`src/app/shared/scenes`, `src/app/shared/utils`, `src/app/shared/directives`).
 5. **Old code the new feature replaces** is listed in the task page and removed only at the end, after merging everyone in.
 6. **Keep up to date:** pull the shared branch often, check what teammates pushed, note whether it affects us or can be reused.
-7. **Merge direction:** bring the shared branch INTO our branch; our work reaches the shared branch only through a PR. If the shared branch was force-pushed (git shows "forced-update"), do not merge: make a fresh branch from it and bring our commits across (`cherry-pick`).
+7. **Merge direction:** bring the shared branch INTO our branch; our work reaches the shared branch only through a PR. If the shared branch was force-pushed (git shows "forced-update"), do not merge: make a fresh branch from it and bring our commits across (`cherry-pick`). Make every new branch with `git switch --no-track -c <name> origin/<shared>`, so its first push publishes its own name and never lands on the shared branch.
 
 ## 6. Backend rules
 

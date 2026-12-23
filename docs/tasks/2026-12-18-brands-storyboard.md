@@ -1835,6 +1835,13 @@ Why not `app-textarea-field`: its auto-resize leaves a small scrollbar and does 
 4. Backend checks: 630 passed, the same 3 old failures.
 5. Local: Hemanth's 3 new migrations are not run yet. Outside tests, credits now come from the org wallet, so local testing needs the wallet data, or `BRANDS_CREDITS_PROVIDER=dev` for the old in-memory credits.
 
+## 51. Into the shared branch, and the header credit balance (23 Dec)
+
+1. **Backend** is in `brands/brands-campaign` (commits `42adca7ed`, `0f6b9d47b`). It went in by a direct push, not a PR: `feature/brands-storyboard-api-v2` had been made tracking the shared branch. That tracking is now removed.
+2. **Front end:** the shared branch was force-pushed again, so the uncommitted work moved onto a fresh branch, `feature/brands-storyboard-v3`, from the latest `brands/brands-campaign` (made with `--no-track`). It is committed as `113a6a1d7` and published. On the new base: ngc clean, 418 of 418. Next: a PR into `brands/brands-campaign`.
+3. **Header credit balance:** the Storyboard now calls `CreditBalanceService.refresh()`, as Steps 1 and 2 do. It runs when a paid still starts, when it is drawn or fails (a failure is refunded), when Update scenes succeeds, and after a refunded 502. 2 tests added; 420 of 420.
+4. **Rule learnt:** create a new branch from a remote with `--no-track` (or push it to its own name), so a push can never go to the shared branch.
+
 ## End-of-day summary
 
 **18 Dec**
