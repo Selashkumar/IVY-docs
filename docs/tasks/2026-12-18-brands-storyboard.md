@@ -1401,6 +1401,20 @@ The team's shared branch `brands/brands-campaign` had 18 new commits since this 
 | Step 3 booking modes, Step 4 bar | Santhosh | None. |
 | Chip select field, selectable cards, upload clips, header account menu, `_brands-page.scss` select-arrow fix | Santhosh / Hemanth | None; the select-arrow fix applies to our page too (shared partial). |
 
+## 36. Still image generation: what exists, question for Vernon (23 Dec)
+
+Checked read-only on ivy-api `origin/brands/brands-campaign`, `origin/dev` and the Flicks branches.
+
+| Path | Where | Model | Status |
+|---|---|---|---|
+| Brands OpenAI image provider (`openaiImageProvider.js`, Alwin, 16 Nov) | `brands/brands-campaign` and `dev` | `gpt-image-2` (`BRANDS_IMAGE_MODEL`) | **Default** when the OpenAI key is set (`BRANDS_STORYBOARD_PROVIDER=openai` in `env.example`). Product images and the character sheet as references, saved to GCS, one `ai_requests` row per call. Draws Step 2's stills today. |
+| Flick server to server (`flickProvider` in `storyboardProviders.js`) | same | `wan-2.1` (`FLICK_IMAGE_MODEL`) | Existing, chosen by `BRANDS_STORYBOARD_PROVIDER=flick`. |
+| Flicks AI gateway (`src/ai-gateway`) | Flicks branches only (not `brands/brands-campaign`) | ByteDance Seedream 5.5 / 5.0 flash (images), Seedance (video) | Not merged into Brands. |
+
+So OpenAI for the Storyboard's stills is **not a new implementation**: it is the existing Brands still generation (`POST /concepts/:id/storyboard` with `scene_numbers`), which Vernon's rule says to reuse. A second, Storyboard-only OpenAI integration would break that rule. The provider is chosen in one place (`getStoryboardProvider()`), so a later move to the Flicks gateway needs no Storyboard change.
+
+Question sent to Vernon in the Brands group: keep the existing OpenAI path for Storyboard stills now, or wait for / move to the Flicks gateway (Seedream), so stills and the Seedance animation come from the same place. Also confirm the "What should change?" note may go into the still prompt (or as an edit of the current still).
+
 ## End-of-day summary
 
 **18 Dec**
