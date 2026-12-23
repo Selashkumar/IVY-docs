@@ -1353,6 +1353,36 @@ A doc for the whole team, so everyone knows which parts I built, who owns what, 
 
 **Rule from 23 Dec:** no design-tool, designer or screen-number references in code comments, test names or commit messages; they live in these docs (all earlier ones removed in `c5f999b62`). Earlier commit messages that mention Figma (`7a43fc03c`, `4795ef691`) are left as they are (not pushed; rewording would rewrite history).
 
+## 34. Progress report for the team (22 and 23 Dec)
+
+Screenshots and a PDF report for the Slack update, kept in `C:\Users\IVY\Pictures\story board review` (Slack takes at most 10 images, so the PDF carries them all).
+
+- **22 Dec:** `Brands Storyboard - progress 22 Dec.pdf`, 12 screens (main page to still preview, with the old New stills pop-up).
+- **23 Dec:** `Brands Storyboard - progress 23 Dec.pdf`, 18 screens, with an intro (working now, changed since 22 Dec, not yet). The images were renamed into walk-through order:
+
+| # | Image | Shows |
+|---|---|---|
+| 01 | `01 Main screen.png` | The page |
+| 02 | `02 Edit the idea.png` | Idea edited in place |
+| 03 | `03 Music play.png` | Jingle in the bottom player |
+| 04 | `04 Scene length.png` | Length menu |
+| 05 | `05 Edit a scene.png` | Scene edited in place |
+| 06 | `06 Scene saving.png` | "Saving…" |
+| 07 | `07 Scene saved.png` | "✓ Saved" |
+| 08 | `08 Add scene.png` | + Add scene |
+| 09 | `09 Delete scene.png` | Delete confirm |
+| 10 | `10 Reorder scenes.png` | Drag with tilt |
+| 11 | `11 Still preview.png` | Still preview (Figma 05) |
+| 12 | `12 Regenerate still - confirm.png` | Figma 10 |
+| 13 | `13 Regenerate still - regenerating.png` | Figma 11 |
+| 14 | `14 Regenerate still - new still ready.png` | Figma 12 |
+| 15 | `15 Undo on the scene.png` | Undo on the row |
+| 16 | `16 Play storyboard.png` | Figma 13–17 |
+| 17 | `17 Play storyboard - end.png` | Figma 18 |
+| 18 | `18 Make your video.png` | Figma 19 |
+
+Edit your storyboard? (Figma 20) has no screenshot: it is not wired to a page yet. The report is made from the images by a small script (base64 HTML printed to PDF with headless Chrome), so it opens on any computer.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1395,4 +1425,5 @@ A doc for the whole team, so everyone knows which parts I built, who owns what, 
 - **Done:** Make your video from Use this concept (task 6); Edit your storyboard? content (task 7, not wired: entry point with Santhosh and Vernon).
 - **Done:** everything committed (`4795ef691` to `d8431049f`), 205 of 205 tests, build check passes.
 - **Done:** team handover doc (section 33); review summary page and this page brought up to date.
+- **Done:** screenshots renamed in walk-through order and a new progress report, `Brands Storyboard - progress 23 Dec.pdf`, 18 screens (section 34).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
