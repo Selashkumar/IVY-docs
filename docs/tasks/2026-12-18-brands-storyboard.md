@@ -1563,6 +1563,7 @@ Selash's rules for the lifted scene while dragging:
 **Tests:** 5 motion tests (lean before moving, top speed, level when resting, resume from the current angle, level before leaning the other way) and 6 directive tests (lean then follow, offset redrawn on each move, top speed, level when resting, settle on drop and stop listening, listens outside Angular). Build passes; 351 tests pass.
 
 **In parallel:** backend steps B2–B5 were built by a helper agent in `ivy-api` (section 42).
+- **Done:** independent backend review, 7 bugs reproduced and fixed, new migration run locally (section 43).
 
 ## 42. Backend B2–B5 done (23 Dec)
 
@@ -1600,6 +1601,34 @@ The note is added to the scene's prompt as the user's requested change, on both 
 3. Undo after a failed redraw sets aside the newest ready still; the failed attempt stays newest, so the scene still shows "failed". Should undo also clear a failed attempt?
 4. Two refunds racing for the same failed still could both pass the `params.refunded` check; the shared credit service's refund must be idempotent by transaction id (Hemanth).
 5. Content without scene ids: undo is a 404 (nothing to match); every saved concept has ids now.
+
+## 43. Backend review and fixes (23 Dec)
+
+An independent read-only review of B1–B5 found 7 real bugs; a fix agent reproduced every one with a failing test first, then fixed it. Checked afterwards: tests run, migration read, no design references. `ivy-api`, uncommitted.
+
+| # | Bug | Fix |
+|---|---|---|
+| 1 | Two callers (polling GET sweep, worker sweep, job end) could refund the same failed paid still twice | New `refunded_at` column; refund claimed by a conditional update (`refunded_at IS NULL`), refund only when exactly one row changed; per charge: never when any row of that charge is ready or drawing |
+| 2 | The same confirmation sent twice at once could draw twice on one charge, refund twice, or refund a delivered still | New `idempotency_key` column with a unique index on (concept, key); the row is inserted first, then charged, then queued. Same key again: 200; same key for another scene or note: 409. A refused charge removes the row and refunds nothing. Missing `cost_ack` / key: 422 before any busy check |
+| 3 | A slow still could be swept (failed, refunded) and still turn ready: a free still | Sweep clears `job_token`; job results only update rows still `generating` |
+| 4 | After Refine and Save every scene gets a new id, so every still vanished (also in the Step 3 handoff) | `framePicks` falls back by position to rows whose scene id is not a current scene's, from the newest version that has one there |
+| 5 | A scene whose only still predates scene ids lost it during its first redraw (blank, no undo) | A scene's rows are its own, then its fallback rows |
+| 6 | The raw client key was passed to the credit service, so another charge's key gave a free redraw (and a failure refunded the other charge) | Credit key scoped: sha256 of `storyboard_image:<concept>:<key>` |
+| 7 | A scene-1 redraw drawing or failed blanked the concept card's opening image; after a reorder it showed another scene's still | Opening image ignores paid rows that are not ready and follows the current first scene |
+
+Also: `can_undo` false when a scene has no id; the note's 500 limit counts characters, not UTF-16 units.
+
+**Migration** `migrations/20261223130000-brand-concept-media-refund-and-key.js`: `refunded_at` (DATE), `idempotency_key` (STRING 64), unique index `uq_brand_concept_media_concept_idem_key`; checks before each change; reversible. Run on the local database on 23 Dec. Deploy note: both migrations must run before this code ships (the model reads the new columns).
+
+**Tests:** 15 more (block "one scene: charges, refunds and stills stay right under retries, races and edits"). `npx jest __tests__/unit/brand`: 602 passed, the same 3 old failures. The fake DB (`__tests__/mocks/brandsFakeDb.js`) gained unique-index support.
+
+**Still open**
+
+1. Two different confirmations for the same concept at the same moment can both be charged and drawn (each was confirmed by the user; only same-key repeats are blocked).
+2. A new scene placed exactly where a deleted scene was can show that deleted scene's still (positional fallback after Refine).
+3. The sweep now also drops a late result for a stuck jingle (behaviour change, judged correct).
+4. The storyboard's `current` flag still compares versions only; after reorder/edit it says false although every still follows its scene.
+5. `scene_numbers` redraws of one scene stay free (product decision; a way round the paid path).
 
 ## End-of-day summary
 
