@@ -8,7 +8,7 @@ title: Brands – Task 04 Storyboard page (from 18 Dec)
 
 **Branch:** `feature/brands-storyboard` in ivy-app and ivy-api, from `brands/brands-campaign` (Alwin, engineers' group). Local only.
 
-**Status:** 🟡 Step 1 done (existing code read, full checklist). 21 Dec: Figma screenshots received and described (section 2), call notes with Vernon added (section 1a), IVY UI plan written (section 2a), step-by-step build plan (section 6), page shell built too early (section 9, on hold); **existing UI analysed and task order written (section 10)**; **build approach agreed: separate new code, replace old code only at the end (section 11)**. Flicks today: [21 Dec](./2026-12-21-flicks-console.md).
+**Status (23 Dec):** 🟡 Front end of every Storyboard screen built (Matt's first set 01–07 and new set 10–20; 08 and 09 pickers are Vigneshwaran's), 205 of 205 tests, all committed on `feature/brands-storyboard`, not pushed. Next: browser check, UI review with Santhosh, backend (section 32.5). Review page: [review summary](./2026-12-22-brands-storyboard-review.md). Team doc: section 33. History of earlier days: sections 1–31 and the end-of-day summary.
 
 Status key: ⬜ to do · 🟡 in progress · ✅ done · ❌ blocked · 🔗 depends on another engineer
 
@@ -1083,6 +1083,8 @@ The Brands folder keeps the page, the idea card, the service, the view and the B
 
 ## 28. Task 7: regenerate still pop-up, UI only (22 Dec, Figma 04)
 
+> **Superseded 22 Dec evening:** Matt's new Figma replaced this choose view (Current / New 1 / New 2) with one new still and Undo (Figma 10–12). The choose view and its code were removed; see section 32. Kept below as the record of what was built.
+
 Built as a common component (section 26). First named `app-still-options-dialog`; since section 29 it is `app-still-dialog` in `src/app/shared/scenes/still-dialog/`, the choose view.
 
 | Part | What it does |
@@ -1114,6 +1116,8 @@ Built as a common component (section 26). First named `app-still-options-dialog`
 Tests after the fixes: Storyboard and shared scenes 70 of 70; build check passes.
 
 ## 29. Still preview pop-up (22 Dec, Figma 05), same component as Figma 04
+
+> **Updated 22–23 Dec:** the `choose` mode is gone; `app-still-dialog` is the preview only, and since 23 Dec also the frame of the storyboard player (`wide`, content slots, `visual: null`). See section 32 (tasks 2, 3 and 5).
 
 The user's call: one pop-up component, its content changed by input, not a second pop-up. `app-still-options-dialog` was renamed `app-still-dialog` (not committed yet, so nothing else used the old name) and `StillDialogView` got a `mode`.
 
@@ -1188,25 +1192,27 @@ Tests after the fixes: all Brands and shared 180 of 180; build check passes.
 
 ### 30.1 Storyboard Figma: what is still not built
 
-| # | Figma part | Screen | Why not yet | Pending |
+Updated 23 Dec after section 32.
+
+| # | Figma part | Screen | Now | Pending |
 |---|---|---|---|---|
-| 1 | Voice picker (Change on Voiceover) | 08 | Voice data | 1.1, item 5 (Vigneshwaran) |
-| 2 | Music picker (Change on Music) | 09 | Catalogue and upload data | 1.1, item 6 (Vigneshwaran) |
-| 3 | "· 10 credits" on Regenerate still and Try again; footer credit note; Add credits | 01, 04 | Credit prices | 1.1, item 7 (Hemanth) |
-| 4 | Play storyboard · 30 sec | 01 | Not in the written task | 1.2, item 3 (Vernon) |
-| 5 | Voiceover and Music on/off switches | 01 | Needs a saved field | 1.2, item 3 (Vernon) |
-| 6 | **Edited** badge on a scene | 01, 06, 07 | Needs a per-scene "changed" flag | 1.2, item 3 (Vernon) |
-| 7 | Suggest another hook, Update scenes to match · credits | 02 | Not in the written task | 1.2, item 3 (Vernon) |
-| 8 | Regenerate still drawing and saving (pop-up is front end) | 04, 05 | API | 1.2, item 2 |
-| 9 | Brand selector in the top bar | all | The shared app header (other team) | – |
+| 1 | Voice picker (Change on Voiceover) | 08 | ⬜ Voice data | 1.1, item 5 (Vigneshwaran) |
+| 2 | Music picker (Change on Music) | 09 | ⬜ Catalogue and upload data | 1.1, item 6 (Vigneshwaran) |
+| 3 | Credit numbers (regenerate, make video, footer note, Add credits) | 01, 10–12, 19, 20 | 🟡 Static design numbers shown in the pop-ups; real prices and balance from Hemanth | 1.1, item 7 (Hemanth) |
+| 4 | Play storyboard · 30 sec | 01, 13–18 | ✅ Built 23 Dec (section 32, task 5) | – |
+| 5 | Voiceover and Music on/off switches | 01 | ⬜ Needs a saved field | 1.2, item 3 (Vernon) |
+| 6 | **Edited** badge on a scene | 01, 06, 07 | ⬜ Needs a per-scene "changed" flag | 1.2, item 3 (Vernon) |
+| 7 | Suggest another hook, Update scenes to match · credits | 02 | ⬜ Not in the written task | 1.2, item 3 (Vernon) |
+| 8 | Regenerate still drawing and saving | 10–12 | 🟡 Front end built; API with the backend work | 1.2, item 2 |
+| 9 | Brand selector in the top bar | all | ⬜ The shared app header (other team) | – |
 
 ## 31. Review summary for the UI review (22 Dec)
 
-Everything built so far on one page, for the review with the senior: [Brands – Task 04 Storyboard, review summary](./2026-12-22-brands-storyboard-review.md). Commits, what each Figma screen does, every new and edited file, components with their inputs and outputs, services, existing code used, API calls, packages (none added), tests, open items.
+Everything built so far on one page, for the review with the senior: [Brands – Task 04 Storyboard, review summary](./2026-12-22-brands-storyboard-review.md). **Updated 23 Dec** with everything from section 32 (summary pop-up, regenerate flow, Undo, player, Make your video, Edit your storyboard?, commits up to `d8431049f`, 205 tests). Commits, what each Figma screen does, every new and edited file, components with their inputs and outputs, services, existing code used, API calls, packages (none added), tests, open items.
 
 **Deferred (user, 22 Dec):** removing the old Storyboard parts from Step 2 (scene frames, Generate visuals, large frame view, scene edit and Add / Remove scene in the Edit panel) and what Step 2's Edit panel keeps. Done another time, after merging the 16 new commits on `brands/brands-campaign` (Santhosh's workflow and step bar).
 
-## 32. Matt's new Figma changes (received 22 Dec evening): plan for 23 Dec
+## 32. Matt's new Figma changes (received 22 Dec evening): built 22–23 Dec
 
 Eleven new screens. They change the regenerate still flow, add Play storyboard, and add two credit confirmations around making the video. Same rules as before: Matt's layout, fields and order; IVY dark theme; reuse what exists, one version of each part.
 
@@ -1333,6 +1339,20 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 3. Stills kept per scene id, not number, so reorder and delete keep the right stills after a reload (Pradeepraj).
 4. Credit charge and balance once Hemanth's pricing is ready.
 
+## 33. Team handover doc (23 Dec)
+
+A doc for the whole team, so everyone knows which parts I built, who owns what, and what to do before changing or taking over a part: [Brands Storyboard – shared components and handover](https://claude.ai/artifact/Lsd8so2333D3SdWcBeQDNH). Private until I share it.
+
+1. **Design screens and what shows them:** every Storyboard-area frame of the IVY Amplify 2.0 – Brand Campaign Journey design file (Stage 01 overlays, Stage 03 v4 screens, demo components) mapped to the part that shows it, with a Status dropdown and an owner.
+2. **New shared components:** the seven components, `InPlaceEdit`, `scene.model.ts` types, `_scenes.scss` mixins, `appAutoGrow`, `formatClock`, with inputs and outputs.
+3. **Storyboard page files:** page, `BrandStoryboardService`, view builders, model, idea card; all API calls through the existing `BrandConceptsService`.
+4. **Changes to common and existing files:** only `user.routes.ts`; no packages; app parts reused as they are.
+5. **Other screens that can reuse the parts:** Generating modal (02c), credit cost pop-up (2b), What happens next, Favourite note (08b), Make your video · making (05) → `app-summary-dialog`; voice and music pickers → `app-audio-card`; Flick screens → all scene parts; concept cards → `app-scene-still`.
+6. **Change and handover rules:** tell the owner before changing a part; announce every change with the screens that use it; register a new use of a part; taking over = say so in the channel and change the owner cell; the test command.
+7. **Open points and integration owners:** credits (Hemanth), pickers (Vigneshwaran), Make video destination and Edit your storyboard? entry (Santhosh, Vernon), Undo placement and player audio (Matt, Vernon), stills after reorder (Pradeepraj), backend (me), UI review (Santhosh).
+
+**Rule from 23 Dec:** no design-tool, designer or screen-number references in code comments, test names or commit messages; they live in these docs (all earlier ones removed in `c5f999b62`). Earlier commit messages that mention Figma (`7a43fc03c`, `4795ef691`) are left as they are (not pushed; rewording would rewrite history).
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1367,3 +1387,12 @@ Eleven new screens. They change the regenerate still flow, add Play storyboard, 
 - **Done:** fixes after the browser check: empty still box visible, drag like Figma 06 (tilt, smooth, no scrollbar, no flicker), one save path; the delete confirm stays the app's global pop-up (no shared component exists).
 - **Done:** review summary page for the UI review (section 31). **Deferred:** removing the old Storyboard parts from Step 2.
 - **Received:** Matt's new Figma changes (11 screens): regenerate still with undo, Play storyboard, Make your video and Edit your storyboard? confirmations. Plan for 23 Dec in section 32.
+
+**23 Dec**
+- **Done:** today's plan sent (Matt's new Figma changes, UI review, backend).
+- **Done:** Play storyboard player (section 32, task 5) as a common component; after the user's review it draws itself inside the still pop-up instead of copying its frame.
+- **Done:** all Figma, designer and screen-number references removed from code comments and tests (78 lines); rule saved.
+- **Done:** Make your video from Use this concept (task 6); Edit your storyboard? content (task 7, not wired: entry point with Santhosh and Vernon).
+- **Done:** everything committed (`4795ef691` to `d8431049f`), 205 of 205 tests, build check passes.
+- **Done:** team handover doc (section 33); review summary page and this page brought up to date.
+- **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
