@@ -1524,6 +1524,19 @@ The Storyboard page lost its tilt code (`tiltDrag`, `endDrag`, `setTilt`, the le
 
 **Third pass (the follow then felt too hard):** with no ease at all the lifted copy jumped with the pointer and lost its soft feel. It now has its own short ease, `transform 100ms` (same curve), in a separate rule (`.sb-scene-list .cdk-drag-preview:not(.cdk-drag-animating)`): soft, but about a tenth of the old lag. Sorting goes by the pointer, not by the copy, so the ease never delays a swap. Other rows keep 250 ms; the drop animation is unchanged.
 
+**Root cause, measured (still felt stuck after the three passes above).** CDK 21.2.14 swaps two rows only when the **pointer** enters the next row's box (`SingleAxisSortStrategy._getItemIndexFromPointerPosition`: `pointerY >= top && pointerY < bottom`), not when the lifted copy overlaps it. A temporary Karma test dragged real `app-scene-row`s with mouse events (removed after):
+
+| | Measured |
+|---|---|
+| Row height | 357 px (the portrait still sets it) |
+| Handle from the row's top | 146 px |
+| Pointer travel before the first swap, dragging down | 213 px |
+| Pointer travel before the first swap, dragging up | 147 px |
+
+For 150–210 px nothing moves while the copy slides over the next scene, then that scene jumps a full row. Any other swap rule (neighbour's middle, copy's centre) still needs 180–360 px with 357 px rows, so the tilt and transition changes could not fix it. The only real fix is short rows while dragging.
+
+**Feasible with CDK's public API:** on drag start CDK makes the placeholder, attaches the preview, emits `cdkDragStarted`, and only then measures the rows (`dropContainer.start()`). So rows made compact in the `cdkDragStarted` handler are what CDK measures. The page must scroll by the height the rows above lose, so the held row stays under the pointer, and restore on drop.
+
 ## End-of-day summary
 
 **18 Dec**
