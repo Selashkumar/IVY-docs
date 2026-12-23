@@ -1539,6 +1539,31 @@ For 150–210 px nothing moves while the copy slides over the next scene, then t
 
 **Decision (23 Dec, Selash):** keep full rows as in the design. No compact drag mode. Each swap keeps needing about 150–210 px of pointer travel (a property of CDK's pointer-based sorting with 357 px rows); arrow up / down on a scene's handle still moves it one place at a time. The earlier fixes stay (no change detection per move, tilt on the lifted copy only, 100 ms ease on the copy). Revisit with the compact mode above if users find it hard.
 
+## 41. Drag motion as specified (23 Dec)
+
+Selash's rules for the lifted scene while dragging:
+
+1. It follows the pointer no faster than a top speed (the cursor itself is free); moving fast, the cursor runs ahead and the row catches up.
+2. When a move starts it leans first; only once fully leaned does it move.
+3. When the pointer rests (and the row has caught up) it leans back level.
+4. Moving again while levelling: it leans again from the angle it has (no jump), then moves.
+5. Reversing: it levels first, then leans the other way, then moves.
+
+**Build.** CSS transitions cannot sequence this, so it is driven frame by frame:
+
+| File | What |
+|---|---|
+| `src/app/shared/scenes/drag-tilt/drag-motion.ts` (new) | Pure model `stepDragMotion(motion, {targetY, pointerActive, dt})` → `{y, angle}`. Settings `DRAG_MOTION`: lean 1.5°, 15°/s (full lean in 100 ms), top speed 900 px/s. |
+| `src/app/shared/scenes/drag-tilt/drag-tilt.directive.ts` (rewritten) | On drag start: `pointermove` listener and a `requestAnimationFrame` loop, both outside Angular. CDK keeps the lifted copy at the pointer (and still sorts by the pointer); the directive sets the copy's content to `translateY(row − pointer) rotate(angle)`. Redrawn on each pointer move too, so the content never jumps with the pointer for a frame. Pointer counts as moving for 120 ms after its last move; frames longer than 50 ms are capped. On drop: listener and loop stop, content returns with a 250 ms settle while CDK animates the copy into place. |
+| `scene-row.component.scss` | Lifted copy has no tilt variable or transition of its own any more (only `will-change: transform`). |
+| `brand-storyboard.component.scss` | The 100 ms ease on the copy (section 40) removed; the other rows keep their 250 ms slide. |
+
+`--scene-drag-tilt` is no longer used. Sorting is unchanged (by the pointer, full rows, section 40 decision).
+
+**Tests:** 5 motion tests (lean before moving, top speed, level when resting, resume from the current angle, level before leaning the other way) and 6 directive tests (lean then follow, offset redrawn on each move, top speed, level when resting, settle on drop and stop listening, listens outside Angular). Build passes; 351 tests pass.
+
+**In parallel:** backend steps B2–B5 run by a helper agent in `ivy-api` (results in the next section when done).
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1586,4 +1611,5 @@ For 150–210 px nothing moves while the copy slides over the next scene, then t
 - **Done:** front end brought up to date again (`sceneId` fix, section 37); backend plan written (section 38).
 - **Done:** B1, stills follow their scene id, in ivy-api (section 39).
 - **Done:** smoother scene drag with the shared `appDragTilt` directive (section 40).
+- **Done:** drag motion as specified: lean first, top speed, level when resting, level before reversing (section 41).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
