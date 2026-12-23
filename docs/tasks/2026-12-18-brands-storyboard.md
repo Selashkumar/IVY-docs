@@ -1738,6 +1738,47 @@ Four controls are now links with `role="button"`, as the app writes them everywh
 2. Hemanth's credit wallet needs the new `update_scenes` action.
 3. Both buttons need OpenAI; locally (no key) they show the "not available" message. The fixed instructions are not yet tried on the real model.
 
+## 48. Reuse check of all our code and the working rules (23 Dec)
+
+**Asked (user):** as with the buttons, check every part of our code against everything that already exists in the project, use the existing part wherever it fits, and write all the rules applied on this task in the docs for future tasks.
+
+**Done:**
+
+1. New page [Working rules](../working-rules.md): every rule from this task (analyse first, reuse first, existing buttons, UI, performance and clean-up, ownership, backend credit pattern, tests, code text, safety, docs and messages) and a hand-over checklist.
+2. New [Project inventory](../inventory/frontend.md) pages for [ivy-app](../inventory/frontend.md) and [ivy-api](../inventory/backend.md).
+
+**Front end, replaced with existing parts:**
+
+| Ours | Now uses |
+|---|---|
+| Page error messages | `userFacingError` / `isPlainMessage` |
+| A second copy of the global dropdown CSS | the global `action-dropdown.scss` only |
+| `SceneFrame`, `SceneStoryboard`, `StillStatus`, `StillRequest` | extend `StoryboardFrame`, `ConceptStoryboard`, `OpeningImageStatus`, `CreditConfirmation` |
+| Credit numbers | Angular `formatNumber` (as the `\| number` pipe in Step 1 and 2) |
+
+**Backend, replaced:** our own sha256 key and body hashes use `requestHash` (Creators credit guard); the scene id check uses the app's ULID pattern.
+
+**Kept, already the existing pattern:** playback (`TrackPlaybackService`), confirmation keys, delete pop-up, page loader, step bar, header and footer, claim-then-charge, refund once, error building, migrations, models.
+
+**Kept, would need the owner:**
+
+1. `appAutoGrow`: `app-textarea-field` would have to expose its resize.
+2. Our storyboard GET mapping: the concepts client drops `scene_id`, `can_undo`, `previous_shown`.
+3. Registering our table in `db.js`.
+4. Exporting two conceptService checks.
+5. Connecting Brands credits to the wallet.
+
+**Kept, nothing exists:** the drag motion, still box, length menu, polling, player timer, `formatClock` (the only exported one), the idea card.
+
+**For the team:**
+
+1. Our service reads three private methods of `BrandConceptsService` (`toApi`, `conceptFromApi`, `imageSrc`); making them public is the owner's call.
+2. Step 2's footer formats credits as en-IN (1,00,000), but pop-ups and our page use en-US (100,000).
+3. Brands now loads the Creators credit guard for `requestHash`; a common helper file would be cleaner.
+4. Old update-scenes keys (local test data only) will not replay after the key format change.
+
+**Checks:** ivy-app ngc clean, 409 of 409; ivy-api 621 passed, the same 3 old failures.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1791,4 +1832,5 @@ Four controls are now links with `role="button"`, as the app writes them everywh
 - **Done:** front end B6 and B7: real estimates, regenerate with polling, Undo, new route, shared step bar (section 44).
 - **Done:** UI guidelines pass and duplicate check (section 45); full end-to-end backend test, one bug fixed (section 46).
 - **Done:** regenerate loader as the design ring; Suggest another and paid Update scenes to match; existing buttons only (sections 45, 47).
+- **Done:** reuse check of all our code against the project, working rules page and project inventory (section 48).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
