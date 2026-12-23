@@ -1676,6 +1676,10 @@ Kept with a reason: play button and switch (same as existing app controls), pop-
 
 Checks: ngc clean, 381 of 381, `ng build` passes.
 
+**Regenerate loader (after review):** the "Regenerating Scene N still…" pop-up now shows a turning ring in the text colour, as in the design, instead of the Lottie dots. Same ring pattern as the player bar's loading ring; slower with reduced motion. `summary-dialog` html/scss/ts and spec; 381 of 381.
+
+**Suggest another and Update scenes to match:** still shown but off. Neither has an agreed backend: `POST /:conceptId/refine` rewrites the whole concept (free, saves nothing, needs OpenAI); there is no hook-only suggestion and no paid "update scenes" price. Waiting on Vernon's decision (section 1.2, item 3).
+
 ## 46. Full end-to-end test (23 Dec)
 
 Backend exercised over HTTP with a local harness: the real `/brands/campaigns` router, controllers, services, local MySQL and Redis. Swapped only: sign-in (local user), concept text writer (local generator instead of OpenAI), queue prefix. Stills stub, jingle stub, credits dev fixture; an outbound guard confirmed 0 external requests. Data created through the real flow (campaign, brief, 3 concepts, select, storyboard), no seed. 55 of 55 checks pass after one fix.
