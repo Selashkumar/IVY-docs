@@ -1657,6 +1657,41 @@ Shared scene parts (ours): the summary pop-up gained optional `primary.disabled`
 
 **How to test:** restart the API (`ivy-api`, migrations already run locally), `npm start` in `ivy-app`, open `/brands/storyboard/<campaign id>/<concept id>` for a seeded campaign (`test/brands-storyboard-seed.js`). With `BRANDS_STORYBOARD_PROVIDER` unset and no OpenAI key in the local `.env`, the API uses the stub provider (placeholder stills after 1.5 s), so no paid calls. If an OpenAI key is ever added locally, set `BRANDS_STORYBOARD_PROVIDER=stub` first.
 
+## 45. UI guidelines pass and duplicate check (23 Dec)
+
+Every `.html` and `.scss` line of our Storyboard and shared scene files checked against `UI_GUIDELINES.md` and `src/assets/base/_variables.scss`; where the guidelines are silent, values copied from the Music/Video pages. 12 files changed, HTML/SCSS only.
+
+1. Radius 8px → 4px on cards, fields, stills, rows, player caption and note, Add scene, music cover (guideline radius 4px).
+2. Spacing on the 8px grid: field padding `8px 16px`, card title gap 16px, audio cards gap 24px, summary rows `16px 0`, player note 16px, delete pop-up buttons 16px apart.
+3. Phone breakpoint 600px → 767px (Bootstrap, as the Music pages).
+4. Edit, Undo and Suggest another use the global text-link class `.quaternary`.
+5. Own disabled opacity 0.35 removed; global `button:disabled` (0.5) applies.
+6. Dragged row shadow = the Music page card hover shadow; icon to text 4px.
+
+Kept with a reason: play button and switch (same as existing app controls), pop-up widths and overlay (no guideline; copied from existing pop-ups), compact length menu on the 8px grid, `app-lottie-loader` (the guideline's shimmer loader does not exist).
+
+**Duplicates:** none of our parts copies an existing shared component; similar code elsewhere is inline in its page. Possible later shares in their owners' files: `app-play-chip` (button only), `app-textarea-field` auto-grow, about 20 private time-format copies could use our `formatClock`.
+
+**Other owners' files (report only):** `styles.scss` `button { outline: none !important; }` removes keyboard focus rings app-wide; global `.button` and `.popup-content` still use the legacy 8px radius.
+
+Checks: ngc clean, 381 of 381, `ng build` passes.
+
+## 46. Full end-to-end test (23 Dec)
+
+Backend exercised over HTTP with a local harness: the real `/brands/campaigns` router, controllers, services, local MySQL and Redis. Swapped only: sign-in (local user), concept text writer (local generator instead of OpenAI), queue prefix. Stills stub, jingle stub, credits dev fixture; an outbound guard confirmed 0 external requests. Data created through the real flow (campaign, brief, 3 concepts, select, storyboard), no seed. 55 of 55 checks pass after one fix.
+
+1. Quotes: still 15, video 400, unknown action 422.
+2. Regenerate with note: 202, old still shown while drawing, charged once; same key 200 with no charge; same key other note 409; missing `cost_ack` 422; wrong price 409.
+3. Undo: previous still back, `undone_at` set, no refund; nothing left 409; unknown scene 404.
+4. Edit, reorder, add, delete: stills follow their scenes; stale `base_version` 409.
+5. Failed drawing: refunded once, previous still kept, late result ignored.
+6. Refine and save: all stills kept.
+7. Front end: every field the service maps exists in the real responses; request bodies match. No static data in our code (voice "Not chosen yet" until a voice picker exists; decorative waveform).
+
+**Bug fixed (test first):** after Refine and Save gives every scene a new id, an old still went to the place it was drawn at instead of its scene's last place (wrong still after reorder, blank after edit plus failed redraw, deleted scene's still on a new scene). New `sceneHeirs()` in `mediaService.js`; 3 tests. Jest 605 passed, same 3 old failures.
+
+**Not tested:** the page in a browser (needs a real Firebase sign-in; test by hand), real providers and the shared credit wallet (`creditService.js` does not exist yet). The stub draws the same picture again, so a local redraw looks unchanged.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1708,4 +1743,5 @@ Shared scene parts (ours): the summary pop-up gained optional `primary.disabled`
 - **Done:** backend B2–B5: still price, regenerate one scene with the note, keep the old still, Undo (section 42).
 - **Done:** backend review: 7 bugs found and fixed (section 43).
 - **Done:** front end B6 and B7: real estimates, regenerate with polling, Undo, new route, shared step bar (section 44).
+- **Done:** UI guidelines pass and duplicate check (section 45); full end-to-end backend test, one bug fixed (section 46).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
