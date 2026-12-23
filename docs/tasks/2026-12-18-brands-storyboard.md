@@ -1413,7 +1413,7 @@ Checked read-only on ivy-api `origin/brands/brands-campaign`, `origin/dev` and t
 
 So OpenAI for the Storyboard's stills is **not a new implementation**: it is the existing Brands still generation (`POST /concepts/:id/storyboard` with `scene_numbers`), which Vernon's rule says to reuse. A second, Storyboard-only OpenAI integration would break that rule. The provider is chosen in one place (`getStoryboardProvider()`), so a later move to the Flicks gateway needs no Storyboard change.
 
-Question sent to Vernon in the Brands group: keep the existing OpenAI path for Storyboard stills now, or wait for / move to the Flicks gateway (Seedream), so stills and the Seedance animation come from the same place. Also confirm the "What should change?" note may go into the still prompt (or as an edit of the current still).
+**Decision (23 Dec):** go with the existing OpenAI path. Vernon was informed in the Brands group (not asked): the Storyboard uses the existing stills endpoint, redraws only the chosen scene, and adds the "What should change?" note to that scene's prompt. No new image code or provider; a later move to the Flicks gateway is a backend switch.
 
 ## End-of-day summary
 
