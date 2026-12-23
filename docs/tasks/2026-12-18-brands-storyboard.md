@@ -1522,6 +1522,8 @@ The Storyboard page lost its tilt code (`tiltDrag`, `endDrag`, `setTilt`, the le
 
 **Second fix (still felt stuck when passing another scene):** the page rule that makes the other rows slide (`.sb-scene-list.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) { transition: transform 250ms }`) also matched the lifted copy: it sits inside the list (`cdkDragPreviewContainer="parent"`) and keeps the `cdk-drag` class. CDK moves that copy by `transform` on every pointer move, so it trailed 250 ms behind the pointer. The rule now also has `:not(.cdk-drag-preview)`. The tilt's own transition (rotate on the inner row) is unaffected. No other drag styles exist in the app.
 
+**Third pass (the follow then felt too hard):** with no ease at all the lifted copy jumped with the pointer and lost its soft feel. It now has its own short ease, `transform 100ms` (same curve), in a separate rule (`.sb-scene-list .cdk-drag-preview:not(.cdk-drag-animating)`): soft, but about a tenth of the old lag. Sorting goes by the pointer, not by the copy, so the ease never delays a swap. Other rows keep 250 ms; the drop animation is unchanged.
+
 ## End-of-day summary
 
 **18 Dec**
