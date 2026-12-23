@@ -1630,6 +1630,33 @@ Also: `can_undo` false when a scene has no id; the note's 500 limit counts chara
 4. The storyboard's `current` flag still compares versions only; after reorder/edit it says false although every still follows its scene.
 5. `scene_numbers` redraws of one scene stay free (product decision; a way round the paid path).
 
+## 44. Front end B6 and B7 done (23 Dec)
+
+The Storyboard page now uses the real backend. `ivy-app`, `feature/brands-storyboard-v2`, uncommitted. Checked afterwards: `ngc --noEmit` clean; brands, scenes and helper specs 381 of 381 (was 351); no design references, no template getters, OnPush, every subscription and the polling timer cleared on destroy.
+
+| Step | What it does now |
+|---|---|
+| B6 Make your video | Cost and balance from the `video_estimate` quote (on load and each time the pop-up opens), worded as estimates ("About N credits"); "Estimate unavailable" when the quote fails. Footer line uses Step 2's wording |
+| B7.1 Stills | Own GET and mapping: `sceneId`, four statuses, `previousShown`, `canUndo`. Stills match by `sceneId`, by number only when there is no id; they move with their scenes; the last good still stays while redrawing or after a failure |
+| B7.2 Regenerate | Pop-up reads the `storyboard_image` quote ("Checking…", then the estimate and balance; Regenerate off when there is no estimate or too few credits). Confirm sends `scene_ids`, the note (trimmed, 500 max, box has `maxlength`), `cost_ack` and a `newConfirmationKey()`; then checks every 3 s until the still is ready (stops on leave, when nothing draws, or after 5 minutes). 402, 409 (price changed / already drawing), 422 and a failed drawing each show their own message in the pop-up |
+| B7.3 Undo | Shown when the frame has `canUndo` and nothing is drawing; calls the undo endpoint (404 and 409 messages) |
+| B7.4 Route | `/brands/storyboard/:campaignId/:conceptId` opens the page (replaces the placeholder line in `user.routes.ts`); `step2/:id/storyboard` removed |
+| B7.5 Step bar | `BrandStepBarService.for(campaignId, 'concepts')`, as Step 2; Make video calls `goNext()` and is off when there is no next page |
+
+Removed: the static balance and credit numbers, the fake regenerate timer, the local undo map, and the hard-coded step list and Step 3 link.
+
+Shared scene parts (ours): the summary pop-up gained optional `primary.disabled`, `error` (red alert line) and `note.maxLength`.
+
+**Open**
+
+1. The `storyboard_image` action is passed to `BrandConceptsService.quote` with a cast; ask Pradeepraj to add it to `ConceptQuoteAction`.
+2. Image links reuse the concept client's private `imageSrc` (keeps the safe-URL rule in one place); ask Pradeepraj to make it public, or switch.
+3. A note typed before a drawing fails is not kept (a refused request keeps it).
+4. Make video with no next page is simply off, with no line explaining why.
+5. "Stills from an earlier version" still compares versions; the backend `current` flag is not used yet (section 43, item 4).
+
+**How to test:** restart the API (`ivy-api`, migrations already run locally), `npm start` in `ivy-app`, open `/brands/storyboard/<campaign id>/<concept id>` for a seeded campaign (`test/brands-storyboard-seed.js`). With `BRANDS_STORYBOARD_PROVIDER` unset and no OpenAI key in the local `.env`, the API uses the stub provider (placeholder stills after 1.5 s), so no paid calls. If an OpenAI key is ever added locally, set `BRANDS_STORYBOARD_PROVIDER=stub` first.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1679,4 +1706,6 @@ Also: `can_undo` false when a scene has no id; the note's 500 limit counts chara
 - **Done:** smoother scene drag with the shared `appDragTilt` directive (section 40).
 - **Done:** drag motion as specified: lean first, top speed, level when resting, level before reversing (section 41).
 - **Done:** backend B2–B5: still price, regenerate one scene with the note, keep the old still, Undo (section 42).
+- **Done:** backend review: 7 bugs found and fixed (section 43).
+- **Done:** front end B6 and B7: real estimates, regenerate with polling, Undo, new route, shared step bar (section 44).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
