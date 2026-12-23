@@ -1696,6 +1696,48 @@ Backend exercised over HTTP with a local harness: the real `/brands/campaigns` r
 
 **Not tested:** the page in a browser (needs a real Firebase sign-in; test by hand), real providers and the shared credit wallet (`creditService.js` does not exist yet). The stub draws the same picture again, so a local redraw looks unchanged.
 
+## 47. Idea card buttons and existing buttons (23 Dec)
+
+**Decided (user):** "Update scenes to match" is paid and works like Step 2's paid creative concept actions; "✦ Suggest another" is added.
+
+**✦ Suggest another (free).** Uses the existing `POST /:conceptId/refine` (saves nothing) with the form's unsaved values and a fixed instruction to change only the hook. Only the returned hook goes into the hook field; it is saved with Done or Keep scenes. "✦ Suggesting…" while waiting; error in the card's error line; cancelled when edit mode or the page ends.
+
+**Update scenes to match (paid).**
+
+| Part | Detail |
+|---|---|
+| Quote | `GET .../concepts/quote?action=update_scenes`; dev price `BRANDS_STORYBOARD_UPDATE_SCENES_CREDITS`, default 20 |
+| Request | `POST .../concepts/:conceptId/update-scenes` with `{ concept (same body as save, with base_version), cost_ack, idempotency_key }` |
+| Result | 200 with the saved concept: the user's title, idea, hook, call to action and music exactly as typed; scenes and script rewritten by IVY; new version and new scene ids |
+| Charging | Charged once per key; same key again returns the same result; failed model call (502) or a save lost to another edit refunded once, nothing saved; 503 before any charge |
+| Storage | New own table `brand_storyboard_scene_updates` (key hash, body hash, status, credit ref, result); migration `20261223140000-brand-storyboard-scene-updates.js`, run locally |
+| Stills | Kept on their scenes by position, marked as from an earlier version |
+| Pop-up | The shared summary pop-up as Regenerate still: estimate, balance, ring spinner "Updating the scenes…", errors 402 / 409 / 422 / 502 / 503 |
+
+Files: new `src/service/brands/storyboard/updateScenesService.js`, `src/model/brandStoryboardSceneUpdateModel.js`, migration, test file; `conceptCredits.js`, controller, route, fake DB. Pradeepraj's concept files untouched. Front end: idea card, page, service, view, model and specs.
+
+**Fix after both sides were checked together:** the API refuses a key that already ended (failed and refunded, or refused), so after 402, 409 or 502 the pop-up reads the estimate again with a new key; a lost connection or 503 keeps the key.
+
+**Existing buttons only (user rule).** Every button checked against the guidelines and the app's existing buttons:
+
+| Button | Now |
+|---|---|
+| + Add scene | `.button.secondary` (as "Add another artist") |
+| Pop-up close ✕ | global `.circle-icon.close_icon` |
+| Delete scene | the app's delete icon link `a.menu-btn` |
+| Undo, Edit, Suggest another | `a.quaternary` text links (override removed) |
+| Play/pause (music, player), length picker, drag handle, expand still | kept: the only matches are inside other developers' files or none exist; values from variables |
+
+Four controls are now links with `role="button"`, as the app writes them everywhere; they answer Enter, not Space.
+
+**Checks:** ivy-api `npx jest __tests__/unit/brand` 621 passed, same 3 old failures; ivy-app ngc clean, 409 of 409.
+
+**Open**
+
+1. The new table is registered inside our service, not in the shared `src/config/db.js` (one line there would be cleaner; team's call).
+2. Hemanth's credit wallet needs the new `update_scenes` action.
+3. Both buttons need OpenAI; locally (no key) they show the "not available" message. The fixed instructions are not yet tried on the real model.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1748,4 +1790,5 @@ Backend exercised over HTTP with a local harness: the real `/brands/campaigns` r
 - **Done:** backend review: 7 bugs found and fixed (section 43).
 - **Done:** front end B6 and B7: real estimates, regenerate with polling, Undo, new route, shared step bar (section 44).
 - **Done:** UI guidelines pass and duplicate check (section 45); full end-to-end backend test, one bug fixed (section 46).
+- **Done:** regenerate loader as the design ring; Suggest another and paid Update scenes to match; existing buttons only (sections 45, 47).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
