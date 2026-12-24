@@ -2093,6 +2093,7 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Detail:** the file is now kept as 4096 level points (was 1024; 32 KB per file, 20 files at most); the wave is drawn with one point per *screen* pixel (CSS width × `devicePixelRatio`, so 2–3× more points on high-resolution screens, capped by Clips' 8000); the card's wave is 34px tall (the play button's height beside it) instead of 24px. The waveform is still 24px by default for other pages (`:host` height, the page can set another).
     - **Change:** the header's sparkle credit pill (`iconheader .credit-balance-chip`), same values: 1px `$sparkle-500` border, `$sparkle-500` text, 20px radius, 4px 12px, `$font-sm-md` bold, hover `rgba($sparkle-500, 0.08)`. Off (0.35) while the card is off.
     - 454 of 454; ngc clean. Uncommitted.
+16. **Real song for testing** (the user: "use any of the real songs, not created"): no real audio is in the project folders, so the seed script got `--song <file>`: `node brands-storyboard-seed.js add --song "C:\path\to\song.mp3"` copies that file (mp3, wav, m4a, aac, ogg, flac) into the API's local media folder as the jingle, with its real length read by the API's own ffprobe and the right content type. Local only, nothing downloaded or uploaded; `remove` deletes the copy. Without `--song` the generated beat stays. Checked: a missing file stops with "file not found"; a 15 s file seeds with its length.
 
 ## End-of-day summary
 
