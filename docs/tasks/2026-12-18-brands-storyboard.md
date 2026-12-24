@@ -2065,6 +2065,19 @@ The user asked why the on/off switches were off and voiceover did not work. Why:
 6. **Tests:** 11 new (card switch, off state, busy; page music save, direction kept, failure, voiceover on the page; Make your video "Off"; music on from the concept). 448 of 448; ngc clean. Uncommitted.
 7. **Later:** save the voiceover switch on the concept (a new field in Pradeepraj's concept rules) and real voiceover play, both with the voice picker.
 
+## 59. Waveform look by input: wave or boxes (24 Dec)
+
+The user asked for one input on the waveform to choose its look: nothing given, the normal wave; the input given, boxes.
+
+1. **`app-audio-waveform` input `boxes`** (on/off, can be written as just `boxes`):
+   - **Left out (default):** the normal wave, the Clips editor's track shape (Clips' `wavePaths` / `flatWavePaths`, not edited). It is drawn at the element's own pixel width, one point per pixel, and redrawn when the width changes (a ResizeObserver outside Angular's change checks). Until the file is read it shows the flat centre line.
+   - **`boxes`:** the 96 small boxes as before (the box pattern until read).
+2. **Same colours for both looks:** `$slate-400` not played, `$sparkle-800` hover, `$sparkle-500` played; playhead, hover time, click / drag seek and the keyboard slider are the same.
+3. **No second download:** the file's levels are kept once read, so changing the input only redraws.
+4. **Music / Voiceover cards** pass `boxes`, so they keep the box look the user chose.
+5. **Leaks:** the ResizeObserver is disconnected on destroy; the levels subscription is closed on destroy and when the link changes.
+6. **Tests:** 3 new (wave by default at its own width, flat line when unreadable, switching the input both ways); box tests now set `boxes`. 451 of 451; ngc clean. Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
