@@ -2108,6 +2108,12 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Local detail boost:** height = the local average level (±12 points, ^1.5, keeps the loud and quiet sections) + the point's difference from that average × 3. Neighbouring spikes now differ by about 17 % on average (about 3×); the sections keep the same rise and fall (tenths of the song: 0.28 0.23 0.25 0.29 0.20 0.35 0.31 0.32 0.32 0.12 against 0.18 0.14 0.18 0.21 0.12 0.30 0.23 0.26 0.26 0.04 before).
     - Settings in `audio-waveform.component.ts`: `DETAIL_BOOST` (3), `LOCAL_RADIUS` (12), `SHAPE_CURVE` (1.5).
     - Test changed (a point a little above its neighbours stands well above them). 456 of 456; ngc clean. Uncommitted.
+20. **Same wave as the Clips editor's track** (the user: "refer the Clips editor track wave, I want the same wave here"). Items 18 and 19 (RMS levels, own spike drawing) are taken out again; the wave is now drawn exactly as the Clips editor's audio track, with its own code (`waveform-peaks.ts`, not edited):
+    - decoded at **22.05 kHz** (the track's rate), the loudest sample per slice with **`extractPeaks`**;
+    - drawn with **`wavePaths`**, one point per CSS pixel of the element (the track: one per pixel of its lane), one filled mirrored shape;
+    - 16384 slices instead of the editor's 100 000: at a card's width each pixel still covers many slices, so the drawn shape is the same, at 64 KB per channel instead of 400 KB;
+    - colour stays green (the user's choice); `color="pink"` gives the track's pink. Height 34px in the card (the track lane is 44px).
+    - Test: the drawn path equals Clips' `wavePaths` for the same levels. 454 of 454; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
