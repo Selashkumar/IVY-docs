@@ -2115,6 +2115,26 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - colour stays green (the user's choice); `color="pink"` gives the track's pink. Height 34px in the card (the track lane is 44px).
     - Test: the drawn path equals Clips' `wavePaths` for the same levels. 454 of 454; ngc clean. Uncommitted.
 
+## 60. Only scene 1 shows a still: why (24 Dec)
+
+The user: after fetching, opening an already generated concept's Storyboard shows a still for scene 1 only; the other scenes have their text but no image. Is it our doing?
+
+**Fetch:** front end and API were already level with `origin/brands/brands-campaign`; nothing new to merge.
+
+**Two different reasons, neither in our code:**
+
+1. **Concepts whose stills were never drawn (most concepts): by design.** The first generation (Pradeepraj, `a5ca241ac`, 22 Dec) pays for three concepts plus one *opening scene image* each, scene 1 only (`queueFrames(... sceneNumbers: [1] ...)` in `mediaService.js`). The other scenes have no still until the user draws them on the Storyboard page (Generate per scene). Local data: every slot 2 and 3 concept has exactly one still, scene 1.
+
+2. **Concepts whose stills *were* drawn: a merge dropped our API code.** Hemanth's merge `73dce09bf` (24 Dec 12:51, "Merge branch 'brands/brands-campaign' ... into brands/brands-campaign") kept his side of 16 files and dropped the other side's changes. Our B1 work (`42adca7ed`, `0f6b9d47b`, 23 Dec) is gone from the shared branch:
+   - `storyboardDto` is back to the old version: it returns only the stills of the **newest concept version that has any still**, matched by scene number. Example, local concept `01mahbqrq0y1…` (version 26): versions 1–15 have stills for every scene, version 16 has a still for scene 1 only, so the page gets scene 1 only.
+   - Also gone: stills following their scene by `scene_id` (`sceneHeirs`), one-scene regenerate with undo (`POST /:conceptId/storyboard/:sceneId/undo`), Update scenes to match (`POST /:conceptId/update-scenes`, `updateScenesService.js`, `brandStoryboardSceneUpdateModel.js`), the 3 migrations (`undone_at`, refund and key, scene updates), wallet charging for stills and scene updates, and our tests (`brand-storyboard-update-scenes.test.js`, our part of `brand-concept-media-api.test.js`, `brandsFakeDb.js`).
+   - The same merge also dropped other people's changes in those files: Santhosh's (`brandCampaignService.js`, `tableWidths.js`, `brand-campaign-list.test.js`) and Pradeepraj's parts of `mediaService.js`, `conceptCredits.js`, the controller, route and model.
+   - Checked at the branch tip `7b5c1baee`: still missing (no `updateScenesService.js`, no scene-update model or migrations, `storyboardDto` without scene ids).
+
+**How it was found:** `git log` (with history simplification) hid our commits on `mediaService.js`; with `--full-history`, the merge whose second parent (`53cb39934`) had the code and whose result has the first parent's file is `73dce09bf`. Files compared one by one (result equal to Hemanth's side, different from the other side).
+
+**Fix (not done; needs the user's go-ahead and Hemanth):** a branch from the current `brands/brands-campaign` that puts the dropped changes back on top of what is there now (ours, plus Santhosh's and Pradeepraj's), tests run, then a PR into `brands/brands-campaign`. Hemanth to confirm his merge kept only his side by mistake, and that nothing of his is lost by putting these back.
+
 ## End-of-day summary
 
 **18 Dec**
