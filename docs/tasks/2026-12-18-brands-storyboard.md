@@ -1842,6 +1842,19 @@ Why not `app-textarea-field`: its auto-resize leaves a small scrollbar and does 
 3. **Header credit balance:** the Storyboard now calls `CreditBalanceService.refresh()`, as Steps 1 and 2 do. It runs when a paid still starts, when it is drawn or fails (a failure is refunded), when Update scenes succeeds, and after a refunded 502. 2 tests added; 420 of 420.
 4. **Rule learnt:** create a new branch from a remote with `--no-track` (or push it to its own name), so a push can never go to the shared branch.
 
+## 52. Final swap: Step 2 and the campaign list (24 Dec)
+
+Pending 1.1, item 10. Checked after fetching both repos on 24 Dec.
+
+1. **Branches:**
+   - Front end: `brands/brands-campaign` had nothing new. New working branch `feature/brands-storyboard-step2-swap`, made from it with `--no-track`.
+   - Backend: one new commit on the shared branch, `53cb39934` (Santhosh, campaign list, 3 files, none of ours). The local `brands/brands-campaign` was fast-forwarded.
+2. **Step 2 has no old Storyboard parts left.** Pradeepraj's revision (22–23 Dec) took out the scene frames, Generate visuals, the large frame view, scene edit and Add / Remove scene. Step 2 now shows three concepts, each with an opening scene and a short scene list. **View and edit storyboard** and **Continue** open `/brands/storyboard/:campaignId/:conceptId`. There's no Edit panel left, so there's nothing to decide about what it keeps.
+3. **Campaign list:** a row opens its campaign at its workflow step (Santhosh's `routeFor`). A campaign at Concepts opens Step 2, which links here. The Storyboard is part of the Concepts step, not a step of its own, so no separate link was added. That would also have meant editing Santhosh's file.
+4. **Our code:** every moved component is in use (`app-audio-card`, `app-duration-dropdown`, `app-media-edit-row`, `app-confirm-summary-dialog`, `app-image-viewer`, `app-storyboard-idea`), and no import uses an old path. Nothing to remove.
+5. **Left over in `BrandConceptsService` (Pradeepraj's file, not changed by me):** `generateStoryboard`, `generateJingle` and `removeJingle` are no longer called. Old Step 2 used them. He decides whether to remove them.
+6. **Code changed:** none. The swap was already done by the Step 2 revision.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1899,3 +1912,8 @@ Why not `app-textarea-field`: its auto-resize leaves a small scrollbar and does 
 - **Done:** Add scene back to the dashed slot; Generate still on a new scene; why the idea buttons say "not set up" locally (section 49).
 - **Done:** components moved to `newcomponents`, renamed and merged into `image-viewer`; inputs as Music and Video; backend moved to a fresh branch on the force-pushed shared branch and wired to the credit wallet (section 50).
 - **Next:** browser check of every new screen, UI review with Santhosh, then the backend (section 32.5).
+
+**24 Dec**
+- **Done:** both repos fetched. Front-end branch `feature/brands-storyboard-step2-swap` made from the shared branch; backend shared branch fast-forwarded.
+- **Done:** final swap checked (section 52). Step 2 has no old Storyboard parts and links to this page; the campaign list reaches it through Step 2; none of our components are unused. No code change needed.
+- **Open:** Pradeepraj, about the three unused methods in `BrandConceptsService`; UI review and corrections continue; screenshots and demo to Vernon.
