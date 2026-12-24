@@ -2144,6 +2144,11 @@ The user: after fetching, opening an already generated concept's Storyboard show
 5. **Tests** (`npx jest __tests__/unit/brand`): 631 passed, 3 failed, 12 skipped, the same as before the merge. The 3 failures are the known older ones (Pending item 8). Without the restore: 573 passed (our 58 tests missing).
 6. **Local database:** the 3 migrations were already run on 23 Dec (`undone_at` column and the scene updates table are there); no database step needed locally. Dev / stage need them run when this is deployed.
 7. **Next:** the user's browser check (concept `01mahbqrq0y1…` should show every scene's still again), commit, push, PR into `brands/brands-campaign`; Hemanth to confirm.
+8. **Committed by the user:** `f552072d8` on `fix/brands-storyboard-restore-merge` (only the 16 restored files on top of `7b5c1baee`).
+9. **Any other code dropped?** Every merge on `brands/brands-campaign` since 15 Dec, both repos, scanned for files where one side's changes are not in the result; each hit checked against the branch tip:
+   - **ivy-api:** only `73dce09bf` (restored above). Pradeepraj's merges `01b38dd04` / `3a402de6f` show his migration `20261218100000-…opening-image-credits-brief-version.js` as dropped: it was renamed to `20261218120000-…` (present at the tip). Nothing lost.
+   - **ivy-app, Brands:** nothing lost. `eee619f17` (Hemanth) "dropped" Pradeepraj's placeholder Storyboard route, replaced on purpose by our real route; the header and credit-requests files in `eee619f17` / `bc4048ee0` miss nothing at the tip; Santhosh's `brand-campaign.service.spec.ts` tests moved to `brand-campaign-production-method.service.spec.ts`.
+   - **ivy-app, not Brands:** `a3171fe85` (17 Dec, "MBF Developer", both sides by the same author): some lines of the music detail page, right menu and music upload form are not at the tip (5, 14, 11, 3, 5 lines). Not ours and possibly on purpose; for that team to check.
 
 ## End-of-day summary
 
