@@ -15,6 +15,8 @@ Status key: ⬜ to do · 🔗 needs another engineer · ⏸ later, by decision
 
 Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so far: page, edit idea, edit scene (tasks 4–6, sections 14–25), common scene components (section 26), regenerate still pop-up UI (section 28), still preview pop-up (section 29), add / delete / reorder scenes (section 30), Matt's new screens 10–20 (section 32), team handover doc (section 33), backend and front-end hook-up with real credits (sections 38–51), final swap check (section 52), user and developer guides (section 53). Current reference: [user guide](./features/brands-storyboard-user-guide.md) and [developer guide](./features/brands-storyboard-developer-guide.md). The older [review summary](./tasks/2026-12-22-brands-storyboard-review.md) shows the state on 23 Dec.
 
+**Talking to the team:** who to ask what, and how the pages connect: [task page section 54](./tasks/2026-12-18-brands-storyboard.md#54-who-to-talk-to-the-flow-and-what-to-ask-24-dec).
+
 ### 1.1 Under Task 04
 
 | # | Item | Figma | Status | Needs |

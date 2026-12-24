@@ -1861,6 +1861,74 @@ Two Features pages for everything built on this task:
 1. [Brands Storyboard: user guide](../features/brands-storyboard-user-guide.md): for brand users. What the page does, where to find it, every action step by step, fields and limits, credits, messages and what to do.
 2. [Brands Storyboard: developer guide](../features/brands-storyboard-developer-guide.md): for developers. Front-end files and common components, services used, HTTP calls, paid action flow, backend routes, files, credits, migrations, settings, local run and tests, rules for changing it, open items.
 
+## 54. Who to talk to: the flow and what to ask (24 Dec)
+
+Everything on the Storyboard that depends on another engineer, checked against Vernon's written task and the code on 24 Dec. Use it for the conversations; mark each answer here and on [Pending](../pending.md).
+
+### 54.1 The flow and where each person connects
+
+```
+Campaign list (Santhosh) ──► Brief, Step 1 (Alwin) ──► Creative concepts, Step 2 (Pradeepraj)
+                                                              │  View and edit storyboard / Continue
+                                                              ▼
+                                                 Storyboard (me), same concept and scene records
+            Voice / Music pickers (Vigneshwaran) ─► audio cards: Change
+            Credits (Hemanth) ─────────────────────► quote, confirm, charge, refund, header balance
+                                                              │  Use this concept → Make your video
+                                                              ▼
+            Next step by workflow (Santhosh) ──► Flicks video + Edit Suite (separate tasks, team)
+```
+
+| Link | What passes between | State on 24 Dec |
+|---|---|---|
+| Step 2 → Storyboard | Campaign id and concept id in the URL; same concept record (versions, `base_version`); stills are concept media rows; opening image = scene 1 still | Working |
+| Brief → stills | Product and brand name, concept summary, locations, audience notes go into each still's prompt | Brand guidelines, must include / avoid and product / logo images are **not** used yet |
+| Pickers → Storyboard | Chosen voice and music saved on the concept | Not started: pickers not ready |
+| Credits → Storyboard | Quote (`storyboard_image`, `update_scenes`, `video_estimate`), org wallet reserve / settle / release, header refresh | Working; Update scenes priced as `concept_regenerate` |
+| Storyboard → next step | Step bar `nextRoute` / `goNext` (Santhosh's workflow) | Working; Make video is off when there is no next page |
+| Storyboard → Flicks / Edit Suite | Approved version, ordered scene ids, durations, stills, scripts, voice, music, on-screen text, brand assets, call to action, aspect ratio | Not built: no approved snapshot yet |
+
+### 54.2 What to ask each person
+
+**Alwin (team lead; Brief; access)**
+1. Is anything else pending from my side on the Storyboard?
+2. Organisation and brand access: campaigns load by owner only today. Does the Storyboard need org / brand access now, and who builds it?
+3. Brief data for stills: which brief fields hold brand guidelines, must include / must avoid and product or logo images, so the still prompts can use them (task section 10)?
+4. Can I deploy to dev for the URL and demo, or wait for the UI review?
+
+**Pradeepraj (Creative concepts)**
+1. In `BrandConceptsService`: make `toApi`, `conceptFromApi` and `imageSrc` public; add `storyboard_image` and `update_scenes` to `ConceptQuoteAction`.
+2. Remove or keep `generateStoryboard`, `generateJingle`, `removeJingle` (no callers now).
+3. The 3 failing tests in `brand-concept-media-api.test.js` (fail before my commits too).
+4. Approved storyboard version: who builds the snapshot (task section 18), and does a concept version with `base_version` count as it?
+5. Still prompts: OK to add brief fields (brand guidelines, must include / avoid, reference images) to `framePrompt`, which his opening image also uses?
+6. Creative direction: the concept has `creative_direction`; the page edits the idea (summary) as Figma shows. Should creative direction be editable, and where?
+
+**Santhosh (workflow, campaign list)**
+1. Where Make video goes for IVY-only and hybrid campaigns (today `create` opens Step 4 only when the journey has Concepts and Creators).
+2. Checks before Continue (stills present, voice and music chosen or "none"): on the Storyboard, or in the workflow?
+3. Where "Edit your storyboard?" opens, and how a page knows a video already exists.
+4. UI review of the Storyboard: any corrections?
+
+**Hemanth (credits)**
+1. Its own price for Update scenes (`update_scenes` uses `concept_regenerate` now).
+2. Task section 17 asks to show credits already used, the estimate for the remaining work, and the next cost. Is there an API for credits used per campaign / concept, and a price for the remaining work?
+3. Two confirmations sent at the same moment can both be charged: does the wallet's reserve stop that, or should the Storyboard?
+
+**Vigneshwaran (voice and music pickers)**
+1. When the pickers are ready, and their inputs and outputs.
+2. Where the chosen voice and music are saved (concept fields?), including "no voiceover" and "no music".
+3. Whether the picker plays previews itself, or the audio card does.
+
+**Vernon / Matt (design and scope)**
+1. Generate all missing stills together with a cost breakdown, and per-scene status labels (task sections 10, 16): needed, or one scene at a time is fine?
+2. Undo placement, player audio, voiceover and music on/off switches, Edited badge.
+3. Screenshots and demo: when and where to share.
+
+**Flicks / Edit Suite owners (through Alwin or Vernon)**
+1. The hand-off fields they need from the approved storyboard (task section 19), and the format.
+2. Whether the approved stills go in as image-to-video inputs.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1925,3 +1993,4 @@ Two Features pages for everything built on this task:
 - **Open:** Pradeepraj, about the three unused methods in `BrandConceptsService`; UI review and corrections continue; screenshots and demo to Vernon.
 - **Done:** user guide and developer guide added under Features (section 53).
 - **Done:** full check of every Brands item on Pending against the code. 8 items closed or brought up to date; 7 team follow-ups from the task page added (Pending 1.2, items 7–13). The 3 failing backend media tests also fail before the Storyboard commits. The 23 Dec review summary page is marked out of date.
+- **Done:** list of who to talk to, the flow between pages and what to ask each person (section 54).
