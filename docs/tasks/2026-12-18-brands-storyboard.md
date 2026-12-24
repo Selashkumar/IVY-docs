@@ -2094,6 +2094,11 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Change:** the header's sparkle credit pill (`iconheader .credit-balance-chip`), same values: 1px `$sparkle-500` border, `$sparkle-500` text, 20px radius, 4px 12px, `$font-sm-md` bold, hover `rgba($sparkle-500, 0.08)`. Off (0.35) while the card is off.
     - 454 of 454; ngc clean. Uncommitted.
 16. **Real song for testing** (the user: "use any of the real songs, not created"): no real audio is in the project folders, so the seed script got `--song <file>`: `node brands-storyboard-seed.js add --song "C:\path\to\song.mp3"` copies that file (mp3, wav, m4a, aac, ogg, flac) into the API's local media folder as the jingle, with its real length read by the API's own ffprobe and the right content type. Local only, nothing downloaded or uploaded; `remove` deletes the copy. Without `--song` the generated beat stays. Checked: a missing file stops with "file not found"; a 15 s file seeds with its length.
+17. **Wave green, playhead by input, Change pink on hover** (the user's check):
+    - **Wave colour:** the card no longer passes `color="pink"`, so it is green (the default); pink only when a page passes `color="pink"`.
+    - **Playhead:** new input `playhead` on `app-audio-waveform`; the thin line at the played end is hidden unless `playhead` is given. The card leaves it out.
+    - **Change hover:** a project-wide search (all scss / html) found no shared pill button that turns pink on hover; every global sparkle-to-pink button is `.button` in `src/assets/components/button.scss` (8px radius). Change now uses the global `button secondary sm` (sparkle outline and text, `$pink-300` text and border on hover, used 229 times), with only its size changed locally to the small pill (4px 12px, 20px radius, 1px border, `$font-sm-md`). Off: dimmed with no hover.
+    - 454 of 454; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
