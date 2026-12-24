@@ -48,7 +48,7 @@ The address is `/brands/storyboard/<campaign>/<concept>`.
 
 ### Voiceover and Music
 
-- **Music** shows the concept's jingle. Press play to hear it in the player at the bottom of the screen.
+- **Music** shows the concept's jingle. Press play to hear it right in the card: the waveform fills as it plays, and a second press pauses it. Starting other audio in the app, or leaving the page, stops it.
 - **Voiceover** shows "No voice chosen yet." Choosing a voice or other music is not available yet, so **Change** is off.
 
 ### Scenes

@@ -1970,6 +1970,17 @@ Vernon's written task (sections 3–5 of this page) compared with the code on 24
 
 1. Tick the checklist in sections 3–5 so it matches what is built.
 
+## 56. Music plays in the card, not the bottom player (24 Dec)
+
+The user's request: the audio card plays its track inside the card, not in the bottom player like other pages. Work on our own branch only.
+
+1. **Branch:** ivy-app was on `brands/brands-campaign` (switched outside this session). Moved to our `feature/brands-storyboard-step2-swap` and brought the shared branch's 36 new commits into it (none touch our Storyboard files). Nothing changed on `brands/brands-campaign`.
+2. **Reuse checked first:** `app-play-chip` (the detail pages' Listen chip) also plays in the bottom bar, so it does not fit. `TrackPlaybackService` (the app's one audio engine) has `toggle()`, which plays a track **without** the bottom bar and writes its progress on the track; used instead of a new audio element.
+3. **`app-audio-card`:** owns its playback. Play / pause in the card through `toggle()`; the waveform's played bars turn sparkle green ($sparkle-500) as it plays; `aria-busy` while loading; a new choice stops the old track; destroy stops the audio and unsubscribes. Starting any other audio in the app stops it (one engine). Inputs `playing` and output `playToggled` removed.
+4. **Page:** `toggleMusic`, `musicPlaying`, the music track, the playback subscription and the `TrackPlaybackService` injection removed: the page only passes `[choice]`.
+5. **Tests:** card tests rewritten (plays in the card and never in the bar, pause on a second press, pause label and filled bars, new choice stops the old track, destroy cleans up, nothing to play does nothing); two page tests moved to the card. ngc clean; 422 of 422 (Brands, our five components, shared scenes, time format). A run over the whole `newcomponents/` folder also shows 11 "should create" failures in other teams' components (Clips, tables, tabs, menus, step bar); not ours.
+6. **Uncommitted**, waiting for the user's browser check.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2037,3 +2048,4 @@ Vernon's written task (sections 3–5 of this page) compared with the code on 24
 - **Done:** list of who to talk to, the flow between pages and what to ask each person (section 54).
 - **Answer:** Vigneshwaran: pickers take some time, the rest not needed now. Pending 1.1 items 5 and 6 on hold.
 - **Done:** gap list against the written task (section 55).
+- **Done:** Music plays in the card instead of the bottom player (section 56); ivy-app on our own branch; 422 of 422. Uncommitted.

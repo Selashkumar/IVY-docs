@@ -39,7 +39,7 @@ How the Storyboard page is built, front end and back end, for anyone changing it
 | `app-image-viewer` | One component for a still. `mode`: `frame` (in a row), `preview` (large pop-up), `slideshow` (Play storyboard). `size`: `auto`, `large`, `medium`, `small`, `fill`. Outputs `expand`, `regenerate`, `closed` |
 | `app-confirm-summary-dialog` | Every confirm / working / done pop-up (regenerate, Update scenes, Make your video, Edit your storyboard?), built from a `ConfirmSummaryDialogView` |
 | `app-duration-dropdown` | Scene length, 1–90 seconds |
-| `app-audio-card` | Voiceover and Music cards |
+| `app-audio-card` | Voiceover and Music cards. Plays its own track in the card through `TrackPlaybackService.toggle` (the app's one audio engine, without the bottom bar): played bars fill in sparkle green; it stops the old track when the choice changes and stops on destroy |
 
 **Shared helpers**
 
@@ -59,7 +59,7 @@ How the Storyboard page is built, front end and back end, for anyone changing it
 | `BrandConceptsService` | `get`, `save` (every edit, add, delete, reorder), `refine` (Suggest another), `quote`, `storyboard`, `jingle`. The page also uses its private `toApi` / `conceptFromApi` through bracket access, until they are made public |
 | `BrandStepBarService` | Step bar, Make video's next step (`nextRoute`, `goNext`) |
 | `CreditBalanceService` | `refresh()` after every paid action, so the header balance updates |
-| Bottom audio player (playback service) | Plays the Music card's jingle |
+| `TrackPlaybackService` | Used by `app-audio-card` only (`toggle`, not `playInBar`), so the jingle plays in the card; the page has no playback code |
 | `userFacingError` util | Error text from API errors |
 
 ### HTTP calls (`BrandStoryboardService`)
