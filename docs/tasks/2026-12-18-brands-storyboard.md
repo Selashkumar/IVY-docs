@@ -1855,6 +1855,12 @@ Pending 1.1, item 10. Checked after fetching both repos on 24 Dec.
 5. **Left over in `BrandConceptsService` (Pradeepraj's file, not changed by me):** `generateStoryboard`, `generateJingle` and `removeJingle` are no longer called. Old Step 2 used them. He decides whether to remove them.
 6. **Code changed:** none. The swap was already done by the Step 2 revision.
 
+## 53. User guide and developer guide (24 Dec)
+
+Two Features pages for everything built on this task:
+1. [Brands Storyboard: user guide](../features/brands-storyboard-user-guide.md): for brand users. What the page does, where to find it, every action step by step, fields and limits, credits, messages and what to do.
+2. [Brands Storyboard: developer guide](../features/brands-storyboard-developer-guide.md): for developers. Front-end files and common components, services used, HTTP calls, paid action flow, backend routes, files, credits, migrations, settings, local run and tests, rules for changing it, open items.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1917,3 +1923,4 @@ Pending 1.1, item 10. Checked after fetching both repos on 24 Dec.
 - **Done:** both repos fetched. Front-end branch `feature/brands-storyboard-step2-swap` made from the shared branch; backend shared branch fast-forwarded.
 - **Done:** final swap checked (section 52). Step 2 has no old Storyboard parts and links to this page; the campaign list reaches it through Step 2; none of our components are unused. No code change needed.
 - **Open:** Pradeepraj, about the three unused methods in `BrandConceptsService`; UI review and corrections continue; screenshots and demo to Vernon.
+- **Done:** user guide and developer guide added under Features (section 53).
