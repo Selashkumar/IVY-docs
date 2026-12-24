@@ -2099,6 +2099,10 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Playhead:** new input `playhead` on `app-audio-waveform`; the thin line at the played end is hidden unless `playhead` is given. The card leaves it out.
     - **Change hover:** a project-wide search (all scss / html) found no shared pill button that turns pink on hover; every global sparkle-to-pink button is `.button` in `src/assets/components/button.scss` (8px radius). Change now uses the global `button secondary sm` (sparkle outline and text, `$pink-300` text and border on hover, used 229 times), with only its size changed locally to the small pill (4px 12px, 20px radius, 1px border, `$font-sm-md`). Off: dimmed with no hover.
     - 454 of 454; ngc clean. Uncommitted.
+18. **Sharper spikes** (the user: "more detailed spikes"): the wave looked smooth because (a) each slice was its loudest sample, which in a mastered song is near full scale almost everywhere, and (b) the Clips drawing squeezes all levels into a band (typical 37 %, loud 67 %). Now, in our own files (the Clips file untouched):
+    - `AudioPeaksService` keeps each slice's **loudness (RMS)**, `extractLevels`, 4096 slices per file: it rises on each beat and drops between beats.
+    - `spikePath` draws one point per screen pixel, scaled to the file's loudest point with a **contrast curve** (level^1.8, from 4 % to 96 % of the height), so hits stand tall and gaps drop low. Same mirrored shape and colours; boxes use the same levels.
+    - 2 new tests (RMS per slice; spike heights). 456 of 456; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
