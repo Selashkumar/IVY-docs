@@ -2114,6 +2114,10 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - 16384 slices instead of the editor's 100 000: at a card's width each pixel still covers many slices, so the drawn shape is the same, at 64 KB per channel instead of 400 KB;
     - colour stays green (the user's choice); `color="pink"` gives the track's pink. Height 34px in the card (the track lane is 44px).
     - Test: the drawn path equals Clips' `wavePaths` for the same levels. 454 of 454; ngc clean. Uncommitted.
+21. **Wave colours swapped in, Change as a status pill** (the user: "if green then the rest pink, if pink then green, but dim"; "Change not a button, a status pill look"):
+    - **Wave:** the part not played yet is the *other* colour dimmed (0.35, the global disabled look): green (default) shows dim pink then green as it plays; `color="pink"` shows dim green then pink. The hover preview is the chosen colour at 0.6. No slate grey any more.
+    - **Change:** the shared status pill, as Step 2's "Edited" badge: `tag-style outline slim text-nowrap align-items-center status-txt live` (green text) with the badge's placing (`inline-flex`, only as wide as its text, `$slate-500` fill one step lighter than the card). Still a `<button>` (keyboard, `changeRequested`), with a pointer cursor; dimmed while the card is off. No hover colour (the status pill has none).
+    - 454 of 454; ngc clean. Uncommitted.
 
 ## 60. Only scene 1 shows a still: why (24 Dec)
 
