@@ -2149,6 +2149,10 @@ The user: after fetching, opening an already generated concept's Storyboard show
    - **ivy-api:** only `73dce09bf` (restored above). Pradeepraj's merges `01b38dd04` / `3a402de6f` show his migration `20261218100000-…opening-image-credits-brief-version.js` as dropped: it was renamed to `20261218120000-…` (present at the tip). Nothing lost.
    - **ivy-app, Brands:** nothing lost. `eee619f17` (Hemanth) "dropped" Pradeepraj's placeholder Storyboard route, replaced on purpose by our real route; the header and credit-requests files in `eee619f17` / `bc4048ee0` miss nothing at the tip; Santhosh's `brand-campaign.service.spec.ts` tests moved to `brand-campaign-production-method.service.spec.ts`.
    - **ivy-app, not Brands:** `a3171fe85` (17 Dec, "MBF Developer", both sides by the same author): some lines of the music detail page, right menu and music upload form are not at the tip (5, 14, 11, 3, 5 lines). Not ours and possibly on purpose; for that team to check.
+10. **Merged and checked:** PR #2078 merged into `brands/brands-campaign` (`2dc192a02`); local API on `brands/brands-campaign`, level with origin. The API's own `getStoryboard` run on the local database:
+    - `01mahbqrq0y1…` (version 26, 8 scenes): scenes 1–4 have their images again (from versions 16, 1, 5, 15; scene 3's last redraw failed, its last good image stays); scenes 5–8 have none: no still was ever drawn for them under their current scene ids (scenes added or rewritten after the stills). Before the fix: scene 1 only.
+    - `01mahbgbwbfk…` (version 7, 5 scenes): all 5 have images.
+    - `01mahbqrq7vx…` (slot 2, first generation only): scene 1 only, as designed.
 
 ## End-of-day summary
 
