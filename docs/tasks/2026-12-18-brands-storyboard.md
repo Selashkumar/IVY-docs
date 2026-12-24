@@ -2088,6 +2088,7 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Change as a pill:** the Brands pill button, the same values as the credit-buy chips (`.bcm-chip`: 999px radius, 1px `$slate-400` border, `$slate-050` text, `$body-size`, 7px 14px); still off until the picker is ready (0.35).
     - **Play button:** the Listen chip's button as it is (app-play-chip / music detail `.sd-chip-play`): 34 px, its own green play, pink pause and turning ring icons, copied exactly.
     - 453 of 453; ngc clean. Uncommitted.
+14. **Change active for testing** (the user: "enable the change for test"): the Change pill can be clicked (hover, press) and sends a new output `changeRequested`; it is off only while the card is switched off. The page does not listen to it yet, so nothing opens: the voice and music pickers are on hold (Vigneshwaran). When the picker is ready, the page handles `(changeRequested)` to open it. 1 new test; 454 of 454; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
