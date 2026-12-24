@@ -1932,6 +1932,44 @@ Campaign list (Santhosh) ──► Brief, Step 1 (Alwin) ──► Creative conc
 1. The hand-off fields they need from the approved storyboard (task section 19), and the format.
 2. Whether the approved stills go in as image-to-video inputs.
 
+## 55. Gaps against the written task (24 Dec)
+
+Vernon's written task (sections 3–5 of this page) compared with the code on 24 Dec. Note: the checklist rows in sections 3–5 were never ticked as the work was done, so they still show ⬜ for things that are built; this list is the current state.
+
+### 55.1 Not built
+
+| # | Gap | Task § | Why / who |
+|---|---|---|---|
+| 1 | Approved storyboard version (production-ready snapshot), so later edits can't change a running production job | 18.5 | Not started; owner to agree (Pradeepraj / Alwin) |
+| 2 | Checks before Continue: stills present, valid scenes, voice and music chosen or "none" | 18.1–18.4 | Not started; Storyboard or workflow (Santhosh) |
+| 3 | Hand-off data for Flicks and Edit Suite (ordered scene ids, stills, scripts, voice, music, brand assets, CTA, aspect ratio) | 19 | Boundary only; needs item 1 and the downstream owners |
+| 4 | Voice and music: choose, save on the concept, show name / source / description / preview | 6, 7 | On hold: Vigneshwaran's pickers take time |
+| 5 | Generate all missing stills together, with a cost breakdown | 10.1, 10.6 | Today one scene at a time; Vernon to confirm |
+| 6 | Per-scene generation state on the row (pending, generating, failed): the page tracks it, but it is shown only in the pop-up | 16.2, 16.3 | User's decision 22 Dec (not in Figma); Vernon to confirm |
+| 7 | Credits used, estimate for the remaining work and next cost shown separately | 17.3–17.5 | Only the next cost and the video estimate are shown; needs Hemanth |
+| 8 | Still prompts use brand guidelines, must include / must avoid, logo and product images, creative direction | 10.2 | Prompt uses scene visual, product and brand name, idea, locations, audience notes and the character sheet; Alwin (brief fields), Pradeepraj (shared prompt) |
+| 9 | Creative direction shown and editable | 5.1 | The page edits the idea (summary) as Figma shows; Pradeepraj / Vernon |
+| 10 | Concept number in the page heading | 4.5 | Not shown; small front-end change |
+| 11 | Organisation and brand access | 21.5 | Owner only today; Alwin |
+| 12 | Make video destination and "Edit your storyboard?" entry point | 20, Figma 19–20 | Santhosh / Vernon |
+| 13 | Figma extras: voiceover and music on/off switches, Edited badge, Undo placement, player audio | Figma | Vernon / Matt |
+| 14 | Delivery: dev URL, demo and screenshots in the Brands channel | 25 | Me, after the UI review |
+
+### 55.2 Technical follow-ups
+
+1. `BrandConceptsService`: public `toApi` / `conceptFromApi` / `imageSrc`; `storyboard_image` and `update_scenes` in `ConceptQuoteAction`; unused `generateStoryboard` / `generateJingle` / `removeJingle` (Pradeepraj).
+2. 3 failing backend media tests, from before this work (Pradeepraj).
+3. Update scenes' own price (Hemanth).
+4. Two confirmations at the same moment can both be charged (me / Hemanth).
+5. Register the Update scenes model in `db.js` (me).
+6. One credit number format, en-US or en-IN; field label style (user's decision).
+7. `requestHash` comes from the Creators credit guard; move to a shared util later.
+8. Flick screens to switch to the common components (future, Vernon).
+
+### 55.3 Docs
+
+1. Tick the checklist in sections 3–5 so it matches what is built.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -1998,3 +2036,4 @@ Campaign list (Santhosh) ──► Brief, Step 1 (Alwin) ──► Creative conc
 - **Done:** full check of every Brands item on Pending against the code. 8 items closed or brought up to date; 7 team follow-ups from the task page added (Pending 1.2, items 7–13). The 3 failing backend media tests also fail before the Storyboard commits. The 23 Dec review summary page is marked out of date.
 - **Done:** list of who to talk to, the flow between pages and what to ask each person (section 54).
 - **Answer:** Vigneshwaran: pickers take some time, the rest not needed now. Pending 1.1 items 5 and 6 on hold.
+- **Done:** gap list against the written task (section 55).
