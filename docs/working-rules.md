@@ -74,6 +74,7 @@ No new button classes, no size/colour/radius overrides on top of these. A contro
 5. **Old code the new feature replaces** is listed in the task page and removed only at the end, after merging everyone in.
 6. **Keep up to date:** pull the shared branch often, check what teammates pushed, note whether it affects us or can be reused.
 7. **Merge direction:** bring the shared branch INTO our branch; our work reaches the shared branch only through a PR. If the shared branch was force-pushed (git shows "forced-update"), do not merge: make a fresh branch from it and bring our commits across (`cherry-pick`). Make every new branch with `git switch --no-track -c <name> origin/<shared>`, so its first push publishes its own name and never lands on the shared branch.
+8. **Into the shared branch only by a merge.** When the user says "merge my branch into `brands/brands-campaign`", that means a PR (or a real merge commit, `git merge --no-ff`, only if the user asks for it). Never fast-forward, commit on, cherry-pick onto or push the shared branch directly, even when our branch is already on top of it. Learnt 23 Dec: both repos' Storyboard commits landed directly on the shared branch (a fast-forward in ivy-app, a tracked push in ivy-api) instead of being merged.
 
 ## 6. Backend rules
 
