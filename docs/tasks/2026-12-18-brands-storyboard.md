@@ -2015,6 +2015,16 @@ States every player above covers: **idle** (all bars grey), **loading** (spinner
 4. **Tests:** 15 new (waveform 9, peaks 3, card 3 more); 437 of 437 with Brands, our components, shared scenes and time format; ngc clean.
 5. **Uncommitted** on `feature/brands-storyboard-step2-swap`, with section 56, for the user's browser check. The browser must be allowed to read the file (Cloud Storage CORS, as the Clips editor already needs); if not, the plain pattern stays and playing still works.
 
+### 57.4 Changed to the Clips track's waveform (user, 24 Dec)
+
+The user pointed to the Clips editor's audio track, which already draws this kind of waveform. Checked: it is not a separate component (drawn inside `clip-video-editor`), but its drawing is shared helpers in `users/clips/video/editor/waveform-peaks.ts`, also used by PopIt's cut studio. Now used here, so the waveform is the Clips look:
+
+1. `AudioPeaksService` keeps Clips' full peaks (`extractPeaks`, fine buckets) instead of 96 bar heights; one reading per link.
+2. `app-audio-waveform` draws Clips' **`wavePaths()`** shape (one continuous mirrored filled shape, Clips' loudness levels, one point per pixel of the element's own width, redrawn when its width changes, as the Clips track's `layoutWaveform`). Until read, or when the file can't be read: Clips' **`flatWavePaths()`** thin centre line (no made-up pattern).
+3. Colours: played part in the Clips waveform's **$pink-300**; not played yet $slate-400; hover preview $slate-200. The played fill, playhead, hover time, click / drag seek and keyboard slider are unchanged.
+4. Our 96-bar drawing and pattern removed. Clips' files not changed.
+5. Tests: 442 of 442 (with Clips' own `waveform-peaks` tests); ngc clean. Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2084,3 +2094,4 @@ States every player above covers: **idle** (all bars grey), **loading** (spinner
 - **Done:** gap list against the written task (section 55).
 - **Done:** Music plays in the card instead of the bottom player (section 56); ivy-app on our own branch; 422 of 422. Uncommitted.
 - **Done:** waveform research and the common `app-audio-waveform` component (section 57); 437 of 437. Uncommitted.
+- **Done:** the waveform now uses the Clips track's drawing (`wavePaths`, `flatWavePaths`) and pink (section 57.4); 442 of 442. Uncommitted.
