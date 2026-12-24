@@ -2035,6 +2035,24 @@ The user kept the current code but wanted the earlier box style instead of the w
 4. The width measuring and `wavePaths` / `flatWavePaths` drawing are removed; reading the file, playing in the card, seek, hover time and the keyboard slider are unchanged.
 5. Tests: 437 of 437; ngc clean. Uncommitted.
 
+### 57.6 Leak check, and the fill flashing on pause / play (24 Dec)
+
+**Fill flash.** Pressing play after a pause made the green fill vanish for a moment and come back. Cause: `TrackPlaybackService.toggle()` resets the current track (`releaseTrack()`: `progress = 0`) before resuming it, even when it is the same track; the next `timeupdate` sets it back. Fix in our card only (the shared service is not ours): while our track is loaded, the card reads the position from the audio itself (`playback.progress`); at the end it shows the start. Suggestion for the service's owner: skip the reset when the track being resumed is the current one.
+
+**Leak check of all our Storyboard code:**
+
+| Part | Checked | Result |
+|---|---|---|
+| Storyboard page | 12 subscriptions (load, saves, suggest, update scenes and its quote, regenerate and its quote, undo, poll, video quote), still-check timer | Each kept in a field and closed on destroy (`closeRegenerate`, `closeUpdateScenes`, `cancelSuggest`, `stopPolling`) |
+| `app-audio-card` | Engine changes subscription, the track in the engine, a waiting seek | Unsubscribed, then `stopIfCurrent` on destroy (in that order, so no redraw after); a new choice stops the old track and drops the waiting seek |
+| `app-audio-waveform` | File reading subscription, outputs | Closed on a new link and on destroy, so `durationFound` can't fire after; `seek` / `togglePlay` only fire from the user's own clicks and keys |
+| `AudioPeaksService` | Memory and downloads | **Fixed:** kept Clips' full 100 000 peaks per file (about 800 KB, up to 20 files); now 1 024 per file (a few KB). **Fixed:** a download nobody waits for (page left) was not stopped; now aborted (`AbortController`), nothing kept, the next visit reads again. Decoder closed after each file |
+| `app-image-viewer` | Slideshow timer | Cleared on stop and destroy |
+| `appDragTilt` | Drag subscriptions, document listener, animation frame | Removed on drag end and destroy |
+| `appAutoGrow` | Form value subscription | Unsubscribed on destroy |
+
+Tests: 2 new (fill stays on pause and play; download cancelled when nobody waits); 439 of 439; ngc clean. Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2106,3 +2124,4 @@ The user kept the current code but wanted the earlier box style instead of the w
 - **Done:** waveform research and the common `app-audio-waveform` component (section 57); 437 of 437. Uncommitted.
 - **Done:** the waveform now uses the Clips track's drawing (`wavePaths`, `flatWavePaths`) and pink (section 57.4); 442 of 442. Uncommitted.
 - **Done:** waveform back to the box style with the real levels (section 57.5); 437 of 437. Uncommitted.
+- **Done:** leak check of all Storyboard code, peaks memory and download cancelling fixed, fill no longer flashes on pause and play (section 57.6); 439 of 439. Uncommitted.
