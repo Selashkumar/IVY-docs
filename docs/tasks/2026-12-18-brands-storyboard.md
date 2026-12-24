@@ -2079,6 +2079,7 @@ The user asked for one input on the waveform to choose its look: nothing given, 
 6. **Tests:** 3 new (wave by default at its own width, flat line when unreadable, switching the input both ways); box tests now set `boxes`. 451 of 451; ngc clean. Uncommitted.
 7. **Fix after the user's check ("without the input the wave is not working"):** when the file can't be read (e.g. the storage blocks the download from localhost), the boxes showed their pattern but the wave showed only a flat line, so it looked broken. The wave now shows the same pattern, drawn as a wave, until the real levels are read. Test changed to match; 451 of 451; ngc clean.
 8. **Colour input `color`** (the user: "we used pink and green only two, we can input that also"): left out, **green** (`$sparkle-500` played, `$sparkle-800` hover, as now); `color="pink"`, the Clips track's **pink** (`$pink-300` played, the same pink at 45 % for the hover preview, as there is no darker pink token; pink focus ring). Works with both looks. The cards keep green. 1 new test; 452 of 452; ngc clean. Uncommitted.
+9. **No music, a single line** (the user: "if music not in then single line"): no link (nothing chosen) shows a flat line, the wave as Clips' `flatWavePaths` and the boxes all at their smallest. A link not read yet (or that can't be read) shows the pattern; once read, the file's own levels. 1 new test; 453 of 453; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
