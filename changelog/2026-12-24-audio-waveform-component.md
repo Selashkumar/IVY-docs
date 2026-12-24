@@ -3,4 +3,4 @@ title: Audio waveform component
 tags: [feature]
 ---
 
-- New common audio waveform in the Clips editor's track look: the track's real shape, the played part filling as it plays, hover preview with the time, click or drag to seek, and keyboard control. Used by the Storyboard's Music card. Task page section 57.
+- New common audio waveform as small boxes with the track's real levels, the played part filling as it plays, hover preview with the time, click or drag to seek, and keyboard control. Used by the Storyboard's Music card. Task page section 57.

@@ -2025,6 +2025,16 @@ The user pointed to the Clips editor's audio track, which already draws this kin
 4. Our 96-bar drawing and pattern removed. Clips' files not changed.
 5. Tests: 442 of 442 (with Clips' own `waveform-peaks` tests); ngc clean. Uncommitted.
 
+### 57.5 Back to the box style (user, 24 Dec)
+
+The user kept the current code but wanted the earlier box style instead of the wavy shape.
+
+1. The waveform is 96 small boxes again (2 wide, 2 apart, rounded, in a 384 × 24 drawing), as the card had before; drawn once and shown three times with `<use>` (rest, hover preview, played), each clipped.
+2. Box heights are the file's real levels: Clips' `extractPeaks` buckets reduced to one level per box (`boxLevels`, loudest box full height). Until read, or when the file can't be read: the card's earlier box pattern.
+3. Colours as before: boxes $slate-400, played $sparkle-500, hover preview $sparkle-800.
+4. The width measuring and `wavePaths` / `flatWavePaths` drawing are removed; reading the file, playing in the card, seek, hover time and the keyboard slider are unchanged.
+5. Tests: 437 of 437; ngc clean. Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2095,3 +2105,4 @@ The user pointed to the Clips editor's audio track, which already draws this kin
 - **Done:** Music plays in the card instead of the bottom player (section 56); ivy-app on our own branch; 422 of 422. Uncommitted.
 - **Done:** waveform research and the common `app-audio-waveform` component (section 57); 437 of 437. Uncommitted.
 - **Done:** the waveform now uses the Clips track's drawing (`wavePaths`, `flatWavePaths`) and pink (section 57.4); 442 of 442. Uncommitted.
+- **Done:** waveform back to the box style with the real levels (section 57.5); 437 of 437. Uncommitted.

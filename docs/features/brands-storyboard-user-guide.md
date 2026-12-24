@@ -48,8 +48,8 @@ The address is `/brands/storyboard/<campaign>/<concept>`.
 
 ### Voiceover and Music
 
-- **Music** shows the concept's jingle with its real waveform (the same look as the Clips editor's audio track). Press play to hear it right in the card:
-  - the waveform fills in pink as it plays, and the time shows how far it has played ("0:12 / 0:30"); a second press pauses it;
+- **Music** shows the concept's jingle with its waveform as small boxes, their heights from the jingle itself. Press play to hear it right in the card:
+  - the boxes fill in green as it plays, and the time shows how far it has played ("0:12 / 0:30"); a second press pauses it;
   - click anywhere on the waveform, or drag along it, to jump to that point (it starts playing if it wasn't). Hovering shows the time at that point;
   - with the keyboard: Tab to the waveform, then the arrow keys move 5 seconds, Home and End go to the start and end, Space plays or pauses;
   - starting other audio in the app, or leaving the page, stops it.
