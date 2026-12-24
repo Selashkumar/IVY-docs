@@ -2089,6 +2089,10 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - **Play button:** the Listen chip's button as it is (app-play-chip / music detail `.sd-chip-play`): 34 px, its own green play, pink pause and turning ring icons, copied exactly.
     - 453 of 453; ngc clean. Uncommitted.
 14. **Change active for testing** (the user: "enable the change for test"): the Change pill can be clicked (hover, press) and sends a new output `changeRequested`; it is off only while the card is switched off. The page does not listen to it yet, so nothing opens: the voice and music pickers are on hold (Vigneshwaran). When the picker is ready, the page handles `(changeRequested)` to open it. 1 new test; 454 of 454; ngc clean. Uncommitted.
+15. **More detailed wave, sparkle pill Change** (the user: "wave form as much more detailed", "Change like a sparkle pill, check existing code"):
+    - **Detail:** the file is now kept as 4096 level points (was 1024; 32 KB per file, 20 files at most); the wave is drawn with one point per *screen* pixel (CSS width × `devicePixelRatio`, so 2–3× more points on high-resolution screens, capped by Clips' 8000); the card's wave is 34px tall (the play button's height beside it) instead of 24px. The waveform is still 24px by default for other pages (`:host` height, the page can set another).
+    - **Change:** the header's sparkle credit pill (`iconheader .credit-balance-chip`), same values: 1px `$sparkle-500` border, `$sparkle-500` text, 20px radius, 4px 12px, `$font-sm-md` bold, hover `rgba($sparkle-500, 0.08)`. Off (0.35) while the card is off.
+    - 454 of 454; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
