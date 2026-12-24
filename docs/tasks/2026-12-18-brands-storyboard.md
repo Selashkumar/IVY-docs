@@ -2078,6 +2078,7 @@ The user asked for one input on the waveform to choose its look: nothing given, 
 5. **Leaks:** the ResizeObserver is disconnected on destroy; the levels subscription is closed on destroy and when the link changes.
 6. **Tests:** 3 new (wave by default at its own width, flat line when unreadable, switching the input both ways); box tests now set `boxes`. 451 of 451; ngc clean. Uncommitted.
 7. **Fix after the user's check ("without the input the wave is not working"):** when the file can't be read (e.g. the storage blocks the download from localhost), the boxes showed their pattern but the wave showed only a flat line, so it looked broken. The wave now shows the same pattern, drawn as a wave, until the real levels are read. Test changed to match; 451 of 451; ngc clean.
+8. **Colour input `color`** (the user: "we used pink and green only two, we can input that also"): left out, **green** (`$sparkle-500` played, `$sparkle-800` hover, as now); `color="pink"`, the Clips track's **pink** (`$pink-300` played, the same pink at 45 % for the hover preview, as there is no darker pink token; pink focus ring). Works with both looks. The cards keep green. 1 new test; 452 of 452; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
