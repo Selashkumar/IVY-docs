@@ -2157,6 +2157,7 @@ The user: after fetching, opening an already generated concept's Storyboard show
     - `01mahbqrq0y1…` (version 26, 8 scenes): scenes 1–4 have their images again (from versions 16, 1, 5, 15; scene 3's last redraw failed, its last good image stays); scenes 5–8 have none: no still was ever drawn for them under their current scene ids (scenes added or rewritten after the stills). Before the fix: scene 1 only.
     - `01mahbgbwbfk…` (version 7, 5 scenes): all 5 have images.
     - `01mahbqrq7vx…` (slot 2, first generation only): scene 1 only, as designed.
+11. **Rechecked after the user's report "still only one image" (24 Dec evening):** every layer is right. The app uses `http://localhost:4000`; the local API (nodemon) restarted with the restored code at 18:07; `getStoryboard` returns each scene's still under the same `scene_id` the page's scenes carry (concept `01mahbqrq0y1…`: scenes 1–4, `01mahbgbwbfk…`: all 5); every image link loads (200); the page's `fromApi` and `imageSrc` map them unchanged. No concept was generated or changed today. So a concept showing only scene 1 is one whose other scenes were **never drawn**: the first generation draws scene 1 only (Pradeepraj's flow), and the page draws the rest **one scene at a time** (Generate on each scene, paid). **"Generate all missing stills" together** (written task 10.1, gap list 15) is not built: open question to Vernon (needed, or one at a time is fine). (Port 3000 is the docs site, not the API.)
 
 ## End-of-day summary
 
