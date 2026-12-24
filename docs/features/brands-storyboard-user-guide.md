@@ -53,7 +53,11 @@ The address is `/brands/storyboard/<campaign>/<concept>`.
   - click anywhere on the waveform, or drag along it, to jump to that point (it starts playing if it wasn't). Hovering shows the time at that point;
   - with the keyboard: Tab to the waveform, then the arrow keys move 5 seconds, Home and End go to the start and end, Space plays or pauses;
   - starting other audio in the app, or leaving the page, stops it.
-- **Voiceover** shows "No voice chosen yet." Choosing a voice or other music is not available yet, so **Change** is off.
+- **On / off switches:** each card has a switch at the top.
+  - **Music:** turning it off means the video has no music; it is saved at once (Saving shows on the switch). Turning it back on brings the music back.
+  - **Voiceover:** the switch works on the page but is not saved yet; it is on again after a reload.
+  - A card that is off is dimmed, and **Make your video** shows **Off** for it.
+- **Voiceover** shows "No voice chosen yet.", and its play button is off until a voice can be chosen. Choosing a voice or other music is not available yet, so **Change** is off.
 
 ### Scenes
 

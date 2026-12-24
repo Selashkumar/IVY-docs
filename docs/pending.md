@@ -56,6 +56,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 11 | Field labels: transparent (now) or the Music page's grey label band | ⬜ | The user's decision |
 | 12 | Brands imports `requestHash` from the Creators credit guard (`creators/creditGuard`); move it to a shared util if Creators changes it | ⏸ Later | Found in the reuse check (section 48) |
 | 13 | Two confirmations of the same paid action sent at the same time can both be charged (found in the 23 Dec review, not re-checked 24 Dec) | ⬜ | Me |
+| 14 | Voiceover on/off saved on the concept (a new field, like `music.included`; Pradeepraj's concept rules) and real voiceover play: today the switch works on the page only and play is off (section 58) | ⏸ With the voice picker | Me, Pradeepraj |
 
 ## 2. Flicks console
 

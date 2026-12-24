@@ -2053,6 +2053,18 @@ The user kept the current code but wanted the earlier box style instead of the w
 
 Tests: 2 new (fill stays on pause and play; download cancelled when nobody waits); 439 of 439; ngc clean. Uncommitted.
 
+## 58. Voiceover and Music switches work (24 Dec)
+
+The user asked why the on/off switches were off and voiceover did not work. Why: the switches were placeholders; the concept saves music on/off (`music.included`) but has no voiceover field; there is no voiceover audio (no voice chosen: the picker is on hold, and Brands has no text-to-speech). The user's decisions: voiceover **play stays off** until a real voice exists; the voiceover **switch works on the page only** (not saved).
+
+1. **`app-audio-card`:** new input `on` (the switch), `switchBusy` (off-limits while saving), output `switched` (true / false). The switch stays as the page says until the page passes the new value back, so a failed save never leaves it flipped. Off: the choice and player are dimmed (0.35, the global disabled look), play is off, playing audio stops. Pointer cursor and keyboard focus ring on the switch.
+2. **Music switch:** saved on the concept (`music.included`) with the existing concept save, as a new version; shown at once, one save at a time, goes back with "We could not save the music change. Please try again." on failure. The API clears the music direction when music is off, so the page keeps the earlier direction and sends it back when music is turned on again (within the visit).
+3. **Voiceover switch:** on the page only; resets to on after a reload. Play stays off (nothing chosen).
+4. **Make your video:** a switched-off voiceover or music shows **Off**.
+5. **Leaks:** the music save uses the page's save subscription (closed on destroy); `switched` only fires from the user's click.
+6. **Tests:** 11 new (card switch, off state, busy; page music save, direction kept, failure, voiceover on the page; Make your video "Off"; music on from the concept). 448 of 448; ngc clean. Uncommitted.
+7. **Later:** save the voiceover switch on the concept (a new field in Pradeepraj's concept rules) and real voiceover play, both with the voice picker.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2125,3 +2137,4 @@ Tests: 2 new (fill stays on pause and play; download cancelled when nobody waits
 - **Done:** the waveform now uses the Clips track's drawing (`wavePaths`, `flatWavePaths`) and pink (section 57.4); 442 of 442. Uncommitted.
 - **Done:** waveform back to the box style with the real levels (section 57.5); 437 of 437. Uncommitted.
 - **Done:** leak check of all Storyboard code, peaks memory and download cancelling fixed, fill no longer flashes on pause and play (section 57.6); 439 of 439. Uncommitted.
+- **Done:** Voiceover and Music switches work: music saved on the concept, voiceover on the page only, voiceover play off (section 58); 448 of 448. Uncommitted.
