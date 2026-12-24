@@ -4,6 +4,10 @@ title: Brands – Task 04 Storyboard, review summary (updated 23 Dec)
 
 # Brands – Task 04 Storyboard: review summary
 
+:::note[Out of date]
+This page shows the state on 23 Dec, before the backend hook-up and the component moves. The current branch, route, files, API calls and tests are in the [developer guide](../features/brands-storyboard-developer-guide.md); what the page does is in the [user guide](../features/brands-storyboard-user-guide.md).
+:::
+
 For the UI review. Everything built for the Storyboard page, in one place: what the page does, every new and edited file, the services and packages used, tests, and what is still open. Details and decisions per step are on the task page: [Brands – Task 04 Storyboard](./2026-12-18-brands-storyboard.md) (section 32 for Matt's new screens).
 
 **Branch:** ivy-app `feature/brands-storyboard`, from `brands/brands-campaign` (base `683524d28`). Local only, not pushed.

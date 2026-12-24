@@ -1924,3 +1924,4 @@ Two Features pages for everything built on this task:
 - **Done:** final swap checked (section 52). Step 2 has no old Storyboard parts and links to this page; the campaign list reaches it through Step 2; none of our components are unused. No code change needed.
 - **Open:** Pradeepraj, about the three unused methods in `BrandConceptsService`; UI review and corrections continue; screenshots and demo to Vernon.
 - **Done:** user guide and developer guide added under Features (section 53).
+- **Done:** full check of every Brands item on Pending against the code. 8 items closed or brought up to date; 7 team follow-ups from the task page added (Pending 1.2, items 7–13). The 3 failing backend media tests also fail before the Storyboard commits. The 23 Dec review summary page is marked out of date.
