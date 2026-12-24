@@ -2103,6 +2103,11 @@ The user asked for one input on the waveform to choose its look: nothing given, 
     - `AudioPeaksService` keeps each slice's **loudness (RMS)**, `extractLevels`, 4096 slices per file: it rises on each beat and drops between beats.
     - `spikePath` draws one point per screen pixel, scaled to the file's loudest point with a **contrast curve** (level^1.8, from 4 % to 96 % of the height), so hits stand tall and gaps drop low. Same mirrored shape and colours; boxes use the same levels.
     - 2 new tests (RMS per slice; spike heights). 456 of 456; ngc clean. Uncommitted.
+19. **Small spikes differ from each other** (the user: "minute spikes need to be different"). Measured on the user's real test song (188 s, 1400 points): with any whole-song scaling (peak or RMS, 4096 or 16384 slices, curve 1 or 1.8) neighbouring spikes differ by only about 6 % of the height on average, so the small spikes look alike. Now:
+    - **Finer slices:** 16384 per file (about 11 ms each for a 3 minute song; 64 KB per channel, 20 files at most).
+    - **Local detail boost:** height = the local average level (±12 points, ^1.5, keeps the loud and quiet sections) + the point's difference from that average × 3. Neighbouring spikes now differ by about 17 % on average (about 3×); the sections keep the same rise and fall (tenths of the song: 0.28 0.23 0.25 0.29 0.20 0.35 0.31 0.32 0.32 0.12 against 0.18 0.14 0.18 0.21 0.12 0.30 0.23 0.26 0.26 0.04 before).
+    - Settings in `audio-waveform.component.ts`: `DETAIL_BOOST` (3), `LOCAL_RADIUS` (12), `SHAPE_CURVE` (1.5).
+    - Test changed (a point a little above its neighbours stands well above them). 456 of 456; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
