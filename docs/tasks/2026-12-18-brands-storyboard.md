@@ -1916,6 +1916,9 @@ Campaign list (Santhosh) ──► Brief, Step 1 (Alwin) ──► Creative conc
 3. Two confirmations sent at the same moment can both be charged: does the wallet's reserve stop that, or should the Storyboard?
 
 **Vigneshwaran (voice and music pickers)**
+
+**Answer (24 Dec):** the pickers take some time; the other points do not need to be considered now. Picker integration is on hold until he says they are ready.
+
 1. When the pickers are ready, and their inputs and outputs.
 2. Where the chosen voice and music are saved (concept fields?), including "no voiceover" and "no music".
 3. Whether the picker plays previews itself, or the audio card does.
@@ -1994,3 +1997,4 @@ Campaign list (Santhosh) ──► Brief, Step 1 (Alwin) ──► Creative conc
 - **Done:** user guide and developer guide added under Features (section 53).
 - **Done:** full check of every Brands item on Pending against the code. 8 items closed or brought up to date; 7 team follow-ups from the task page added (Pending 1.2, items 7–13). The 3 failing backend media tests also fail before the Storyboard commits. The 23 Dec review summary page is marked out of date.
 - **Done:** list of who to talk to, the flow between pages and what to ask each person (section 54).
+- **Answer:** Vigneshwaran: pickers take some time, the rest not needed now. Pending 1.1 items 5 and 6 on hold.

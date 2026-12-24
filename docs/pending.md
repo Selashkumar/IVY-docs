@@ -25,8 +25,8 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 2 | Still preview pop-up | 05 | ✅ 22 Dec (section 29); since 23 Dec also the player's frame | Me |
 | 3 | Add and delete scene | 01 | ✅ 22 Dec (section 30) | Me |
 | 4 | Drag and keyboard reorder, saved | 06, 07 | ✅ 22 Dec (section 30); since 23 Dec stills also follow their scenes after a reload (scene ids) | Me |
-| 5 | Voice picker | 08 | ⬜ 🔗 | Voice data: Vigneshwaran |
-| 6 | Music picker (catalogue, upload) | 09 | ⬜ 🔗 | Vigneshwaran |
+| 5 | Voice picker | 08 | ⏸ On hold (24 Dec): Vigneshwaran says the pickers take some time; not needed now | Vigneshwaran |
+| 6 | Music picker (catalogue, upload) | 09 | ⏸ On hold (24 Dec): as item 5 | Vigneshwaran |
 | 7 | Credit estimate, cost before paid actions (regenerate, Make your video and Edit your storyboard? show static design numbers until then: balance 24,940, still 10, video 400) | 01, 10–12, 19, 20 | ✅ 23 Dec: real estimates and balance from the org credit wallet (sections 44, 51). Open: Update scenes uses the `concept_regenerate` price until it has its own | Hemanth (own Update scenes price) |
 | 8 | Approved storyboard version and hand-off to Flicks / Edit Suite | – | ⬜ 🔗 | Pradeepraj / team |
 | 9 | Next step by workflow (`brands/new-campaign`) | – | ✅ 23 Dec: Santhosh's workflow is merged; the step bar and Make video use `BrandStepBarService` (`nextRoute`, `goNext`); Make video is off while there is no next page. Where it should finally go: item 14 | Me, Santhosh |
