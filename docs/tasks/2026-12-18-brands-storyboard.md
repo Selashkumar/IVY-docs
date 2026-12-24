@@ -835,7 +835,7 @@ Checked every part of the Storyboard against what the app already has, with Vern
 
 ## 17. Local test data (21 Dec)
 
-Script `GitHub/test/brands-storyboard-seed.js` (`show` / `add` / `remove`). Local database only (refuses any other host), my local user, ids start with `01seedsb`, names start with `[TEST] Storyboard`. No provider calls: stills are drawn pictures stored inline, the jingle is a generated tone in the API's local media folder, played through the normal signed link.
+Script `GitHub/test/brands-storyboard-seed.js` (`show` / `add` / `remove`). Local database only (refuses any other host), my local user, ids start with `01seedsb`, names start with `[TEST] Storyboard`. No provider calls: stills are drawn pictures stored inline, the jingle is a generated beat track (changing loudness, section 59 item 10) in the API's local media folder, played through the normal signed link.
 
 | Campaign | Selected concept | Stills | Jingle | Checks |
 |---|---|---|---|---|
@@ -2080,6 +2080,7 @@ The user asked for one input on the waveform to choose its look: nothing given, 
 7. **Fix after the user's check ("without the input the wave is not working"):** when the file can't be read (e.g. the storage blocks the download from localhost), the boxes showed their pattern but the wave showed only a flat line, so it looked broken. The wave now shows the same pattern, drawn as a wave, until the real levels are read. Test changed to match; 451 of 451; ngc clean.
 8. **Colour input `color`** (the user: "we used pink and green only two, we can input that also"): left out, **green** (`$sparkle-500` played, `$sparkle-800` hover, as now); `color="pink"`, the Clips track's **pink** (`$pink-300` played, the same pink at 45 % for the hover preview, as there is no darker pink token; pink focus ring). Works with both looks. The cards keep green. 1 new test; 452 of 452; ngc clean. Uncommitted.
 9. **No music, a single line** (the user: "if music not in then single line"): no link (nothing chosen) shows a flat line, the wave as Clips' `flatWavePaths` and the boxes all at their smallest. A link not read yet (or that can't be read) shows the pattern; once read, the file's own levels. 1 new test; 453 of 453; ngc clean. Uncommitted.
+10. **Test music with a beat, card in pink** (the user: the test jingle could not show whether the waveform works): the seed script's jingle was 6 notes repeated at one loudness, so every part of the waveform looked alike. `GitHub/test/brands-storyboard-seed.js` now makes a beat track from maths (120 BPM kick, snare, hats, bass; no download, no song): quiet intro, build, loud drop, very quiet break, loud again, fade out. Peak per second: 0.17 0.17 0.23 0.31 0.40 0.95 0.88 0.88 0.68 0.18 0.83 0.94 0.86 0.70 0.26 (no clipping). Test data added again (new campaign ids; `node brands-storyboard-seed.js show` lists the links). The card now passes `color="pink"`; the user had already taken `boxes` off the card, so it shows the wave. 155 of 155 card, waveform and Storyboard tests; ngc clean. Uncommitted.
 
 ## End-of-day summary
 
