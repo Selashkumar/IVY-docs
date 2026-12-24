@@ -1981,6 +1981,40 @@ The user's request: the audio card plays its track inside the card, not in the b
 5. **Tests:** card tests rewritten (plays in the card and never in the bar, pause on a second press, pause label and filled bars, new choice stops the old track, destroy cleans up, nothing to play does nothing); two page tests moved to the card. ngc clean; 422 of 422 (Brands, our five components, shared scenes, time format). A run over the whole `newcomponents/` folder also shows 11 "should create" failures in other teams' components (Clips, tables, tabs, menus, step bar); not ours.
 6. **Uncommitted**, waiting for the user's browser check.
 
+## 57. Audio waveform component: research and build (24 Dec)
+
+The user's request: research how websites draw and play waveforms (frame changes while playing, pause, play again), then build a component.
+
+### 57.1 Research
+
+| Source | What it shows |
+|---|---|
+| wavesurfer.js v7 options and styling docs ([types](https://wavesurfer.xyz/docs/types/wavesurfer.WaveSurferOptions), [styling](https://wavesurfer.xyz/docs/styling/), [hover plugin](https://wavesurfer.xyz/docs/plugins/hover/)) | Bar mode (bar width, gap, round caps); a separate **progress colour** for the played part; a **cursor** line; **click to seek** on by default, **drag to seek** as an option; a **hover** line with the time under the pointer |
+| Waveform player write-ups and components ([mieweb/ui PR](https://github.com/mieweb/ui/pull/56), [21st.dev audio waveform](https://21st.dev/@infiniterraetincelle/components/audio-waveform), [Mantine Audio](https://www.producthunt.com/p/mantine-ui-extensions-hub/mantine-audio-v1-0-a-mantine-native-audio-player-with-waveform-spectrum-and-a-headless-hook), [mobile scrubbing UX](https://screensdesign.com/articles/mobile-audio-seeking-scrubbing-ux/)) | Hover shows a line and the hovered time; drag scrubs; the waveform is a keyboard slider (Space plays / pauses, arrows seek); start paused (browsers block autoplay) |
+| WAI-ARIA [media seek slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek/), [Deezer's accessible player](https://newsroom-deezer.com/?p=8752) | `role="slider"` with `aria-valuetext` in words ("0:10 of 0:20"), arrow / Home / End keys, decorative SVG hidden from screen readers, not focusable when there is no length |
+
+States every player above covers: **idle** (all bars grey), **loading** (spinner on the play button), **playing** (played part fills, playhead moves, time counts), **paused** (fill and time stay where they are), **ended** (back to the start), **hover** (preview of the jump), **dragging** (fill follows the pointer, one seek on release).
+
+### 57.2 Existing code checked first
+
+1. `wavesurfer.js` 7 is installed (PopIt's `app-waveform-region`), but it plays through its own media element: a second audio engine next to `TrackPlaybackService`, so not used here.
+2. Clips' `waveform-peaks.ts` `extractPeaks()` (peaks per bucket from decoded audio) and its decode routine (fetch with no cookies, Cloud Storage only): **reused** for the bars.
+3. `TrackPlaybackService.seekToFraction()` seeks the loaded track: used for seeking.
+
+### 57.3 What was built
+
+1. **`AudioPeaksService`** (`newcomponents/audio-waveform/audio-peaks.service.ts`): fetches only https Cloud Storage links or our own API (signed jingle stream), decodes once, reduces to 96 bar heights with `extractPeaks` (louder channel, loudest bar = 1) and the length; cached per link (20 kept; failures not kept).
+2. **`app-audio-waveform`** (`newcomponents/audio-waveform/`): plain inputs in, events out, no audio of its own.
+   - Bars: the file's real bars once read; the old plain pattern until then or if the file can't be read.
+   - Played part: the same bars in sparkle, clipped to the progress, so the fill moves smoothly inside a bar; a thin playhead line.
+   - Hover: a darker-sparkle preview from the played end to the pointer, and the time above the pointer.
+   - Click to seek; drag (pointer capture, works on touch) fills along with the pointer and seeks once on release.
+   - Keyboard slider: arrows ±5 s (±5 % while the length is unknown), Page Up / Down ±10 %, Home / End, Space / Enter play or pause; `aria-valuetext` "0:10 of 0:20"; disabled: dimmed, `tabindex -1`, `aria-disabled`.
+   - One SVG path per layer (not 96 elements); OnPush; reading cancelled on a new link and on destroy.
+3. **`app-audio-card`** uses it: loading ring on the play button (the Listen chip's ring), time "0:12 / 0:30" once started, the file's length when the choice has none; a seek before the track is loaded starts it and jumps once the engine knows the length.
+4. **Tests:** 15 new (waveform 9, peaks 3, card 3 more); 437 of 437 with Brands, our components, shared scenes and time format; ngc clean.
+5. **Uncommitted** on `feature/brands-storyboard-step2-swap`, with section 56, for the user's browser check. The browser must be allowed to read the file (Cloud Storage CORS, as the Clips editor already needs); if not, the plain pattern stays and playing still works.
+
 ## End-of-day summary
 
 **18 Dec**
@@ -2049,3 +2083,4 @@ The user's request: the audio card plays its track inside the card, not in the b
 - **Answer:** Vigneshwaran: pickers take some time, the rest not needed now. Pending 1.1 items 5 and 6 on hold.
 - **Done:** gap list against the written task (section 55).
 - **Done:** Music plays in the card instead of the bottom player (section 56); ivy-app on our own branch; 422 of 422. Uncommitted.
+- **Done:** waveform research and the common `app-audio-waveform` component (section 57); 437 of 437. Uncommitted.
