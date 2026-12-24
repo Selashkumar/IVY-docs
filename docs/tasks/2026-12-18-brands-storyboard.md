@@ -2135,6 +2135,16 @@ The user: after fetching, opening an already generated concept's Storyboard show
 
 **Fix (not done; needs the user's go-ahead and Hemanth):** a branch from the current `brands/brands-campaign` that puts the dropped changes back on top of what is there now (ours, plus Santhosh's and Pradeepraj's), tests run, then a PR into `brands/brands-campaign`. Hemanth to confirm his merge kept only his side by mistake, and that nothing of his is lost by putting these back.
 
+### 60.1 Restore branch (24 Dec, the user: "yes do it")
+
+1. **Branch:** `fix/brands-storyboard-restore-merge` in ivy-api, from `origin/brands/brands-campaign` at `7b5c1baee`, `--no-track`. Nothing committed or pushed; the shared branch untouched.
+2. **How:** for each of the 16 files a three-way merge (`git merge-file`): base `286807f69` (where the two sides split), today's file, and the version the merge dropped (`53cb39934`). Done on the stored files, not the checked-out ones: the checked-out copies have Windows line endings, which made every line look changed (a whole-file conflict) the first time.
+3. **Conflicts:** 16 in 4 files (controller 2, `brandCampaignService.js` 1, `conceptCredits.js` 4, `mediaService.js` 9). Checked before choosing: the only lines today's branch has that the dropped version lacks are the old lines our 23 Dec commits replaced; everything else on today's branch (Pradeepraj's wallet and opening image work, Santhosh's campaign list) is already in the dropped version. So the dropped version was kept in every conflict.
+4. **Result:** all 16 files are now the same as on 23 Dec (nobody changed them since, other than the merge). Syntax checked.
+5. **Tests** (`npx jest __tests__/unit/brand`): 631 passed, 3 failed, 12 skipped, the same as before the merge. The 3 failures are the known older ones (Pending item 8). Without the restore: 573 passed (our 58 tests missing).
+6. **Local database:** the 3 migrations were already run on 23 Dec (`undone_at` column and the scene updates table are there); no database step needed locally. Dev / stage need them run when this is deployed.
+7. **Next:** the user's browser check (concept `01mahbqrq0y1…` should show every scene's still again), commit, push, PR into `brands/brands-campaign`; Hemanth to confirm.
+
 ## End-of-day summary
 
 **18 Dec**
