@@ -2070,13 +2070,14 @@ The user asked why the on/off switches were off and voiceover did not work. Why:
 The user asked for one input on the waveform to choose its look: nothing given, the normal wave; the input given, boxes.
 
 1. **`app-audio-waveform` input `boxes`** (on/off, can be written as just `boxes`):
-   - **Left out (default):** the normal wave, the Clips editor's track shape (Clips' `wavePaths` / `flatWavePaths`, not edited). It is drawn at the element's own pixel width, one point per pixel, and redrawn when the width changes (a ResizeObserver outside Angular's change checks). Until the file is read it shows the flat centre line.
+   - **Left out (default):** the normal wave, the Clips editor's track shape (Clips' `wavePaths` / `flatWavePaths`, not edited). It is drawn at the element's own pixel width, one point per pixel, and redrawn when the width changes (a ResizeObserver outside Angular's change checks). Until the file is read it shows the box pattern drawn as a wave (fix in item 7).
    - **`boxes`:** the 96 small boxes as before (the box pattern until read).
 2. **Same colours for both looks:** `$slate-400` not played, `$sparkle-800` hover, `$sparkle-500` played; playhead, hover time, click / drag seek and the keyboard slider are the same.
 3. **No second download:** the file's levels are kept once read, so changing the input only redraws.
 4. **Music / Voiceover cards** pass `boxes`, so they keep the box look the user chose.
 5. **Leaks:** the ResizeObserver is disconnected on destroy; the levels subscription is closed on destroy and when the link changes.
 6. **Tests:** 3 new (wave by default at its own width, flat line when unreadable, switching the input both ways); box tests now set `boxes`. 451 of 451; ngc clean. Uncommitted.
+7. **Fix after the user's check ("without the input the wave is not working"):** when the file can't be read (e.g. the storage blocks the download from localhost), the boxes showed their pattern but the wave showed only a flat line, so it looked broken. The wave now shows the same pattern, drawn as a wave, until the real levels are read. Test changed to match; 451 of 451; ngc clean.
 
 ## End-of-day summary
 
