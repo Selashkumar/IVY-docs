@@ -2416,3 +2416,5 @@ From the section 63 list, asked for by the user:
    - Bootstrap here is 4 (no gap classes), so the icons use `mr-1` and `d-flex` / `d-inline-flex`; no new styles.
    - Comments and test names updated to the plain words.
 4. Checks: ngc clean; duration dropdown, edit row, audio card, Storyboard and scenes specs 207 of 207 (new tests: arrow is an inline icon in the text colour, labels on screen, Saved and Suggest another have icons). Uncommitted.
+
+**73.1 Item 5 undone (28 Dec).** The user wants "✓ Saved" and "✦ Suggest another" / "✦ Suggesting…" kept exactly as text. The icons are removed and the typed characters are back, along with the comments and tests. Items 3 (arrow) and 4 (labels) stay. Checks: ngc clean; specs 188 of 188.
