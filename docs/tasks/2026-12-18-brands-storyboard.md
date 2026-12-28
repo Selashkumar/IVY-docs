@@ -2159,6 +2159,15 @@ The user: after fetching, opening an already generated concept's Storyboard show
     - `01mahbqrq7vx…` (slot 2, first generation only): scene 1 only, as designed.
 11. **Rechecked after the user's report "still only one image" (24 Dec evening):** every layer is right. The app uses `http://localhost:4000`; the local API (nodemon) restarted with the restored code at 18:07; `getStoryboard` returns each scene's still under the same `scene_id` the page's scenes carry (concept `01mahbqrq0y1…`: scenes 1–4, `01mahbgbwbfk…`: all 5); every image link loads (200); the page's `fromApi` and `imageSrc` map them unchanged. No concept was generated or changed today. So a concept showing only scene 1 is one whose other scenes were **never drawn**: the first generation draws scene 1 only (Pradeepraj's flow), and the page draws the rest **one scene at a time** (Generate on each scene, paid). **"Generate all missing stills" together** (written task 10.1, gap list 15) is not built: open question to Vernon (needed, or one at a time is fine). (Port 3000 is the docs site, not the API.)
 
+## 61. New on the shared branches (checked 28 Dec)
+
+- **ivy-app `brands/brands-campaign`** (not yet in `feature/brands-storyboard-step2-swap`):
+  - `534a9150d` Pradeepraj, 24 Dec: up-to credit quote pop-up, translucent pop-up backdrop, **Generate all stills on the Storyboard**. Changes our Storyboard files: `brand-storyboard.component.ts` (+141), `.html`, `.model.ts`, `.view.ts` (+68) and their specs (379 lines in 6 files). This is the "Generate all missing stills" of written task 10.1 / gap list 15 (section 60.1 item 11).
+  - `4c687f204` Pradeepraj, 24 Dec: Create step, **Make your video** and **Your video is ready** pages (UI only): the destination the Storyboard's Make your video was waiting for.
+  - Santhosh, 22–24 Dec: campaign steps layout and heading corrections, "new changes".
+- **ivy-api `brands/brands-campaign`** (local is 2 behind): `4e6981c57` Pradeepraj, **draw every scene's picture at generation**, quote the most it can cost (reserve max, charge actual): `mediaService.js`, `conceptCredits.js`, `conceptRules.js` and tests. New concepts get a still for every scene, so the "only scene 1" case ends for new generations.
+- **Ours still uncommitted:** the audio card and waveform polish (section 59 items 5–21).
+
 ## End-of-day summary
 
 **18 Dec**
