@@ -2230,6 +2230,17 @@ Done in our Storyboard files only, following Shanmugam's setup guide; his picker
 7. Checks: ngc clean; Brands and our components' specs 471 of 472 (new tests for the load, `toMusicChoice`, `toVoiceChoice`, `voiceoverScript`, the Make your video row and the page's picker wiring). The one failure is Pradeepraj's quote test (section 64 item 3).
 8. Local database: the 4 picker migrations run. Not tested in the browser yet; "Use this voice" makes a paid ElevenLabs call, so it is only tested by the user's choice.
 
+## 66. Music wave after a change, the wave by length, test voices (28 Dec)
+
+What the user saw: after changing the music the wave did not update, a loud song drew as a solid block, and voice did not work.
+
+1. **Why the wave seemed not to update:** the picked catalogue track ("Modern Boudi", 4:17) is a **100 MB FLAC**. The wave is drawn only after the whole file is downloaded (the bucket allows the browser fetch: CORS checked for localhost:3200), and until then the made-up pattern showed, so it looked unchanged. Shanmugam's picker waveform also downloads the whole file.
+2. **Loading look (user's choice):** while the file is read, a flat line pulses (0.35 to full, 1.2 s; still at 0.35 with reduced motion). The made-up pattern now only shows when the file can't be read. `loading` and `.is-loading` on `app-audio-waveform`.
+3. **Wave by length (user's choice):** a full song (`LONG_AUDIO_SECONDS` = 60 s or longer) draws its loudness, how loud each stretch sounds on average (root mean square over `LOUDNESS_BUCKETS` = 1024 stretches, about 0.2 s each for a 3-minute song), so intros, verses, choruses and breaks show. Shorter audio (jingles, voiceovers) keeps the Clips peak drawing. Same `wavePaths` drawing and colours. `extractLoudness` in `audio-peaks.service.ts`, `waveFor` in the component; the Clips file is untouched.
+4. **Voice did not work:** the local database had no voices (`brand_voices` empty; they come from the daily ElevenLabs sync) and the local API has no ElevenLabs key. Not our code.
+5. **Test voices (user's choice):** `node brands-storyboard-seed.js voices` adds 7 test voices (6 on the IVY tab in en / hi / ta, one with no language, 1 on the Brand tab for user 626); `remove` deletes them too. Ids start with `01seedsb`; `provider_voice_id` is not a real ElevenLabs voice. Checked with the API's `listVoices`: 6 and 1. Without a key, "Use this voice" fails with "Could not generate the voiceover" and nothing is charged.
+6. Checks: ngc clean; waveform, audio card and Storyboard specs 192 of 192 (new: loudness, length rule, pulsing line).
+
 ## End-of-day summary
 
 **18 Dec**
