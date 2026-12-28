@@ -2429,3 +2429,11 @@ From the section 63 list, asked for by the user:
 6. Checks: ngc clean; audio card, duration dropdown, edit row and Storyboard specs 197 of 197 (new: card click ticks / unticks and not while saving; play and wave clicks don't tick; Change works while off without ticking; a pick leaves the tick as it was). Uncommitted.
 
 **74.1 Player shown when unticked (28 Dec).** The user: when audio is already selected, show it. The Sparkle jingle is the concept's own music (the fallback when nothing was picked), so it counts as chosen and the card says Change. The player (play, wave, time) now shows whenever something is chosen, ticked or not, and plays while unticked so the brand can hear it before ticking. Unticking still stops whatever was playing at that moment. `canPlay` no longer needs `on`; `toggle` and `seekTo` no longer refuse while off. Checks: ngc clean; audio card and Storyboard specs 174 of 174.
+
+## 75. Branch brought up to date (28 Dec)
+
+All our work was merged into `brands/brands-campaign` through PRs #1692 to #1698. The shared branch then had 10 more commits (Hemanth's credit management UI with `src/app/components/credit-confirm/`, Shanmugam's voice / music picker UI). `feature/brands-storyboard-step2-swap` was moved up to it (`d31c14b80`, no merge commit needed, nothing of ours was missing). The local `environment.ts` localhost edit is kept and stays uncommitted.
+
+Checks: ngc clean. Brands, components and scenes specs 622: 610 pass, 12 fail, all other developers' (Pradeepraj's Step 2 quote spec and 11 "should create" tests), none in our files.
+
+Next: credits for Storyboard stills on Hemanth's Credit Management System (analyse first).
