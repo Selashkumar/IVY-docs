@@ -2418,3 +2418,12 @@ From the section 63 list, asked for by the user:
 4. Checks: ngc clean; duration dropdown, edit row, audio card, Storyboard and scenes specs 207 of 207 (new tests: arrow is an inline icon in the text colour, labels on screen, Saved and Suggest another have icons). Uncommitted.
 
 **73.1 Item 5 undone (28 Dec).** The user wants "✓ Saved" and "✦ Suggest another" / "✦ Suggesting…" kept exactly as text. The icons are removed and the typed characters are back, along with the comments and tests. Items 3 (arrow) and 4 (labels) stay. Checks: ngc clean; specs 188 of 188.
+
+## 74. Voiceover / Music card: click to tick, Add / Change always, tick decides (28 Dec)
+
+1. **Radius:** the card already has 4px (the `scene-card` mixin), which is the UI guidelines' radius for cards (§1, §11). Unchanged.
+2. **Click anywhere:** a click on the card ticks or unticks it, as the checkbox does. Clicks on Change / Add, play, the wave, the checkbox and its label do their own job (`onCardClick` skips `button, a, input, label, app-audio-waveform`). Not while the switch is saving (`.is-busy`, normal cursor). Pointer cursor on the card. The checkbox stays the keyboard way.
+3. **Unticked still shows the button:** Change (or Add when nothing is chosen) is shown ticked or not, so audio can be added or changed while it is off. The player stays hidden while off.
+4. **The tick alone decides what goes to the next step:** picking a voice or a track no longer ticks the card (`onVoicePicked` no longer calls `switchVoice(true)`; `onMusicPicked` no longer turns Music on). Unticking keeps the chosen audio (the selection is not removed; it shows dimmed). "Continue without music" in the picker still turns Music off (`setMusicOn` is now `setMusicOff`; its unused "Turn Music on" message is removed).
+5. **Bigger button:** the pill's padding goes from the slim 2px 8px to 4px 16px (`slim` class removed).
+6. Checks: ngc clean; audio card, duration dropdown, edit row and Storyboard specs 197 of 197 (new: card click ticks / unticks and not while saving; play and wave clicks don't tick; Change works while off without ticking; a pick leaves the tick as it was). Uncommitted.
