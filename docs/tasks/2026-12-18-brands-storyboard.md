@@ -2257,6 +2257,18 @@ What the user saw: after changing the music the wave did not update, a loud song
 4. Stored waves: new key prefix `ivy-audio-wave2:`; the earlier `ivy-audio-wave:` entries (a loud song stored as a block) are removed once when the service starts.
 5. Checks: ngc clean; waveform, audio card and Storyboard specs 195 of 195 (new: pinned or not, loudness, old entries removed). The downloaded audio and signed link were deleted from the scratch folder.
 
+## 67. Clean-up check: subscriptions, listeners, timers, outputs (28 Dec)
+
+Checked our changed code (Storyboard page, audio card, audio waveform, peaks service) and, read-only, Shanmugam's pickers.
+
+1. **Storyboard page:** all 14 subscriptions and the stills poll timer are stopped in `ngOnDestroy`, directly or through `closeRegenerate`, `closeUpdateScenes`, `closeAllStills`, `cancelSuggest` and `stopPolling`. Every re-subscribe stops the previous one first; Undo instead refuses to start while one runs. Every picker output is bound (music: selected, skipped, closed; voice: selected, closed).
+2. **Audio card:** the playback subscription is stopped and its audio stopped on destroy; turning off or changing the track stops it. `switched` only emits on a real change and not while busy; `changeRequested` only from the enabled Change.
+3. **Waveform:** the peaks reading is stopped on a new link and on destroy (the download is aborted); the ResizeObserver is disconnected; pointer capture ends with the pointer; the AudioContext is closed after each decode; storage access is guarded.
+4. **Fixed:** the audio card kept the old file's length when the music changed before the old one was ever played (the reset only ran after a play). It now resets on any change of link.
+5. **Fixed:** a music pick or "Continue without music" while another save was running skipped the Music switch silently (the card could show no music with Music still on). Now `setMusicOn` tells the brand ("Your music is chosen. Turn Music on to use it in your video." / "Music is still on. Turn it off to make your video without music."). An old audio message is cleared on each pick.
+6. **Shanmugam's pickers (no change):** both stop their subscriptions, jingle polling, preview audio and page scroll lock on destroy; Escape acts only while open; the upload length check frees its object link.
+7. Checks: ngc clean; waveform, audio card and Storyboard specs 197 of 197 (new: length reset, pick during a save).
+
 ## End-of-day summary
 
 **18 Dec**
