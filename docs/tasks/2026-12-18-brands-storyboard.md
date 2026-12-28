@@ -2458,3 +2458,5 @@ Against Hemanth's Credit Management guide (Slack, 28 Dec). Read from `origin/bra
 4. Make your video: whose task, and the API's `video_per_second` vs our `video_estimate` quote.
 
 **Suggested plan (after Hemanth confirms):** keep the server-side charge (no page reserve, so no double charge); for Regenerate still, Generate all stills and Update scenes, show `CreditConfirmModalComponent` for the confirm step with the quote and balance from `CreditService`, `InsufficientCreditsModalComponent` on a short balance or 402 (Add credits opens the buy modal), re-quote on 409; keep our pop-up only for the drawing / ready steps.
+
+**76.1 Decision (28 Dec): no change.** Hemanth confirmed the existing Storyboard credit code is fine: the server keeps reserving and settling stills and Update scenes through the wallet (`cost_ack` + `idempotency_key`), the page keeps its own confirm pop-up, and no page-side reserve is added (it would charge twice). Nothing built.
