@@ -2269,6 +2269,13 @@ Checked our changed code (Storyboard page, audio card, audio waveform, peaks ser
 6. **Shanmugam's pickers (no change):** both stop their subscriptions, jingle polling, preview audio and page scroll lock on destroy; Escape acts only while open; the upload length check frees its object link.
 7. Checks: ngc clean; waveform, audio card and Storyboard specs 197 of 197 (new: length reset, pick during a save).
 
+## 68. Merged, and the Clips loading shimmer on the waveform (28 Dec)
+
+1. **Merged:** PR #1688 (`feature/brands-storyboard-step2-swap` into `brands/brands-campaign`), merge commit `b115ec422`: sections 59 to 67 (pickers, audio card and waveform, regenerate icon, edit row width, clean-up fixes).
+2. **Loader (team: use the one already built in the Clips editor):** the Clips editor shows its lanes' loading with the global `loading-shimmer` mixin (`src/assets/base/_mixins.scss`, a light band sweeping across, 1.4 s; reduced motion: a still tint), at strength 0.1 on `.eme-lane-clip-bg--loading::after`.
+3. `app-audio-waveform` now uses the same: `.is-loading::after` with `@include loading-shimmer(0.1)`, over the flat line, the waveform's own 4px corners. The pulsing line (section 66 item 2) is removed. Nothing in the Clips files changed.
+4. Checks: ngc clean; waveform, audio card and Storyboard specs 197 of 197. Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
