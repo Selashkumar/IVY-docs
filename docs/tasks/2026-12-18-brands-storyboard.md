@@ -2282,6 +2282,7 @@ Checked our changed code (Storyboard page, audio card, audio waveform, peaks ser
 2. **Bar:** one segment per scene, all the same width (no width from the scene's length). Each segment still fills over its own scene's seconds, so the bar stays true to the timing.
 3. **End of storyboard:** only Replay in the frame; Close removed (the × in the corner still closes).
 4. Checks: ngc clean; play button, image viewer, audio card and Storyboard specs 189 of 189 (new play button spec; viewer tests: equal segments, the shared button, only Replay at the end). Uncommitted.
+5. **Decision (28 Dec): keep the component.** The app has no reusable play button: the team pastes the same icons into each place (Listen chip `play-chip`, picker row `picker-list-item`'s `concept-play-btn`). Kept `button[appPlayButton]` and use it for every play button in our own work. Checked: the only two are the audio card and the Play storyboard slideshow, and both use it; no copy of the icons or spinner styles is left in our files. The Listen chip and the picker row are other developers' files, so they are not changed; they can switch to `appPlayButton` later if the team agrees.
 
 ## 70. Long, loud songs: averaged spikes (28 Dec, separate agent)
 
