@@ -2396,3 +2396,10 @@ Other: the avatar and cover are one `.audio-card__mark` class (`is-round` for vo
 Checks: ngc clean; audio card, play button and Storyboard specs 175 of 175 (new tests for the empty and off looks). Uncommitted; waiting for Santhosh's review.
 
 **71.1 No empty picture (28 Dec).** No grey box (music) or dark circle (voice) when there is no thumbnail. The card shows a picture only when the choice has `imageUrl` (new optional field on `AudioChoice`; round for a voice, square for music); otherwise the name starts at the card's edge. The voice initial and the dashed "+" frame are removed. Nothing sets `imageUrl` yet: the saved music selection has no cover, and voices have no picture (a picked catalogue track has `cover_url`, which could be passed later). Checks: ngc clean; audio card and Storyboard specs 172 of 172.
+
+## 72. Merge into brands/brands-campaign (28 Dec)
+
+1. The user committed and pushed the card changes (`6f6387cf1`). The shared branch had 14 new commits, so it was merged into `feature/brands-storyboard-step2-swap` first: merge `b98511f62` (local, the user pushes and raises the PR).
+2. **Conflict:** `image-viewer.component.html`. Santhosh had swapped the slideshow's old inline play triangle for the app's play icon; our side replaced that button with `appPlayButton`, which draws the same icon, so ours was kept.
+3. **Bug found by the merge:** Santhosh set `environment.ts` back to `baseUrl: '/api'` (the localhost issue noted earlier is fixed). `isAllowedAudioUrl` did `new URL('/api')`, which throws on a relative address, so every link was refused: no waveform on dev or stage. Fixed: links and the API address are read against the page address (`toUrl`), also in `waveKey`. New test with `/api`.
+4. Checks: ngc clean; components and Storyboard specs 371, 11 failing, all other developers' "should create" tests (Clips loading, Clips tabs, common table, list, menus, radio clips, step progress bar, table with chart, tabs, unordered list, upload clips), none in our files. Not checked whether they also fail on the shared branch alone.
