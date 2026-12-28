@@ -2380,3 +2380,17 @@ User: with 70, "Modern Boudi" (4:17, 100 MB FLAC) was a thin band with small spi
 - **Done:** audio card and waveform polish (section 59): wave or boxes by input, green / pink colour input (the rest in the other colour dimmed), playhead by input, flat line with no music, the Clips track's wave and detail, full width, Listen chip play button, Brands checkbox for on/off, Change as the status pill (active, sends `changeRequested`); 454 of 454. Front end committed by the user (`1088a5878`), later polish uncommitted.
 - **Done:** test data: a generated beat track and a `--song` option for a real song; test links use the current route.
 - **Done:** only scene 1 showed a still: first generation draws scene 1 only (by design); a merge (`73dce09bf`) had dropped the Storyboard API. Restored on `fix/brands-storyboard-restore-merge`, PR #2078 merged (`2dc192a02`), checked on the local database; all merges since 15 Dec scanned, nothing else lost in Brands (section 60).
+
+## 71. Voiceover / Music card: off and empty looks, Add (28 Dec, pending Santhosh review)
+
+Before this, the work so far was committed in ivy-app as `62b1ae4a0` (play button, equal bar, treble wave, shimmer).
+
+The card now has three looks (`AudioCardComponent.state`, worked out in `ngOnChanges`):
+
+1. **Ready** (on, something chosen): as before: mark, name and details, **Change**, then play, wave and time.
+2. **Empty** (on, nothing chosen): a dashed frame with "+" in place of the avatar / cover (same dashed border as "+ Add scene"), the empty text with a hint under it (new input `emptyHint`: "Add a voice to read your scenes." / "Add a track to play under your video."), the pill says **Add**, and the player row is gone (no flat line and 0:00 with nothing to play).
+3. **Off** (box unticked): the mark and name dimmed, a clear note "Off · your video is made without voiceover / music", no Change and no player. Ticking the box brings back the ready or empty look.
+
+Other: the avatar and cover are one `.audio-card__mark` class (`is-round` for voice, `--add` for empty); the pill's screen-reader name is "Change music", "Add voiceover", and so on. The disabled-Change style is removed (Change is hidden when off).
+
+Checks: ngc clean; audio card, play button and Storyboard specs 175 of 175 (new tests for the empty and off looks). Uncommitted; waiting for Santhosh's review.
