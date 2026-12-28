@@ -2294,6 +2294,15 @@ User: "Diwanagi" (3:31) still drew as a block; wanted long songs to average the 
 5. **Storage:** prefix `ivy-audio-wave3:` with an `a` (averaged) flag; `ivy-audio-wave:` and `ivy-audio-wave2:` entries are removed at start, so old block waves are not reused.
 6. Files: `audio-peaks.service.ts` and spec, `audio-waveform.component.ts` and spec. Clips files untouched. Checked by me after the agent: all today's specs together (play button, image viewer, waveform, audio card, Storyboard) 216 of 216; ngc clean. Comparison picture made from the real files (jingle, Diwanagi, Horilwa, before and after). Uncommitted, with section 69.
 
+### 70.1 Loud songs drawn from their treble, to look like the jingle (28 Dec)
+
+User: with 70, "Modern Boudi" (4:17, 100 MB FLAC) was a thin band with small spikes; every song, short or long, should look like the jingle (rounded rises and dips with spikes).
+
+1. **Tried on the real file** (decoded at 22.05 kHz, drawn with the exact Clips scaling, next to the jingle): its full-range loudness is almost flat from start to end. Stretching the range (p5 to max, power 1.5 to 2.5) and smoothing (radius 3 to 6) did not change that, because the Clips scaling evens it out again. Bass (below 150 or 250 Hz) was flat too. **Treble** (above 1, 2 or 4 kHz: vocals, cymbals, hi-hats) comes and goes with the arrangement: real rises and dips. Best: above 2 kHz, mean per drawn point, smoothed with its neighbours (1-2-1).
+2. **Code:** `extractTrebleLoudness(top, bottom, buckets, sampleRate, cutHz = TREBLE_HZ = 2000)` replaces `extractLoudness` for loud masters: a one-pole high-pass applied as the audio is read (no copy), root mean square per bucket. `averagedPeaks` now takes the plain mean of the buckets under each point (was mean power), then the 1-2-1 smoothing. The loud-master check (`loudMaster`, 0.8) is unchanged; the jingle and other dynamic songs keep the exact Clips peaks.
+3. **Storage:** prefix `ivy-audio-wave4:`; `ivy-audio-wave:`, `ivy-audio-wave2:` and `ivy-audio-wave3:` entries are removed at start.
+4. Checks: ngc clean; all today's specs (play button, image viewer, waveform, audio card, Storyboard) 216 of 216 (new: treble passes a 6 kHz tone, about 0.5 root mean square, and drops a 60 Hz hum, under 0.05; averaging with smoothing). Downloaded audio deleted. Uncommitted, with sections 69 and 70.
+
 ## End-of-day summary
 
 **18 Dec**
