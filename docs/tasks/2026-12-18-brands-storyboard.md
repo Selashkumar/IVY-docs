@@ -2207,6 +2207,16 @@ Fix first after confirmation: 1, 2, 3, 4. Design calls for Santhosh: 7, 11.
 
 Also: the `flex-shrink: 0` on the three regenerate icon classes (section 62) is now applied.
 
+## 64. Music and voice picker integration: merge step (28 Dec)
+
+1. Audio card, waveform and section 62 fixes committed by the user (`0fef9b35f`).
+2. `origin/brands/brands-campaign` merged into `feature/brands-storyboard-step2-swap` with `--no-ff --no-commit`: no conflicts, 47 files. Brings Pradeepraj's Generate all stills and up-to quote (`534a9150d`, our 6 Storyboard files merged cleanly), the Make your video pages (`4c687f204`), Santhosh's layout fixes and Shanmugam's pickers (`c16b9137a`, `7b04ed6c8`). `environment.ts` is unchanged by the merge.
+3. Checks on the merged code: ngc clean; Brands and our components' specs 457 of 458. The one failure is `BrandConceptsService (Step 2) quote maps the price, balance and balance after` (`brand-concepts.service.spec.ts:63`): Pradeepraj's change adds `stillCredits` and `creditsUpTo` but the spec still expects them absent. Same on the shared branch; not ours.
+4. Pickers (Shanmugam's setup guide): `app-voice-picker` / `app-music-picker` in `src/app/shared/common/`, open by setting a config, close by setting it to null. Music: `context`, `campaignId`, `conceptId` (saves the choice and enables Jingle), `conceptName`, `durationLabel`, `durationSeconds`, `selectedTrackId`; outputs `selected`, `skipped`, `closed`. Voice: `context`, `text`, `language`, `selectedVoiceId`, list title / subtitle; outputs `selected` (voice and generated audio), `closed`.
+5. Cautions: "Use this voice" runs ElevenLabs (paid; same voice and text is reused); Jingle needs the GPU tunnel; upload replaces the old file. Shanmugam added a second `app-audio-waveform` in `shared/common/audio-waveform` (same selector and class name as ours) and his first commit set `environment.ts` to localhost on the shared branch: raise with him.
+6. ivy-api local `brands/brands-campaign` is 4 behind (Pradeepraj's `4e6981c57`, Shanmugam's picker API `f6dceb191`, `314fded79`): pull.
+7. Next: wire the audio cards' Change on the Storyboard to the pickers.
+
 ## End-of-day summary
 
 **18 Dec**
