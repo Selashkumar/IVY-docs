@@ -2394,3 +2394,5 @@ The card now has three looks (`AudioCardComponent.state`, worked out in `ngOnCha
 Other: the avatar and cover are one `.audio-card__mark` class (`is-round` for voice, `--add` for empty); the pill's screen-reader name is "Change music", "Add voiceover", and so on. The disabled-Change style is removed (Change is hidden when off).
 
 Checks: ngc clean; audio card, play button and Storyboard specs 175 of 175 (new tests for the empty and off looks). Uncommitted; waiting for Santhosh's review.
+
+**71.1 No empty picture (28 Dec).** No grey box (music) or dark circle (voice) when there is no thumbnail. The card shows a picture only when the choice has `imageUrl` (new optional field on `AudioChoice`; round for a voice, square for music); otherwise the name starts at the card's edge. The voice initial and the dashed "+" frame are removed. Nothing sets `imageUrl` yet: the saved music selection has no cover, and voices have no picture (a picked catalogue track has `cover_url`, which could be passed later). Checks: ngc clean; audio card and Storyboard specs 172 of 172.
