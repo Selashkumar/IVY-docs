@@ -2283,6 +2283,17 @@ Checked our changed code (Storyboard page, audio card, audio waveform, peaks ser
 3. **End of storyboard:** only Replay in the frame; Close removed (the × in the corner still closes).
 4. Checks: ngc clean; play button, image viewer, audio card and Storyboard specs 189 of 189 (new play button spec; viewer tests: equal segments, the shared button, only Replay at the end). Uncommitted.
 
+## 70. Long, loud songs: averaged spikes (28 Dec, separate agent)
+
+User: "Diwanagi" (3:31) still drew as a block; wanted long songs to average the spikes under each drawn point into one spike, wavy like the jingle.
+
+1. **Why it was still a block:** the loud-song rule of 66.2 never fired. It took the median of the 16384 bucket peaks (13 ms each): 0.965 for Diwanagi, under the 0.98 cut. The drawing then takes the max of about 35 buckets per pixel, where 98% of points are 1.0. The "typical 1.000" measured in 66.2 was after that per-pixel max. Other catalogue songs: bucket medians 0.54 to 0.97, none caught.
+2. **Length doesn't decide it** (jingle 3:08, Diwanagi 3:31); the loudness of the master does. `loudMaster()` replaces `pinnedPeaks()`: the peaks as 512 points (each the loudest bucket under it, close to how the card draws, fixed so a resize can't flip it); median point 0.8 or more is a loud master. Measured: jingle 0.30 (unchanged), Horilwa Ke 0.93, Diwanagi 1.00, two more catalogue songs 0.98 and 1.00 (averaged).
+3. **The user's averaging:** for a loud master the service keeps RMS loudness (16384 buckets) with `averaged: true`; the component's `averagedPeaks(p, count)` reduces it to exactly the drawn width (capped at `MAX_WAVE_POINTS`): each point the mean power (loudness squared) of the buckets under it (about 35, about 0.45 s per pixel at 470 px). One value per pixel, so the Clips per-pixel max has nothing to choose. Squaring is the only contrast step; 3- and 5-point smoothing were tried (wavier, fewer spikes) and not used. Boxes mode averages the same way. Recomputed only when the width changes.
+4. **Levels at 470 px (p10 / typical / loud / max), before -> after:** jingle 0.125 / 0.278 / 0.613 / 0.822, identical pixel for pixel; Diwanagi 0.984 / 1.000 / 1.000 / 1.000 (block) -> 0.077 / 0.146 / 0.236 / 0.334; Horilwa 0.480 / 0.908 / 1.000 / 1.000 (noisy band) -> 0.008 / 0.045 / 0.119 / 0.148. A heavily compressed song still won't get the jingle's big blobs.
+5. **Storage:** prefix `ivy-audio-wave3:` with an `a` (averaged) flag; `ivy-audio-wave:` and `ivy-audio-wave2:` entries are removed at start, so old block waves are not reused.
+6. Files: `audio-peaks.service.ts` and spec, `audio-waveform.component.ts` and spec. Clips files untouched. Checked by me after the agent: all today's specs together (play button, image viewer, waveform, audio card, Storyboard) 216 of 216; ngc clean. Comparison picture made from the real files (jingle, Diwanagi, Horilwa, before and after). Uncommitted, with section 69.
+
 ## End-of-day summary
 
 **18 Dec**
