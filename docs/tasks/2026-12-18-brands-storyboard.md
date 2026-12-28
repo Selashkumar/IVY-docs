@@ -2464,3 +2464,14 @@ Against Hemanth's Credit Management guide (Slack, 28 Dec). Read from `origin/bra
 ## 77. Voiceover and Music cards the same height (28 Dec)
 
 Side by side, a card with a player (Music) was taller than one without (Voiceover, nothing chosen). The page grid (`.sb-audio-grid`) already stretches both cells; the card's inner `<section>` did not fill its cell. Fixed in `audio-card.component.scss`: `:host { display: block; }` and `.audio-card { height: 100%; }`. Also removed a needless `?.` in the card template (build warning NG8107). Checks: dev build and ngc clean; audio card and Storyboard specs 174 of 174. Uncommitted.
+
+## 78. Saved voice and music after a refresh (28 Dec)
+
+From Shanmugam's note: the API now saves each concept's voiceover (the last "Use this voice" with the concept context, which the voice picker sends) and has `GET /brands/voices/campaigns/:campaignId/concepts/:conceptId/selection` (`selected`, `voice_id`, `voice_name`, `language`, `duration_seconds`, `audio_url` signed for 1 hour). Music already loaded through `MusicLibraryService.selection`.
+
+1. Merged the shared branch first (fast-forward to `152e43cf6`: Shanmugam's picker UI correction, Pradeepraj's Create step). Shanmugam's commit added `BrandCampaignService` to our page's constructor (the pickers' "Matched to your brief" line) but not to our specs; both page specs now pass it.
+2. **Voice on load:** `BrandStoryboardService.voiceSelection()` reads the GET (in our service: the shared `VoiceLibraryService` has no call for it and is Shanmugam's file). `load` reads it with the stills, jingle and music (a failure leaves the card empty). `StoryboardData.voice`, `VoiceSelection` type, view `voiceChoice` / `voiceId` (`toSavedVoiceChoice`, sharing `voiceCard` with `toVoiceChoice`). The page sets its Voiceover card and the picker's marked voice from the loaded view.
+3. **Music no longer available:** when `available` is false the card says "Your music is no longer available." with the API's `note` (or "Choose other music for your video.") and Add (`toMusicEmpty`, view `musicEmpty`).
+4. Links expire after 1 hour; each page load reads them fresh. A page left open over an hour would need a reload to play (not handled).
+5. **Flag:** Shanmugam's commit switched `environment.ts` on the shared branch back to `http://localhost:4000` (breaks dev and stage; Santhosh had set `/api`).
+6. Checks: ngc clean; Brands, components and shared specs 1008: 989 pass, 19 fail, all other developers' (known quote spec, "should create" tests, Clips `clipToDraft`). New tests: saved voice read and shown, none / failed read leaves the card empty, picker marks the saved voice, unavailable music text. Uncommitted. Local API needs a pull and its 2 new migrations to try it.
