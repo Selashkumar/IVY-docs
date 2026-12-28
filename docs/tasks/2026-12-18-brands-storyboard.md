@@ -2389,7 +2389,7 @@ The card now has three looks (`AudioCardComponent.state`, worked out in `ngOnCha
 
 1. **Ready** (on, something chosen): as before: mark, name and details, **Change**, then play, wave and time.
 2. **Empty** (on, nothing chosen): a dashed frame with "+" in place of the avatar / cover (same dashed border as "+ Add scene"), the empty text with a hint under it (new input `emptyHint`: "Add a voice to read your scenes." / "Add a track to play under your video."), the pill says **Add**, and the player row is gone (no flat line and 0:00 with nothing to play).
-3. **Off** (box unticked): the mark and name dimmed, a clear note "Off · your video is made without voiceover / music", no Change and no player. Ticking the box brings back the ready or empty look.
+3. **Off** (box unticked): the mark and name dimmed, a note "Your video is made without voiceover / music" (no "Off" word), no Change and no player. Ticking the box brings back the ready or empty look.
 
 Other: the avatar and cover are one `.audio-card__mark` class (`is-round` for voice, `--add` for empty); the pill's screen-reader name is "Change music", "Add voiceover", and so on. The disabled-Change style is removed (Change is hidden when off).
 
