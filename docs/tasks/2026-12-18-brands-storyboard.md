@@ -2174,6 +2174,39 @@ The user: after fetching, opening an already generated concept's Storyboard show
 2. **Open row wider than Add scene:** the row being edited had `margin: 0 -16px`, so it reached 16px past the list on each side while + Add scene stays at the list's width. The negative margin is removed; the open row keeps its 16px inner padding and now lines up with Add scene.
 3. Checks: media-edit-row, image-viewer and Storyboard specs 167 of 167. Uncommitted, with the section 59 polish.
 
+## 63. UI review of the Storyboard parts (28 Dec): waiting for Santhosh
+
+Reviewed the page, idea card, scene row, still viewer and pop-ups, confirm pop-up, length dropdown and audio cards against Step 2, the Music / Video pages and the global styles. **Nothing changed yet: to be done after Santhosh confirms.**
+
+Not matching existing IVY UI:
+1. Buttons inside cards are full size; Step 2 uses `button secondary sm` (21 places). Regenerate / Generate still, idea Edit, Play storyboard, Update scenes to match.
+2. Two Edit styles: idea card Edit is a secondary button, scene row Edit is a text link.
+3. Length arrow `arrow-dn.svg` has a fixed `#66EFD3`; use the inline icon in `currentColor` (as the regenerate icon, section 62).
+4. Scene title and idea boxes have their label hidden (`sr-only`), so an empty one shows a blank box.
+5. "✓ Saved" and "✦ Suggest another" use typed characters, not SVG icons.
+6. Seconds written two ways: "40 sec" (Play storyboard) and "5s" (scene line).
+7. Change on the audio card is the status pill (asked for); may not read as clickable. Design call.
+
+Layout and spacing:
+8. Heading levels: h1 title, h2 Scenes, but The idea / Voiceover / Music / scene titles are h3 with no h2 above.
+9. Message spacing differs: status lines 16px, audio error `mt-3 mb-5`.
+10. Limits shown two ways: a grey note at 12 scenes, Delete just hidden at the minimum.
+
+Phone and tablet:
+11. Below 768px the drag handle is hidden and no other way to reorder exists. Design call.
+12. Row is one column on a phone: actions under a full-width still, a long page with 8 to 12 scenes. Check in the browser.
+
+Small:
+13. Empty still shows "Still 6" text; an icon or "No still yet" reads better.
+14. Confirm pop-up busy uses our own ring, the page uses the app's Lottie loader.
+15. Disabled note box fades to 0.5 by our own rule (global forms have no disabled look).
+
+Already matching: delete pop-up, footer bar, form fields, pop-up close icon, checkbox, drop menu, dashed Add scene, secondary button colours.
+
+Fix first after confirmation: 1, 2, 3, 4. Design calls for Santhosh: 7, 11.
+
+Also: the `flex-shrink: 0` on the three regenerate icon classes (section 62) is now applied.
+
 ## End-of-day summary
 
 **18 Dec**
