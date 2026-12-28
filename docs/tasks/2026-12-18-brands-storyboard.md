@@ -2437,3 +2437,24 @@ All our work was merged into `brands/brands-campaign` through PRs #1692 to #1698
 Checks: ngc clean. Brands, components and scenes specs 622: 610 pass, 12 fail, all other developers' (Pradeepraj's Step 2 quote spec and 11 "should create" tests), none in our files.
 
 Next: credits for Storyboard stills on Hemanth's Credit Management System (analyse first).
+
+## 76. Credits for Storyboard stills: analysis (28 Dec, nothing built)
+
+Against Hemanth's Credit Management guide (Slack, 28 Dec). Read from `origin/brands/brands-campaign` in both repos.
+
+**What the API does today (Pradeepraj / Alwin / Shanmugam code, not ours):**
+1. Stills already go through Hemanth's wallet, on the server. `mediaService` starts a paid still with `conceptCredits.charge({ action: 'storyboard_image', costAck, idempotencyKey })`, which checks the confirmed price (409 if changed), refuses on a low balance (402), and calls `wallet.reserveCredits` with operation `storyboard_image`. On success it `settleCredits`; on failure `refundFailedStills` / `releaseCredits`.
+2. The same server-side charge is used for Generate concepts, Regenerate concept / all, and Update scenes (priced as `concept_regenerate`). Step 4 video takes a `reservation_id` from the page (`generationService`), the guide's pattern.
+3. The still endpoint does **not** accept a `reservation_id`. If the page reserved as in the guide and the API reserved again, the brand would pay twice.
+
+**What the page does today:** quotes through `concepts.quote(campaignId, 'storyboard_image' | 'update_scenes' | 'video_estimate')`, shows our own `app-confirm-summary-dialog` (4 uses: Regenerate still, Generate all stills, Update scenes, Make your video), sends `cost_ack` + `idempotency_key`, shows 402 / 409 messages in words.
+
+**Hemanth's pieces:** `CreditService` (getQuote / getBalance / reserve / settle / release), `CreditConfirmModalComponent` (confirm only: heading, items, total, balance now / after, Confirm / Cancel, loading), `InsufficientCreditsModalComponent` (required / available / shortfall, Add credits). No Brands page uses them yet.
+
+**Gaps:**
+1. The guide's flow (page reserves, passes `reservation_id`, page settles) does not match the still API (server reserves and settles itself). Who changes: the API to take `reservation_id`, or the page keeps `cost_ack` and only swaps the pop-ups?
+2. Our summary pop-up has more than a confirm: Regenerate still shows drawing, then the new still with "keep / expand"; Generate all stills shows progress. Hemanth's modal is confirm only. Swapping means the confirm step moves to his modal and the drawing / ready steps stay ours (or move to the page).
+3. "Add credits" in the low-balance modal opens the Buy credits modal (`credit-buy-modal`); the page would need to host it.
+4. Make your video: whose task, and the API's `video_per_second` vs our `video_estimate` quote.
+
+**Suggested plan (after Hemanth confirms):** keep the server-side charge (no page reserve, so no double charge); for Regenerate still, Generate all stills and Update scenes, show `CreditConfirmModalComponent` for the confirm step with the quote and balance from `CreditService`, `InsufficientCreditsModalComponent` on a short balance or 402 (Add credits opens the buy modal), re-quote on 409; keep our pop-up only for the drawing / ready steps.
