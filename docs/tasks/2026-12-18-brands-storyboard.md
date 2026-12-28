@@ -2241,6 +2241,14 @@ What the user saw: after changing the music the wave did not update, a loud song
 5. **Test voices (user's choice):** `node brands-storyboard-seed.js voices` adds 7 test voices (6 on the IVY tab in en / hi / ta, one with no language, 1 on the Brand tab for user 626); `remove` deletes them too. Ids start with `01seedsb`; `provider_voice_id` is not a real ElevenLabs voice. Checked with the API's `listVoices`: 6 and 1. Without a key, "Use this voice" fails with "Could not generate the voiceover" and nothing is charged.
 6. Checks: ngc clean; waveform, audio card and Storyboard specs 192 of 192 (new: loudness, length rule, pulsing line).
 
+### 66.1 Old wave back, and the wave kept per file (28 Dec)
+
+1. **Wave by length removed** (user: wants the old wave): every file draws the Clips peaks again. `extractLoudness`, `LONG_AUDIO_SECONDS` and `waveFor` are gone; the peaks service is back to its committed drawing. The pulsing loading line (66 item 2) stays.
+2. **Why it was slow every time:** the wave was remembered per link, and the music link is signed again on every page load, so the 100 MB file was downloaded again each visit.
+3. **Fix:** the wave is kept per file, not per signature (`waveKey`: the link's origin and path; a Cloud Storage object path or the jingle's stream path with its media id), in memory and in the browser's storage (`localStorage`, `ivy-audio-wave:` keys, the newest 8 files, about 90 KB each as 16-bit levels). A file already read draws at once on later visits, without downloading. Full or blocked storage: memory only.
+4. The first time a file is seen it still has to be downloaded whole (100 MB for "Modern Boudi"). Making that fast needs the API to give the wave or a small preview file: to raise with Shanmugam.
+5. Checks: ngc clean; waveform, audio card and Storyboard specs 192 of 192 (new: key without signature, stored wave reused without a download, only the newest 8 kept).
+
 ## End-of-day summary
 
 **18 Dec**

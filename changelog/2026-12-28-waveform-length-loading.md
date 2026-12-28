@@ -1,8 +1,9 @@
 ---
-title: Waveform by length, loading line, test voices
+title: Waveform loading line, wave kept per file, test voices
 tags: [feature]
 ---
 
-- `app-audio-waveform`: a full song (a minute or longer) draws how loud each stretch sounds, so loud songs no longer draw as a block; shorter audio keeps the Clips peak drawing. Task page section 66.
-- While a file is read the wave is a pulsing flat line, so a changed song never shows a wave that isn't its own. Section 66.
+- While a file is read the wave is a pulsing flat line, so a changed song never shows a wave that isn't its own. Task page section 66.
+- The wave is kept per file (not per signed link), in memory and in the browser's storage, so a song already seen draws at once on later visits. Section 66.1.
+- The wave stays the Clips peak drawing for every length (the by-length drawing was tried and removed). Section 66.1.
 - Test seed script: a `voices` command adds test voices for the voice picker. Section 66.
