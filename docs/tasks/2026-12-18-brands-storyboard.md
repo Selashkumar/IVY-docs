@@ -2217,6 +2217,19 @@ Also: the `flex-shrink: 0` on the three regenerate icon classes (section 62) is 
 6. ivy-api local `brands/brands-campaign` is 4 behind (Pradeepraj's `4e6981c57`, Shanmugam's picker API `f6dceb191`, `314fded79`): pull.
 7. Next: wire the audio cards' Change on the Storyboard to the pickers.
 
+## 65. Music and voice pickers wired into the Storyboard (28 Dec)
+
+Done in our Storyboard files only, following Shanmugam's setup guide; his picker files are untouched.
+
+1. **Load:** `BrandStoryboardService.load` also reads the saved music choice (`MusicLibraryService.selection`), kept in `StoryboardData.music`. A failed read shows no picked music (the page still loads).
+2. **Music card** (`toMusicChoice` in the view): a catalogue track (title, "IVY catalogue · artist · length", its preview), the brand's upload ("Your upload", file name when no title), or the jingle chosen in the picker. Nothing chosen yet: the ready Sparkle jingle, as before. "Continue without music" or a choice that can no longer be used: no music. `musicTrackId` marks the current track when the picker opens.
+3. **Music Change:** opens `app-music-picker` with `context { module: 'brands', ref_id: conceptId }`, campaign and concept ids (the picker saves the choice for the concept), concept title, `${totalSeconds}s`, total seconds and the current track. "Use this music": the card shows the saved choice and Music turns on (saved as before). "Continue without music": the card shows none and Music turns off.
+4. **Voice Change:** opens `app-voice-picker` with every scene's voiceover line in order (`voiceoverScript`), `language: null`, the concept title and the chosen voice marked. "Use this voice": the card shows the voice ("language · AI voice") and plays the generated audio; Voiceover turns on. Page only: the API has no saved voice per concept yet, so a reload clears it.
+5. **Make your video** names the chosen voice in its Voiceover row.
+6. Change stays disabled while its switch is off (as before): turn Music or Voiceover on first.
+7. Checks: ngc clean; Brands and our components' specs 471 of 472 (new tests for the load, `toMusicChoice`, `toVoiceChoice`, `voiceoverScript`, the Make your video row and the page's picker wiring). The one failure is Pradeepraj's quote test (section 64 item 3).
+8. Local database: the 4 picker migrations run. Not tested in the browser yet; "Use this voice" makes a paid ElevenLabs call, so it is only tested by the user's choice.
+
 ## End-of-day summary
 
 **18 Dec**
