@@ -2168,6 +2168,12 @@ The user: after fetching, opening an already generated concept's Storyboard show
 - **ivy-api `brands/brands-campaign`** (local is 2 behind): `4e6981c57` Pradeepraj, **draw every scene's picture at generation**, quote the most it can cost (reserve max, charge actual): `mediaService.js`, `conceptCredits.js`, `conceptRules.js` and tests. New concepts get a still for every scene, so the "only scene 1" case ends for new generations.
 - **Ours still uncommitted:** the audio card and waveform polish (section 59 items 5–21).
 
+## 62. Regenerate icon colour and the open row's width (28 Dec)
+
+1. **Regenerate icon:** Regenerate still, Generate still and Update scenes to match showed `assets/images/regenerate.svg` as an `<img>` with a fixed grey stroke (`#97898D`), so it did not follow the secondary button's colour (green at rest, pink on hover). Now the same inline SVG with `stroke="currentColor"` that Step 2's Regenerate all button already uses (`.regen-icon`). Changed in `media-edit-row`, `image-viewer` (preview) and `storyboard-idea`; each icon class gets `flex-shrink: 0`.
+2. **Open row wider than Add scene:** the row being edited had `margin: 0 -16px`, so it reached 16px past the list on each side while + Add scene stays at the list's width. The negative margin is removed; the open row keeps its 16px inner padding and now lines up with Add scene.
+3. Checks: media-edit-row, image-viewer and Storyboard specs 167 of 167. Uncommitted, with the section 59 polish.
+
 ## End-of-day summary
 
 **18 Dec**
