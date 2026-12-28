@@ -2460,3 +2460,7 @@ Against Hemanth's Credit Management guide (Slack, 28 Dec). Read from `origin/bra
 **Suggested plan (after Hemanth confirms):** keep the server-side charge (no page reserve, so no double charge); for Regenerate still, Generate all stills and Update scenes, show `CreditConfirmModalComponent` for the confirm step with the quote and balance from `CreditService`, `InsufficientCreditsModalComponent` on a short balance or 402 (Add credits opens the buy modal), re-quote on 409; keep our pop-up only for the drawing / ready steps.
 
 **76.1 Decision (28 Dec): no change.** Hemanth confirmed the existing Storyboard credit code is fine: the server keeps reserving and settling stills and Update scenes through the wallet (`cost_ack` + `idempotency_key`), the page keeps its own confirm pop-up, and no page-side reserve is added (it would charge twice). Nothing built.
+
+## 77. Voiceover and Music cards the same height (28 Dec)
+
+Side by side, a card with a player (Music) was taller than one without (Voiceover, nothing chosen). The page grid (`.sb-audio-grid`) already stretches both cells; the card's inner `<section>` did not fill its cell. Fixed in `audio-card.component.scss`: `:host { display: block; }` and `.audio-card { height: 100%; }`. Also removed a needless `?.` in the card template (build warning NG8107). Checks: dev build and ngc clean; audio card and Storyboard specs 174 of 174. Uncommitted.
