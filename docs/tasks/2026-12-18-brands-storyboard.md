@@ -2249,6 +2249,14 @@ What the user saw: after changing the music the wave did not update, a loud song
 4. The first time a file is seen it still has to be downloaded whole (100 MB for "Modern Boudi"). Making that fast needs the API to give the wave or a small preview file: to raise with Shanmugam.
 5. Checks: ngc clean; waveform, audio card and Storyboard specs 192 of 192 (new: key without signature, stored wave reused without a download, only the newest 8 kept).
 
+### 66.2 Loud songs no longer draw as a block (28 Dec)
+
+1. **Why the block:** checked on the real file (decoded at 22.05 kHz with the API's ffmpeg, drawn with the Clips scaling). The catalogue song's peaks are pinned at the maximum: typical, loud (98th percentile) and loudest all 1.000, so the Clips scaling has nothing to spread and draws one height. The seeded jingle: typical 0.278, loud 0.613, max 0.822, so it has its shape.
+2. **Rule:** `pinnedPeaks` (the median bucket peak is 0.98 or more) means a loud master. Only then the service keeps the song's short-window loudness (`extractLoudness`, root mean square over the same 16384 buckets, about 15 ms each) instead of its peaks; the component and the Clips drawing are unchanged. Every other file keeps the exact Clips peaks (the jingle looks as before).
+3. Compared on the real files: the jingle's loudness at 16384 buckets looks almost the same as its peaks; for the loud song, 16384 / 4096 / 2048 / 1024 buckets all look alike (the song is evenly loud with two breaks, at about 55% and 84%). 16384 shows the most beat texture. A song this evenly loud can't show the big shapes a varied song has.
+4. Stored waves: new key prefix `ivy-audio-wave2:`; the earlier `ivy-audio-wave:` entries (a loud song stored as a block) are removed once when the service starts.
+5. Checks: ngc clean; waveform, audio card and Storyboard specs 195 of 195 (new: pinned or not, loudness, old entries removed). The downloaded audio and signed link were deleted from the scratch folder.
+
 ## End-of-day summary
 
 **18 Dec**
