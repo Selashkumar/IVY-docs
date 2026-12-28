@@ -2403,3 +2403,16 @@ Checks: ngc clean; audio card, play button and Storyboard specs 175 of 175 (new 
 2. **Conflict:** `image-viewer.component.html`. Santhosh had swapped the slideshow's old inline play triangle for the app's play icon; our side replaced that button with `appPlayButton`, which draws the same icon, so ours was kept.
 3. **Bug found by the merge:** Santhosh set `environment.ts` back to `baseUrl: '/api'` (the localhost issue noted earlier is fixed). `isAllowedAudioUrl` did `new URL('/api')`, which throws on a relative address, so every link was refused: no waveform on dev or stage. Fixed: links and the API address are read against the page address (`toUrl`), also in `waveKey`. New test with `/api`.
 4. Checks: ngc clean; components and Storyboard specs 371, 11 failing, all other developers' "should create" tests (Clips loading, Clips tabs, common table, list, menus, radio clips, step progress bar, table with chart, tabs, unordered list, upload clips), none in our files. Not checked whether they also fail on the shared branch alone.
+
+## 73. UI review items 3, 4 and 5 fixed (28 Dec)
+
+From the section 63 list, asked for by the user:
+
+1. **Item 3, length arrow:** the duration dropdown's `<img src="assets/images/arrow-dn.svg">` (fixed `#66EFD3`) is now the same arrow drawn inline with `stroke="currentColor"`, so it follows the length's colour (`$sparkle-500`), as the regenerate icon in section 62. Kept 8px, `flex-shrink: 0`.
+2. **Item 4, hidden labels:** the scene title and the idea field had `labelClass="sr-only"`; now `bg-transparent`, as their neighbour fields, so an empty box still shows what goes in it.
+3. **Item 5, typed characters:**
+   - "✓ Saved" (scene row and idea card) now uses the Clips editor's "saved" cloud with a tick (`ce-head`), inline in the text colour, then "Saved".
+   - "✦ Suggest another" / "✦ Suggesting…" now uses the small star of the app's `sparkle.svg`, inline in the link's colour.
+   - Bootstrap here is 4 (no gap classes), so the icons use `mr-1` and `d-flex` / `d-inline-flex`; no new styles.
+   - Comments and test names updated to the plain words.
+4. Checks: ngc clean; duration dropdown, edit row, audio card, Storyboard and scenes specs 207 of 207 (new tests: arrow is an inline icon in the text colour, labels on screen, Saved and Suggest another have icons). Uncommitted.
