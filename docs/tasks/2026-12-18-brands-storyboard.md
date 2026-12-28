@@ -2276,6 +2276,13 @@ Checked our changed code (Storyboard page, audio card, audio waveform, peaks ser
 3. `app-audio-waveform` now uses the same: `.is-loading::after` with `@include loading-shimmer(0.1)`, over the flat line, the waveform's own 4px corners. The pulsing line (section 66 item 2) is removed. Nothing in the Clips files changed.
 4. Checks: ngc clean; waveform, audio card and Storyboard specs 197 of 197. Uncommitted.
 
+## 69. Play storyboard: the app's play button, equal bar, Replay only (28 Dec)
+
+1. **Play button:** the slideshow had our own drawn button (`scene-play-button` mixin). It now uses the app's play button: the Listen chip's icons (`app-play-chip`, music detail): green play, pink pause, turning ring. The audio card had its own copy of the same icons, so both now use one shared component: `PlayButtonComponent`, `button[appPlayButton]` in `components/newcomponents/play-button/` (inputs `playing`, `loading`; 34px, no frame; disabled at 0.35; `aria-busy` while loading). The page keeps its own class, label, disabled and click. The unused `scene-play-button` mixin is removed from `_scenes.scss`; the audio card's copy of the icons and spinner styles are removed.
+2. **Bar:** one segment per scene, all the same width (no width from the scene's length). Each segment still fills over its own scene's seconds, so the bar stays true to the timing.
+3. **End of storyboard:** only Replay in the frame; Close removed (the × in the corner still closes).
+4. Checks: ngc clean; play button, image viewer, audio card and Storyboard specs 189 of 189 (new play button spec; viewer tests: equal segments, the shared button, only Replay at the end). Uncommitted.
+
 ## End-of-day summary
 
 **18 Dec**
