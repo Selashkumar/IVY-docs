@@ -2486,8 +2486,8 @@ Everything still open for the Storyboard in one place: gaps already discussed (f
 
 | # | Gap | Where it was found | Who |
 |---|---|---|---|
-| A1 | Voiceover on / off is not saved: `voiceOn = true` lives on the page only, so after a reload it is on again even if the brand turned it off. Music's switch is saved | Pending 1.2 item 14; code 29 Dec | ⬜ Me + Pradeepraj (new concept field, like `music.included`) |
-| A2 | Voice and music audio links are signed for 1 hour; a page left open longer can't play them until it is reloaded | Section 78, item 4 | ⬜ Me |
+| A1 | Voiceover on / off is not saved: `voiceOn = true` lives on the page only, so after a reload it is on again even if the brand turned it off. Music's switch is saved | Pending 1.2 item 14; code 29 Dec | ✅ 29 Dec (section 80) |
+| A2 | Voice and music audio links are signed for 1 hour; a page left open longer can't play them until it is reloaded | Section 78, item 4 | ✅ 29 Dec (section 80) |
 | A3 | No approved storyboard version or snapshot, so edits made while a video job runs could change what it makes | Written task 18.5 | ⬜ With video generation |
 | A4 | Campaigns load for their owner only, not for others in the organisation or brand | Pending 1.2 item 5 | ⬜ 🔗 Alwin |
 | A5 | "Edited" badge per scene not built (no changed flag in the data) | Sections 2.9, 23 | ⬜ 🔗 Vernon to confirm |
@@ -2508,10 +2508,49 @@ Everything still open for the Storyboard in one place: gaps already discussed (f
 
 | # | Gap | Why it matters | Suggested fix | Who |
 |---|---|---|---|---|
-| B1 | **The voiceover goes out of date with no warning.** Editing a voiceover line, moving, adding or deleting a scene, or Update scenes to match leaves the saved voice reading the old text in the old order | The video would speak lines that no longer match the scenes | The saved selection already returns `text`: compare it with `voiceoverScript(scenes)` and show "Your scenes changed since this voiceover was made. Generate it again." Front end only, our code | ⬜ Me |
-| B2 | **The voiceover can be longer than the video.** The selection gives `duration_seconds`; the page knows the scenes' total | The video would cut the voice off | Warn on the Voiceover card when the voice is longer than the scenes | ⬜ Me |
+| B1 | **The voiceover goes out of date with no warning.** Editing a voiceover line, moving, adding or deleting a scene, or Update scenes to match leaves the saved voice reading the old text in the old order | The video would speak lines that no longer match the scenes | The saved selection already returns `text`: compare it with `voiceoverScript(scenes)` and show "Your scenes changed since this voiceover was made. Generate it again." Front end only, our code | ✅ 29 Dec (section 80) |
+| B2 | **The voiceover can be longer than the video.** The selection gives `duration_seconds`; the page knows the scenes' total | The video would cut the voice off | Warn on the Voiceover card when the voice is longer than the scenes | ✅ 29 Dec (section 80) |
 | B3 | **Nothing hands the storyboard to video generation yet.** Make video only goes to the next step (`bar.goNext()`) | Video generation needs scene order and lengths, each still and visual, on-screen text, voice audio and on / off, music and on / off, format | Agree the hand-off with the video generation backend | ⬜ Me + Pradeepraj |
 | B4 | **No format on the Storyboard.** Flick asks for 16:9, 9:16 or 1:1; Brands Step 4 accepts 9:16, 1:1, 4:5, 16:9 | The video needs a format | Take it from the campaign (Step 1 placements?) or ask on the page | ⬜ To confirm |
-| B5 | **Making a video with missing stills.** To check: does Make video warn or block when some scenes have no still | Video models need a still per scene | Check `toMakeVideoView`; warn or block if not | ⬜ Me |
+| B5 | **Making a video with missing stills.** To check: does Make video warn or block when some scenes have no still | Video models need a still per scene | Check `toMakeVideoView`; warn or block if not | ✅ 29 Dec (section 80) |
 
-**Next (own code, no wait):** B1, B2 and A2. B3 and B4 go to Pradeepraj with the video generation backend.
+**Next:** check A1, A2, B1, B2 and B5 in a browser (section 80), then A15. B3 and B4 go to Pradeepraj with the video generation backend.
+
+## 80. Voiceover switch, voiceover warnings, audio links, Make video stills (29 Dec)
+
+Closes A1, A2, B1, B2 and B5 from section 79. All checked by tests. Not checked in a browser yet. Nothing pushed.
+
+**80.1 Voiceover on / off saved (A1, Pending 1.2 item 14)**
+1. API, branch `feature/brands-voiceover-switch`, commit `464a18127` (Pradeepraj's concept files; the user chose this). `conceptRules.js`: `validateEditable` takes an optional `voiceover: { included: boolean }` (422 `voiceover.included`: "Voiceover must be on or off."); new exported `voiceoverIncluded(c)` (on unless `included === false`); `sameEditable` includes it. `conceptService.js`: `contentFields` returns `voiceover: { included }`; `editedContent` keeps the stored voiceover when a save leaves it out (Step 2, Update scenes). The AI concept schema is not changed.
+2. Page, branch `feature/brands-storyboard-step2-swap`, commit `53b04c2b5`. `BrandStoryboardService.load` reads `GET /brands/campaigns/:id/concepts` itself and maps with the concept client's own `fromApi` (bracket access; `BrandConceptsService` not edited), so the voiceover comes with it. New `saveVoiceover(view, included)` sends the concept client's `toApi` body plus the voiceover. `StoryboardData.voiceOn` / `StoryboardView.voiceOn`.
+3. The switch saves like Music's, through one shared `saveSwitch`: shown at once, busy while saving (`voiceSaving`), turned back with "We could not save the voiceover change. Please try again." on a failure. `toMakeVideoView` reads `view.voiceOn`.
+4. Tests: `brand-concepts-api.test.js` +2 (36 of 36). The Brands API suite has 5 failures with and without the change (Pradeepraj's media and quote tests).
+
+**80.2 Voiceover warnings (B1, B2)**, branch `feature/brands-voiceover-warnings`, commit `0e4bdd4fc`
+1. Out of date: "Your scenes changed since this voiceover was made. Generate it again to match." when the saved voice's text no longer matches `voiceoverScript(scenes)` (spaces and case ignored).
+2. Too long: "Your voiceover is longer than your video (Xs of Ys). Shorten the voiceover lines or lengthen the scenes." when longer by more than 0.5 s.
+3. `toVoiceWarning` in `view.ts`, worked out in `toStoryboardView`; `pickedVoiceSelection` for a new pick. The audio card has a new optional `warning` input, in the red `section-error-msg` style (there is no amber colour). The API saves the voice text trimmed, the same as the page sends it.
+
+**80.3 Expired audio links (A2)**, branch `feature/brands-audio-link-refresh`, commit `025579473`
+1. When play fails after the 1-hour link has expired, the card asks for a new link once per play press (`linkExpired`, spinner through the `refreshing` input).
+2. The page reads only that selection again (`voiceSelection`, or the new `musicLinks(view)`, which also reads the jingle when the card plays the jingle), swaps the link, and the card plays again.
+3. A second failure shows "We could not play the voiceover. Please try again." or the same for the music (`playFailed`). No polling; subscriptions are cleaned up on destroy.
+4. `waveKey` drops the link's query, so a fresh link does not download the wave again. It relies on the shared player clearing `audioUrl` on an error.
+
+**80.4 Make video with missing stills (B5, the user chose to block)**, branch `feature/brands-make-video-stills`, commit `f5b76a5c7`
+1. `toMakeVideoView` turns off Make video with "Some stills are still drawing. Make your video once they are ready." or "N scene(s) has / have no still yet. Generate the missing stills first."
+2. `makeVideo()` checks again; `applyStoryboard` refreshes an open dialog. "Use this concept" stays clickable; the dialog shows the reason.
+
+**80.5 Combined**
+1. All three branches merged with `--no-ff` into `feature/brands-storyboard-step2-swap` (merge commits `967d82c77`, `61c1abab8`, `a0d8ec401`). Conflicts in the page's html / ts / spec and the view spec, resolved keeping every feature.
+2. Checks on the combined branch: ngc clean; brand-storyboard, audio-card and audio-waveform specs 239 of 239.
+3. Also today: the repeated credit balance calls come from the header's 15 s poll (`iconheader.component.ts`, Hemanth's). A11, not changed.
+
+**80.6 To test by hand**
+1. Turn the voiceover off, reload: it stays off. Turn it on, reload: on.
+2. Stop the API, flip the switch: it turns back with the error.
+3. Pick a voice, edit a voiceover line: the out-of-date warning shows. Undo the edit: it goes.
+4. Pick a long voice for short scenes: the too-long warning shows with both lengths.
+5. Leave the page open over an hour (or wait for the link to expire), press play on voice and music: a spinner, then it plays.
+6. Leave a scene without a still: Make video is off with the reason; generate it: Make video turns on.
+7. With the API branch running, turn the voiceover off, then save the concept on Step 2 or run Update scenes: it stays off.

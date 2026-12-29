@@ -56,7 +56,7 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 | 11 | Field labels: transparent (now) or the Music page's grey label band | ⬜ | The user's decision |
 | 12 | Brands imports `requestHash` from the Creators credit guard (`creators/creditGuard`); move it to a shared util if Creators changes it | ⏸ Later | Found in the reuse check (section 48) |
 | 13 | Two confirmations of the same paid action sent at the same time can both be charged (found in the 23 Dec review, not re-checked 24 Dec) | ⬜ | Me |
-| 14 | Voiceover on/off saved on the concept (a new field, like `music.included`; Pradeepraj's concept rules) and real voiceover play: today the switch works on the page only and play is off (section 58) | ⏸ With the voice picker | Me, Pradeepraj |
+| 14 | Voiceover on/off saved on the concept (a new field, like `music.included`; Pradeepraj's concept rules) and real voiceover play: today the switch works on the page only and play is off (section 58) | ✅ 29 Dec (section 80): switch saved on the concept (`voiceover.included`), voice plays, expired links refresh | Me, Pradeepraj |
 | 15 | **API: Storyboard back end lost in a merge** (Hemanth's `73dce09bf`, 24 Dec): stills by scene id across versions, one-scene regenerate and undo, Update scenes to match, 3 migrations, wallet charging, tests; also Santhosh's and Pradeepraj's changes in the same 16 files. Shows as: only scene 1's still after an edit (section 60) | ✅ 24 Dec: restored by PR #2078 (`2dc192a02`), checked on the local database (section 60.1); Hemanth to confirm ⬜ 🔗 | Me (PR), Hemanth (confirm) |
 
 ## 2. Flicks console
