@@ -28,12 +28,19 @@ They hold the AI gateway work (Seedance 2.5 and 2.6, Runway, Kling), creations p
 | 3 | Browser test with the TF user, Creations Create off then on | ✅ No problems reported |
 | 4 | Generate page: models, options per model, simulated generation | ✅ 8 models listed (Kling hidden, section 3a); simulated image job on seedream-5.5 succeeded, cost USD 0.00 |
 | 5 | Library and Job detail | ✅ List, filter, Details, Use as input on the image card. No previews: the simulated store gives no media links (expected). Same settings again only shows on failed jobs (backend rule), so not testable here |
-| 5a | Job detail: the round cover showed the video icon for image jobs with no picture | ✅ Fixed, uncommitted: one `kindIcon` field set when the job loads, used by the cover and the Type chip. 103/103, type check OK |
+| 5a | Job detail: the round cover showed the video icon for image jobs with no picture | ✅ Fixed: one `kindIcon` field set when the job loads, used by the cover and the Type chip. 103/103, type check OK. Committed and pushed `4b9ef9fd5` |
 | 6 | Send results to Pradeep in one message | ✅ Sent; Pradeep fixed the notes (section 5) |
 | 7 | Same check on the stage branch `feature/Flicks-ByteDance-stage-merge` | 🟡 Branch pulled and used for the Kling check below; the gateway code is the same as dev |
 | 8 | Pradeep's fixes: display names, Kling provider label (dev `4cd5df2ab`, stage `b8004b624`) | ✅ Seen in the browser: "BytePlus: Seedance 2.6", "Kling 3.0" |
 | 9 | Kling locally: `AI_GATEWAY_KLING_ENABLED` has no effect in simulated mode (only bytedance and runway stand-ins). Asked Pradeep to add a Kling stand-in | ✅ Pradeep added it (dev `ec1deface`, stage `3c7f060c8`, 740 gateway tests) |
 | 10 | Kling form in the browser (simulated): ratios, resolutions, durations, first frame only, estimate and a simulated job | ✅ All match |
+
+## 6. End of day (29 Dec)
+
+1. Console tested locally in simulated mode against Pradeep's combined dev branch and the stage branch's gateway: permissions, Generate (all 10 models, including Kling), Library and Job detail work.
+2. Found and reported: missing display names, the missing Kling label, and Kling not listing in simulated mode. Pradeep fixed all three (dev `ec1deface`, stage `3c7f060c8`); rechecked in the browser.
+3. Job detail cover icon fix pushed (`4b9ef9fd5`); console branch tip is now `4b9ef9fd5`.
+4. Open: Pradeep's open question on job visibility (own jobs vs all label jobs); no PR for the console branch yet.
 
 ## 5. Follow-up with Pradeep (29 Dec afternoon)
 
