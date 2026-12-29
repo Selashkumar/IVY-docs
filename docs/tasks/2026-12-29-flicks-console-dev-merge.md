@@ -23,10 +23,11 @@ They hold the AI gateway work (Seedance 2.5 and 2.6, Runway, Kling), creations p
 |---|---|---|
 | 1 | Local setup: ivy-api on `feature/Flicks-ByteDance-dev-merge` (`3ff362053`), ivy-app on `feature/Flicks-ByteDance-console-followups` (`d5d5cfc1f`), local API address (not committed) | ✅ |
 | 2 | Offline check of the new models' form (no network, no provider calls) | ✅ Console handles them with no change; two label gaps on the backend (section 3) |
-| 3 | Browser test with the TF user, Creations Create off then on | ✅ All work |
-| 4 | Generate page: all 10 models, options change per model, estimate shows (no paid Generate) | ✅ All work |
-| 5 | Library and Job detail: list, media and links | ✅ All work |
-| 6 | Send results to Pradeep in one message | ✅ Drafted (section 4) |
+| 1a | Backend and frontend start locally | ✅ |
+| 3 | Browser test with the TF user, Creations Create off then on | ⬜ To do |
+| 4 | Generate page: all 10 models, options change per model, estimate shows (no paid Generate) | ⬜ To do |
+| 5 | Library and Job detail: list, media and links | ⬜ To do |
+| 6 | Send results to Pradeep in one message | ⬜ After tasks 3 to 5; draft in section 4 to be filled with the real results |
 | 7 | Same check on the stage branch `feature/Flicks-ByteDance-stage-merge` | ⬜ Next |
 
 ## 3. What the offline check found
@@ -44,7 +45,7 @@ Backend label gaps (cosmetic):
 1. `seedance-2.6`, `seedance-2.6-flash`, `kling-3.0`, `kling-2.6` have no `displayName`, so the model list shows raw ids ("BytePlus: seedance-2.6", "kling-3.0").
 2. Kling is missing from `PROVIDER_LABELS` in `formCapabilities.js`, so the provider shows as "kling".
 
-## 4. Message to Pradeep
+## 4. Message to Pradeep (draft, not sent; results not tested yet)
 
 > Hi @Pradeep, I tested the console locally against feature/Flicks-ByteDance-dev-merge (3ff362053), with my branch feature/Flicks-ByteDance-console-followups (d5d5cfc1f).
 >
