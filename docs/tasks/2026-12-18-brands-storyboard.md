@@ -2551,6 +2551,10 @@ Closes A1, A2, B1, B2 and B5 from section 79. All checked by tests. Not checked 
 2. Stop the API, flip the switch: it turns back with the error.
 3. Pick a voice, edit a voiceover line: the out-of-date warning shows. Undo the edit: it goes.
 4. Pick a long voice for short scenes: the too-long warning shows with both lengths.
-5. Leave the page open over an hour (or wait for the link to expire), press play on voice and music: a spinner, then it plays.
+5. Expired link: leave the page open over an hour, press play on voice and music: a spinner, then it plays. Quicker, with a link that fails on purpose (Chrome DevTools):
+   1. F12, then Ctrl+Shift+P, "Show Network request blocking"; tick **Enable network request blocking**, add `storage.googleapis.com` (all voice and music audio; the API on localhost is not blocked).
+   2. Reload the page (so no audio is already loaded). In the Network tab, filter `selection`.
+   3. Play on the Voiceover card: a short spinner, **one** `voices/.../selection` read (200), then "We could not play the voiceover. Please try again." More than one read per press is a bug. Same on the Music card ("…the music…").
+   4. Untick the block, press play: it plays and the message goes. Leave blocking off afterwards.
 6. Leave a scene without a still: Make video is off with the reason; generate it: Make video turns on.
 7. With the API branch running, turn the voiceover off, then save the concept on Step 2 or run Update scenes: it stays off.
