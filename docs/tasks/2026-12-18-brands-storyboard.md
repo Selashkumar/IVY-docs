@@ -2582,3 +2582,20 @@ Unlikely from one page (the pop-up has a starting guard; Generate all sends one 
 3. For Pradeepraj with video generation: where the format comes from (a campaign field, or from platforms: YouTube 16:9, others 9:16, as Step 4's `formatDefaults`), stills drawn in it, Make video sends it (a list for several platforms), one agreed list.
 
 **81.3 db.js (A14)**: registering `brand_storyboard_scene_updates` is two lines after `db.brand_concept_media` in `src/config/db.js`; safe (no associations, sync off, table from its migration). Then the lazy `table()` in `updateScenesService.js` goes. Message drafted for Vigneshwaran (owner; Alwin added the Brands block).
+
+## 82. To ask in person (29 Dec)
+
+Points for each owner, to raise face to face (no Slack messages).
+
+| Who | Point | Gap |
+|---|---|---|
+| Pradeepraj | I added an optional `voiceover: { included }` to the concept next to `music` (`conceptRules.js`, `conceptService.js`). On unless turned off; a save that leaves it out keeps it, so Step 2 and Update scenes are not affected; AI schema unchanged | A1 |
+| Pradeepraj | Video format: campaigns have none (Step 1 stores platforms; stills always 9:16; Step 4 ratio per booked deliverable). Where should it come from (a campaign field, or platforms: YouTube 16:9, others 9:16)? Stills drawn in it? Make video sends it (a list for several platforms)? One list: stills and Flick 9:16 / 1:1 / 16:9, Step 4 also 4:5 | B4 |
+| Pradeepraj | `BrandConceptsService`: `toApi`, `conceptFromApi`, `imageSrc` used by the Storyboard through bracket access; `storyboard_image`, `update_scenes` missing from `ConceptQuoteAction`; `generateStoryboard`, `generateJingle`, `removeJingle` unused. 5 Brands API tests fail on the shared branch (concept media, jingle, update_scenes quote) | A13 |
+| Hemanth | The header reads the balance every 15 s on every Brands page (`iconheader.component.ts`, `interval(15000)`): slower, skip while the tab is hidden, or remove (pages already refresh after each paid action) | A11 |
+| Hemanth | `creditWalletService.js` `withLock` releases the lock before the transaction commits: two different actions at once could overspend the balance (the same key can't charge twice) | 81.1 |
+| Hemanth | Confirm the Storyboard API restore in PR #2078 | A10 |
+| Vigneshwaran | May I add 2 lines to `src/config/db.js` after `db.brand_concept_media` to register `brand_storyboard_scene_updates` (then remove the lazy setup in `updateScenesService.js`)? No associations, sync off, table from its migration | A14 |
+| Alwin | Campaigns load for the owner only: is organisation / brand access planned, and does the Storyboard need anything for it? | A4 |
+| Shanmugam | Two copies of the audio waveform component (pickers and Storyboard cards): keep one? Large FLAC files are slow for the wave and preview: a smaller preview file (mp3) from the API? | A16 |
+| Vernon | "Edited" badge per scene: needed? | A5 |
