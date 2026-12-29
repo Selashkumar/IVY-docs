@@ -2529,7 +2529,7 @@ Closes A1, A2, B1, B2 and B5 from section 79. All checked by tests. Not checked 
 **80.2 Voiceover warnings (B1, B2)**, branch `feature/brands-voiceover-warnings`, commit `0e4bdd4fc`
 1. Out of date: "Your scenes changed since this voiceover was made. Generate it again to match." when the saved voice's text no longer matches `voiceoverScript(scenes)` (spaces and case ignored).
 2. Too long: "Your voiceover is longer than your video (Xs of Ys). Shorten the voiceover lines or lengthen the scenes." when longer by more than 0.5 s.
-3. `toVoiceWarning` in `view.ts`, worked out in `toStoryboardView`; `pickedVoiceSelection` for a new pick. The audio card has a new optional `warning` input, in the red `section-error-msg` style (there is no amber colour). The API saves the voice text trimmed, the same as the page sends it.
+3. `toVoiceWarning` in `view.ts`, worked out in `toStoryboardView`; `pickedVoiceSelection` for a new pick. The audio card has a new optional `warning` input, shown with the form fields' own error line (global `.floating-blk.err .field-error`), as the user asked after seeing it in the browser. The API saves the voice text trimmed, the same as the page sends it.
 
 **80.3 Expired audio links (A2)**, branch `feature/brands-audio-link-refresh`, commit `025579473`
 1. When play fails after the 1-hour link has expired, the card asks for a new link once per play press (`linkExpired`, spinner through the `refreshing` input).
