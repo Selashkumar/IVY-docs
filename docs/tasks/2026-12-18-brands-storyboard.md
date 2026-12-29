@@ -2558,3 +2558,27 @@ Closes A1, A2, B1, B2 and B5 from section 79. All checked by tests. Not checked 
    4. Untick the block, press play: it plays and the message goes. Leave blocking off afterwards.
 6. Leave a scene without a still: Make video is off with the reason; generate it: Make video turns on.
 7. With the API branch running, turn the voiceover off, then save the concept on Step 2 or run Update scenes: it stays off.
+
+## 81. Checks: double charge, video format, db.js (29 Dec)
+
+Read and tested only; no code changed. The card error line under the audio cards now uses the form field error line too (section 80.2).
+
+**81.1 Two confirmations of one paid action at once (A15)**
+
+| Case | Result |
+|---|---|
+| Same key twice at once (still, Update scenes) | Safe: one charge. Row first (unique index on concept + key), then charge |
+| Same key replayed after success | Safe: 200, no charge |
+| Refused charge | Safe: row removed, nothing refunded |
+| Two **different** keys for the same concept at once, still | **Not safe:** both pass the busy check (a count, then an insert later), both charged and both drawn. Scratch test: 2 × 202, 30 credits for 2 stills |
+| Two different keys at once, Update scenes | Both charged and both call the model; the version save lets one win, the other gets 409 and a refund. Net charge right, one wasted model call |
+
+Unlikely from one page (the pop-up has a starting guard; Generate all sends one scene at a time), possible with two tabs or two users. Suggested fix (our code: `startPaidStill` in `mediaService.js`, `updateScenesService.js`): after inserting the row and before charging, if an older row for the concept is still drawing / running, remove this row and answer 409. Not applied. Also found (Hemanth's wallet, low): `withLock` releases its lock before the transaction commits.
+
+**81.2 Video format (B4)**
+
+1. No campaign format today: Step 1 stores platforms only. Stills are always 9:16 (the page sends no ratio; `mediaConfig` default). Step 4 has a ratio per booked deliverable (Step 3); IVY-generated campaigns have no bookings, so nothing sets one.
+2. Lists differ: stills and Flick allow 9:16, 1:1, 16:9; Step 4 also 4:5.
+3. For Pradeepraj with video generation: where the format comes from (a campaign field, or from platforms: YouTube 16:9, others 9:16, as Step 4's `formatDefaults`), stills drawn in it, Make video sends it (a list for several platforms), one agreed list.
+
+**81.3 db.js (A14)**: registering `brand_storyboard_scene_updates` is two lines after `db.brand_concept_media` in `src/config/db.js`; safe (no associations, sync off, table from its migration). Then the lazy `table()` in `updateScenesService.js` goes. Message drafted for Vigneshwaran (owner; Alwin added the Brands block).
