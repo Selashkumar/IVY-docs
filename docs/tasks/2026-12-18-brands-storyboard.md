@@ -2477,3 +2477,41 @@ From Shanmugam's note: the API now saves each concept's voiceover (the last "Use
 6. Checks: ngc clean; Brands, components and shared specs 1008: 989 pass, 19 fail, all other developers' (known quote spec, "should create" tests, Clips `clipToDraft`). New tests: saved voice read and shown, none / failed read leaves the card empty, picker marks the saved voice, unavailable music text. Uncommitted. Local API needs a pull and its 2 new migrations to try it.
 
 **78.1 Play no longer ticks the card (28 Dec).** Bug from section 74: pressing play / pause ticked or unticked the card. The play button swaps its icon (play / pause / loading) at once, so when the click reached the card the clicked icon was no longer in the page and `closest('button, ...')` from it found nothing; the card took it as a card click. Fixed: `fromControl(e)` reads `e.composedPath()` (fixed when the click happened) for the card's controls. New test clicks the icon and removes it during the click, as the swap does. Checks: ngc clean; audio card and Storyboard specs 180 of 180. Local test data for the reload check: a saved test voice "Meera" on concept `01mahbqrq0y1jmrh2tpaabbrvr` (scratchpad `seed-saved-voice.js`, `remove` to clean up) and 1000 local test credits.
+
+## 79. Full gap list (29 Dec)
+
+Everything still open for the Storyboard in one place: gaps already discussed (from this page and [Pending](../pending.md) 1.2) and gaps found by reading the code on `brands/brands-campaign` (29 Dec) that nobody has raised yet. ⬜ open · ⏸ later · 🔗 someone else.
+
+**A. Discussed, still open**
+
+| # | Gap | Where it was found | Who |
+|---|---|---|---|
+| A1 | Voiceover on / off is not saved: `voiceOn = true` lives on the page only, so after a reload it is on again even if the brand turned it off. Music's switch is saved | Pending 1.2 item 14; code 29 Dec | ⬜ Me + Pradeepraj (new concept field, like `music.included`) |
+| A2 | Voice and music audio links are signed for 1 hour; a page left open longer can't play them until it is reloaded | Section 78, item 4 | ⬜ Me |
+| A3 | No approved storyboard version or snapshot, so edits made while a video job runs could change what it makes | Written task 18.5 | ⬜ With video generation |
+| A4 | Campaigns load for their owner only, not for others in the organisation or brand | Pending 1.2 item 5 | ⬜ 🔗 Alwin |
+| A5 | "Edited" badge per scene not built (no changed flag in the data) | Sections 2.9, 23 | ⬜ 🔗 Vernon to confirm |
+| A6 | "Edit your storyboard?" pop-up built but not wired: its entry point is on the page after the video | Section 32.3, item 7 | ⏸ Later |
+| A7 | Scene length allows 1–90 s; the video models' real limits are not confirmed | Written task 11.4 | ⬜ With video generation |
+| A8 | Credit numbers in two formats: Storyboard 100,000, Step 2 1,00,000 | Pending 1.2 item 10 | ⬜ The user's decision |
+| A9 | Field labels: transparent (now) or the Music page's grey label band | Pending 1.2 item 11 | ⬜ The user's decision |
+| A10 | Storyboard API restore (PR #2078) still to be confirmed | Pending 1.2 item 15 | ⬜ 🔗 Hemanth |
+| A11 | The header reads the credit balance every 15 s on every Brands page (`iconheader.component.ts`, `interval(15000)`), reported as repeated calls on the Storyboard. The Storyboard itself refreshes the balance only after a paid action | Report 29 Dec | ⬜ 🔗 Hemanth (his file) |
+| A12 | A real ElevenLabs voice not tested yet (no key locally; the local voice is a seeded test row) | Section 78.1 | ⬜ Me, on dev |
+| A13 | `BrandConceptsService`: methods used through bracket access, missing quote actions, unused calls; 3 failing backend media tests | Pending 1.2 items 7, 8 | ⬜ 🔗 Pradeepraj |
+| A14 | Register the Update scenes model in `db.js` | Pending 1.2 item 9 | ⬜ Me, with the owner of `db.js` |
+| A15 | Two confirmations of the same paid action at the same time: re-check now that `idempotency_key` is in place | Pending 1.2 item 13 | ⬜ Me |
+| A16 | Two copies of the audio waveform component; large FLAC files are slow for the wave and the preview | Shanmugam, 28 Dec | ⬜ 🔗 Shanmugam |
+| A17 | Flick screens switch to the common scene components | Pending 1.2 item 1 | ⏸ Future |
+
+**B. Found by analysis, not raised yet**
+
+| # | Gap | Why it matters | Suggested fix | Who |
+|---|---|---|---|---|
+| B1 | **The voiceover goes out of date with no warning.** Editing a voiceover line, moving, adding or deleting a scene, or Update scenes to match leaves the saved voice reading the old text in the old order | The video would speak lines that no longer match the scenes | The saved selection already returns `text`: compare it with `voiceoverScript(scenes)` and show "Your scenes changed since this voiceover was made. Generate it again." Front end only, our code | ⬜ Me |
+| B2 | **The voiceover can be longer than the video.** The selection gives `duration_seconds`; the page knows the scenes' total | The video would cut the voice off | Warn on the Voiceover card when the voice is longer than the scenes | ⬜ Me |
+| B3 | **Nothing hands the storyboard to video generation yet.** Make video only goes to the next step (`bar.goNext()`) | Video generation needs scene order and lengths, each still and visual, on-screen text, voice audio and on / off, music and on / off, format | Agree the hand-off with the video generation backend | ⬜ Me + Pradeepraj |
+| B4 | **No format on the Storyboard.** Flick asks for 16:9, 9:16 or 1:1; Brands Step 4 accepts 9:16, 1:1, 4:5, 16:9 | The video needs a format | Take it from the campaign (Step 1 placements?) or ask on the page | ⬜ To confirm |
+| B5 | **Making a video with missing stills.** To check: does Make video warn or block when some scenes have no still | Video models need a still per scene | Check `toMakeVideoView`; warn or block if not | ⬜ Me |
+
+**Next (own code, no wait):** B1, B2 and A2. B3 and B4 go to Pradeepraj with the video generation backend.
