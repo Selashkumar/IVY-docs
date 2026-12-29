@@ -2570,10 +2570,10 @@ Read and tested only; no code changed. The card error line under the audio cards
 | Same key twice at once (still, Update scenes) | Safe: one charge. Row first (unique index on concept + key), then charge |
 | Same key replayed after success | Safe: 200, no charge |
 | Refused charge | Safe: row removed, nothing refunded |
-| Two **different** keys for the same concept at once, still | **Not safe:** both pass the busy check (a count, then an insert later), both charged and both drawn. Scratch test: 2 × 202, 30 credits for 2 stills |
+| Two **different** keys for the same concept at once, still | **Was not safe (fixed, below):** both pass the busy check (a count, then an insert later), both charged and both drawn. Scratch test: 2 × 202, 30 credits for 2 stills |
 | Two different keys at once, Update scenes | Both charged and both call the model; the version save lets one win, the other gets 409 and a refund. Net charge right, one wasted model call |
 
-Unlikely from one page (the pop-up has a starting guard; Generate all sends one scene at a time), possible with two tabs or two users. Suggested fix (our code: `startPaidStill` in `mediaService.js`, `updateScenesService.js`): after inserting the row and before charging, if an older row for the concept is still drawing / running, remove this row and answer 409. Not applied. Also found (Hemanth's wallet, low): `withLock` releases its lock before the transaction commits.
+Unlikely from one page (the pop-up has a starting guard; Generate all sends one scene at a time), possible with two tabs or two users. Suggested fix (our code: `startPaidStill` in `mediaService.js`, `updateScenesService.js`): after inserting the row and before charging, if an older row for the concept is still drawing / running, remove this row and answer 409. **Fixed 29 Dec (uncommitted in ivy-api for review):** after the row is inserted and before the charge, an older drawing / running claim for the concept wins and this one is removed with a 409 (`mediaService.js` `startPaidStill`, `updateScenesService.js`). New tests send two confirmations at once and expect one 202/200, one 409, one charge; both fail without the fix. Brands API tests: 635 pass, the same 5 known failures. Also found (Hemanth's wallet, low): `withLock` releases its lock before the transaction commits.
 
 **81.2 Video format (B4)**
 
