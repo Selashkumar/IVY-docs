@@ -29,8 +29,18 @@ They hold the AI gateway work (Seedance 2.5 and 2.6, Runway, Kling), creations p
 | 4 | Generate page: models, options per model, simulated generation | ✅ 8 models listed (Kling hidden, section 3a); simulated image job on seedream-5.5 succeeded, cost USD 0.00 |
 | 5 | Library and Job detail | ✅ List, filter, Details, Use as input on the image card. No previews: the simulated store gives no media links (expected). Same settings again only shows on failed jobs (backend rule), so not testable here |
 | 5a | Job detail: the round cover showed the video icon for image jobs with no picture | ✅ Fixed, uncommitted: one `kindIcon` field set when the job loads, used by the cover and the Type chip. 103/103, type check OK |
-| 6 | Send results to Pradeep in one message | ⬜ Draft in section 4 |
-| 7 | Same check on the stage branch `feature/Flicks-ByteDance-stage-merge` | ⬜ Next |
+| 6 | Send results to Pradeep in one message | ✅ Sent; Pradeep fixed the notes (section 5) |
+| 7 | Same check on the stage branch `feature/Flicks-ByteDance-stage-merge` | 🟡 Branch pulled and used for the Kling check below; the gateway code is the same as dev |
+| 8 | Pradeep's fixes: display names, Kling provider label (dev `4cd5df2ab`, stage `b8004b624`) | ✅ Seen in the browser: "BytePlus: Seedance 2.6", "Kling 3.0" |
+| 9 | Kling locally: `AI_GATEWAY_KLING_ENABLED` has no effect in simulated mode (only bytedance and runway stand-ins). Asked Pradeep to add a Kling stand-in | ✅ Pradeep added it (dev `ec1deface`, stage `3c7f060c8`, 740 gateway tests) |
+| 10 | Kling form in the browser (simulated): ratios, resolutions, durations, first frame only, estimate and a simulated job | ✅ All match |
+
+## 5. Follow-up with Pradeep (29 Dec afternoon)
+
+1. 4:33 PM: display names and the Kling provider label fixed on both branches.
+2. Kling could not be shown locally: in simulated mode the backend only made fake stand-ins for bytedance and runway, and the model list keeps only models whose provider exists, so `AI_GATEWAY_KLING_ENABLED` had no effect. No `.env` change was made.
+3. 5:11 PM: Pradeep added `'kling'` to the simulated stand-ins (`src/ai-gateway/simulated/index.js`). Kling 3.0 and 2.6 now list with no key and no spend.
+4. Model names: Kling and Runway show without a "Provider:" prefix because their display names already start with the provider (existing console rule). Checked and kept as is; no change needed.
 
 ## 3. What the offline check found
 
