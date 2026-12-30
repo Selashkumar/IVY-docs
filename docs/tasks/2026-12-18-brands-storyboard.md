@@ -2630,3 +2630,23 @@ A read-only review of the Storyboard front end and our API parts, by an agent th
 | 17 | Low | Clicking anywhere on an audio card flips its switch and saves a new version | A stray click turns music or voiceover off | The user's call (asked for the whole card earlier) | Mine |
 
 **Already handled well:** one charge per paid action (claim first, older claim wins, scoped keys, body hash), access checks on every route, input limits on both sides, stills following their scene, cleanup on destroy, poll capped at 5 minutes, expired-link refresh, keyboard reorder, tests on both sides.
+
+## 84. Audio card toggles, Choose, Make video audio check (30 Dec)
+
+Asked today: the Voiceover and Music cards use toggles instead of checkboxes, the Add button says Choose, and Make video stops you when an audio card is on with nothing chosen.
+
+| What | Before | Now |
+| --- | --- | --- |
+| On/off control on each card | Brands checkbox (`.cbx-wrap`) | Toggle switch with the same values as the tables' on/off switch (36×20 track, 16px thumb, sparkle when on, faded while saving). Written as `.audio-card__toggle` in the card's own styles; the global and common-table styles are untouched. The input is still a checkbox with `role="switch"`, so the keyboard and screen readers work as before. |
+| Button when nothing is chosen | Add / "Add voiceover" | Choose / "Choose voiceover" (Change is unchanged once something is chosen) |
+| Empty card hints | "Add a voice…", "Add a track…" | "Choose a voice to read your scenes.", "Choose a track to play under your video." |
+| Make your video, voiceover on, no voice | Row said "Not chosen yet"; button on | Row still says "Not chosen yet"; button off with "Please choose a voice, or switch the voiceover off." |
+| Make your video, music on, no track | Same | Button off with "Please choose music, or switch the music off." |
+| Both on, both empty | Same | "Please choose a voice and music, or switch them off." |
+
+- The audio message comes before the stills message when both apply, in the same error line.
+- Files: `audio-card.component.html/.scss/.ts/.spec.ts`, `brand-storyboard.view.ts` (`audioMissingError` in `toMakeVideoView`), `brand-storyboard.component.html` and the view, page and component specs.
+- Checks: compile clean; Storyboard + audio card tests 215/215.
+- Not committed yet: for review in VS Code first.
+
+**To test in the browser:** open a Storyboard; both cards show a toggle. With the voiceover toggle on and no voice chosen, click Make video: the button is off and the voice message shows. Switch the voiceover off (or choose a voice): the message goes and the button turns on. Do the same for music.
