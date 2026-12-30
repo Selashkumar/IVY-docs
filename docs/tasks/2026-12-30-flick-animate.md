@@ -84,3 +84,25 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 1. Flick step 3: replace the placeholder `regenerateAnimation` with the batch (`AnimateBatch.price`), add Animate all and the popup (stash has a first version).
 2. Flick scenes give the batch `image` (signed link) and `videoPrompt`; drop `demo-scenes.ts`.
 3. Flick step 4: the clip preview from part 3.
+
+## 6. Console PR into dev (Pradeep 2:17 PM)
+
+**Ask:** the gateway backend is live on dev (`/api/ai-gateway` answers 401 without login), but the console pages are not in ivy-app dev (`/ai-gateway` on the dev site lands on `/dashboard`). Open a PR for `feature/Flicks-ByteDance-console-followups` into ivy-app `dev`; update it from dev first (192 commits behind) and run the tests. Keep building the Animate step on the same branch.
+
+**Dry run (30 Dec, nothing changed):**
+
+1. Console branch: 13 own commits (Pradeep's first console 10 and 15 Dec, then SK's 17 to 29 Dec), 192 behind dev.
+2. Merging dev in: **no conflicts** (`git merge-tree`).
+3. The branch adds 31 files, all new under `ai-gateway-console`, plus one line in `app.routes.ts` and `shared/api/ai-gateway.service.ts`.
+4. dev changed no `package.json`, lock file, `angular.json` or tsconfig since, so no reinstall.
+
+**Plan (to confirm with SK):**
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Put the uncommitted Animate part 1 aside (stash), switch ivy-app to the console branch | Claude |
+| 2 | Merge `origin/dev` into the console branch (merge commit, never a force push) | Claude, SK commits |
+| 3 | Type check, console tests, full test run, build | Claude |
+| 4 | SK checks `/ai-gateway` in the browser on the merged branch | SK |
+| 5 | SK pushes; PR `feature/Flicks-ByteDance-console-followups` into `dev` with the description Claude writes | SK |
+| 6 | Bring Animate part 1 back onto the console branch (Pradeep: same branch); the local `feature/flick-animate` branch (never pushed) is dropped | Claude |
