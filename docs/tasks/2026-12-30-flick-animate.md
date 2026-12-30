@@ -27,21 +27,24 @@ Pradeep will say when the backend part is ready.
 4. **Gateway input images:** a video's first frame must be either a gateway asset (`sourceAssetId`) or uploaded base64 (`data` + `mimeType`). External URLs are refused. The Flick scene still is a file in the music storage, which is neither.
 5. **Seedance 2.6** takes a first frame (plus last frame and references), 4 to 30 s, 720p/1080p/4k.
 
-## 3. Plan (to confirm)
+## 3. Plan (confirmed with Pradeep 12:37 PM)
 
 1. New branch from `feature/Flicks-ByteDance-console-followups`.
-2. Step 3, per scene: an Animate action that gets the estimate (Seedance 2.6, first frame = scene still, the scene's motion prompt, the chosen format, scene length), shows the cost, and on confirm starts the video job.
-3. Wait: poll the job until it succeeds or fails, with a progress state on the card; stop polling when the page closes.
-4. When it succeeds, the scene card plays the new clip (link from the gateway).
-5. Step 4: show the animated video(s).
-6. Simulated mode only; reuse `AiGatewayService` and the media-link helper, no new services where one exists. Tests for each part.
+2. Step 3 has one **Animate** button per scene and one **Animate all** button. Before anything starts, show the total estimated cost (`POST /estimate`, one per scene, added up), and start only after the user confirms.
+3. Request per scene: model `seedance-2.6-flash`, `aspectRatio: 'adaptive'`, first frame = the scene still as base64 (shrunk to a jpeg about 1280 px if over 2 MiB), prompt = the scene's motion prompt, sound off. No `labelId` (that is the record label and controls who sees usage).
+4. Settings sit in one constant so they are easy to change. Test values: **480p, 5 s** (about 0.25 USD per scene). Later: 720p, 10 s (about 1 USD per scene).
+5. Wait: poll the job until it succeeds or fails, show progress on the card, and stop polling when the page closes. The model allows at most 3 jobs at once (individual limit), so Animate all starts at most 3 at a time.
+6. When a job succeeds, the scene card plays the new clip (link from the gateway).
+7. Step 4 plays each scene's clip one after another. Joining them into one video is a later step.
+8. Simulated mode only ($0); real clips start once Sami deploys to dev and Pradeep switches generation on. Dev budget is 5 USD in total. Reuse `AiGatewayService` and the media-link helper. Tests for each part.
 
 ## 4. To ask in person
 
 | # | Who | Question | Answer |
 |---|---|---|---|
 | 1 | Pradeep | How does the scene still reach the gateway? It is a file in the music storage, and the gateway only takes a gateway asset or base64. Option A: the frontend downloads the still and sends base64. Option B: the backend accepts the Flick storage path. | ✅ Pradeep 10:58 AM: option A, no backend change. `images: [{ role: 'first_frame', mimeType, data }]`, data = base64. Limits: png, jpeg or webp, max 2 MiB, 64 to 6000 px; shrink a bigger image first (for example a 1280 px jpeg). Prompt = the scene's motion prompt. Check the browser can download the still from its signed link; if blocked, Pradeep fixes it on the backend |
-| 2 | Pradeep | Step 4 "show the video": no stitching exists. Show each scene's clip in step 4, or only one? | |
-| 3 | Pradeep | Animate one scene at a time, or one "Animate all" with one estimate for all scenes? | |
-| 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | |
-| 5 | Pradeep | Should Flick jobs be tagged (label, source "flick") so they can be told apart from console jobs? | |
+| 2 | Pradeep | Step 4 "show the video": no stitching exists. Show each scene's clip in step 4, or only one? | ✅ 12:37 PM: each scene's clip one after another; joining into one video is a later step |
+| 3 | Pradeep | Animate one scene at a time, or one "Animate all" with one estimate for all scenes? | ✅ 12:37 PM: both, one Animate per scene and Animate all; show the total estimated cost (`POST /estimate`) before it starts |
+| 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | ✅ 12:37 PM: dev budget is 5 USD in total; 720p / 10 s is about 1 USD per scene. Make resolution and duration easy to change; test at 480p / 5 s (about 0.25 USD per scene). Sound off. Model `seedance-2.6-flash`, `aspectRatio: 'adaptive'` |
+| 5 | Pradeep | Should Flick jobs be tagged (label, source "flick") so they can be told apart from console jobs? | ✅ 12:37 PM: do not use `labelId` (record label, controls who sees usage). No tag field today; Pradeep can add `source: "flick"` if needed. Not needed for now |
+| 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ⬜ check to run by SK |
