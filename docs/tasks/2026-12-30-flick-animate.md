@@ -40,7 +40,7 @@ Pradeep will say when the backend part is ready.
 
 | # | Who | Question | Answer |
 |---|---|---|---|
-| 1 | Pradeep | How does the scene still reach the gateway? It is a file in the music storage, and the gateway only takes a gateway asset or base64. Option A: the frontend downloads the still and sends base64. Option B: the backend accepts the Flick storage path. | |
+| 1 | Pradeep | How does the scene still reach the gateway? It is a file in the music storage, and the gateway only takes a gateway asset or base64. Option A: the frontend downloads the still and sends base64. Option B: the backend accepts the Flick storage path. | ✅ Pradeep 10:58 AM: option A, no backend change. `images: [{ role: 'first_frame', mimeType, data }]`, data = base64. Limits: png, jpeg or webp, max 2 MiB, 64 to 6000 px; shrink a bigger image first (for example a 1280 px jpeg). Prompt = the scene's motion prompt. Check the browser can download the still from its signed link; if blocked, Pradeep fixes it on the backend |
 | 2 | Pradeep | Step 4 "show the video": no stitching exists. Show each scene's clip in step 4, or only one? | |
 | 3 | Pradeep | Animate one scene at a time, or one "Animate all" with one estimate for all scenes? | |
 | 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | |
