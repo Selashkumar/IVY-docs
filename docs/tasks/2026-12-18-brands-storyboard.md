@@ -2689,3 +2689,12 @@ Santhosh reviewed Dev and sent 17 points plus small text changes. On the Storybo
 - Make your video's stills message now names the scenes: "Scene 1 has no still yet. Generate it first." / "Scenes 1, 3 have no still yet. Generate them first." (was "1 scene has no still yet. Generate the missing stills first.").
 
 **To test in the browser:** (1) A campaign made with "Let IVY Amplify create for me": the bar marks Create, the badge says Step 3 of 4, the button says Continue, and Make video goes to the Create video page. (2) An older campaign or an IVY + influencers one: the bar marks Creative concepts, as before, and Make video goes to Influencers. (3) A brief with Hindi as its first language: Choose (or Change) on the Voiceover card opens the picker with the Language filter on Hindi.
+
+## 87. Done needed two clicks after typing (30 Dec)
+
+Found when testing on dev: on a scene (or the idea card), type in a field, then click Done. The first click only saved; Done needed a second click.
+
+1. Cause: pressing Done takes focus from the field. Leaving a field saves, so "Saving…" appears next to Done and moves it before the click finishes, so the click is lost.
+2. Fix: the Done button keeps the focus in the field on mousedown. One click on Done now saves the change and closes. Leaving a field another way still saves as before.
+3. Files: `media-edit-row.component.html` and `storyboard-idea.component.html`, plus a test in each spec ("one click on Done after typing").
+4. Branch `feature/brands-storyboard-done-click` from `brands/brands-campaign`. Tests: 215/215.
