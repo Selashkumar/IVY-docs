@@ -106,3 +106,29 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | 4 | SK checks `/ai-gateway` in the browser on the merged branch | SK |
 | 5 | SK pushes; PR `feature/Flicks-ByteDance-console-followups` into `dev` with the description Claude writes | SK |
 | 6 | Bring Animate part 1 back onto the console branch (Pradeep: same branch); the local `feature/flick-animate` branch (never pushed) is dropped | Claude |
+
+## 7. Pradeep's answers on the console screen and the UI (3:53 PM)
+
+1. **Yes, build and test it as the console screen first** (`/ai-gateway/animate`) with the same service, so it moves into Flick step 3 and 4 later. **Do not wait for that move to open the PR:** the frontend must reach dev before real clips can run.
+2. **Expected in the UI:**
+   1. Total estimate (done in part 1) and a progress line, like "2 of 3 ready".
+   2. A clear error on a failed clip, with **Try again**.
+   3. Try again uses a **new** idempotency key; a network retry reuses the **same** key.
+   4. Animate buttons disabled while a clip runs, to avoid double starts (done in part 1).
+   5. `estimateToken` from `/estimate` passed into `/videos` (done in part 1).
+   6. Optional: usage against the 5 USD budget (`GET /usage`).
+3. **Not needed now:** no model, resolution or length pickers (fixed in the service); no cancel button (no cancel route).
+4. **First real run: one scene only**, not all three. Generation is switched **on** in dev; the budget is 5 USD in total.
+
+### Updated plan
+
+| # | Step | Who | Status |
+|---|---|---|---|
+| 1 | Console branch updated from dev (merge, no conflicts); tsc, console tests 103/103, full suite (same 162 failures as plain dev), build | Claude | ✅ |
+| 2 | Browser check of the console on the merged branch | SK | ⬜ |
+| 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
+| 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ⬜ |
+| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ⬜ |
+| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ⬜ |
+| 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
+| 8 | Move into Flick step 3 and 4 | later | ⬜ |
