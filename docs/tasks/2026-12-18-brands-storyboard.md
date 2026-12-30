@@ -2651,3 +2651,23 @@ Asked today: the Voiceover and Music cards use toggles instead of checkboxes, th
 - Not committed yet: for review in VS Code first.
 
 **To test in the browser:** open a Storyboard; both cards show a toggle. With the voiceover toggle on and no voice chosen, click Make video: the button is off and the voice message shows. Switch the voiceover off (or choose a voice): the message goes and the button turns on. Do the same for music.
+
+## 85. Scene length at least 4 seconds (30 Dec)
+
+Asked today: scenes start at 4 seconds, because each scene becomes its own video clip (Create video requirements). The user chose **strict everywhere**: the API refuses any scene under 4 seconds, old concepts included.
+
+| Where | Before | Now |
+| --- | --- | --- |
+| App limit `SCENE_LIMITS.minSeconds` (`shared/scenes/scene.model.ts`) | 1 | 4: the length dropdown lists 4–90 s |
+| API `conceptRules.js` `min_scene_seconds` | 1 | 4: a save with a shorter scene is 422 "Each scene is 4 to 90 seconds long." on that scene's length |
+| AI concepts | Could return 1–3 s scenes | Checked by the same rule, so a short scene goes back to the AI in the retry note; the schema's scene `duration_seconds` now says "from 4 to 90" so it gets it right the first time |
+| Make your video | No length check | Off with "Scene N is under 4 seconds. Make it 4 seconds or longer." (or "Scenes 1, 3 are …"), before the stills message |
+
+- Effect of strict on old concepts: a concept saved earlier with a scene under 4 s can't be saved (edits, reorder, voice or music switch) until every short scene's length is changed to 4 s or more. The row shows the API's length error.
+- Not changed: Step 4 brief rules (`briefRules.js`, 1–90 s, someone else's flow); the 90 s maximum.
+- Checks: app compile clean, Storyboard + audio card + edit row + length dropdown + scenes tests 250/250 (the two dropdown tests now expect 4–90 s); API Brands 638 pass with the same 5 known failures; the new API test fails without the rule change and passes with it.
+- Not committed yet: for review in VS Code first.
+
+**To test in the browser:** open a Storyboard and open a scene's length dropdown: it starts at 4s. For an old concept with a 1–3 s scene, Make video shows the "under 4 seconds" message, and saving any change shows the length error until that scene is 4 s or longer.
+
+**Asked Alwin (Slack, 30 Dec):** why 90 s per scene; the AI usually gives about 6 scenes and a new scene starts at 5 s, but 6 × 90 s is 9 minutes and 12 × 90 s is 18 minutes; the AI check caps the total at 180 s but a brand's own edits have no total cap. What should the maximum length of the whole video be (3, 10 or 20 minutes)? And can the per-scene maximum come down if the video model's clip limit is shorter?
