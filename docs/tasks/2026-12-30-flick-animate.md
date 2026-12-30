@@ -55,6 +55,8 @@ Pradeep will say when the backend part is ready.
 | 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ✅ Yes, locally (30 Dec): the screen downloaded all three stills and sent them as the first frame; the clips were made. Check again on dev at the first real run |
 | 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ✅ 1:02 PM: build on the console branch's demo page and call the gateway (`/estimate`, `/videos`, `/jobs`), not the old Seedance code. Keep the gateway calls in one small service so they can move to the real Flick page later. Not Shanmugam's branch (steps 1–2 only, older). Bringing `feature/seedance-flick` up to date and onto the gateway is phase 2, not now |
 | 8 | Pradeep | The gateway allows 10 clip starts per hour and 40 per day per person (`generate` limit, simulated runs count too); SK hit it while testing locally. In Flick a song can have many scenes, and Try again is a new start. Is 10 per hour right for real users, or should Flick scenes have their own limit? Should the screen show when starting is possible again (the 429 has a retry time)? | ⬜ |
+| 9 | Pradeep | On dev (after #1733 merged) Animate failed with "Choose a label.": SK's dev account has several gateway labels and Animate sent no labelId. Fix built (below): Animate uses the label chosen in the app's top-left selector. OK with you? (Earlier answer was "no labelId".) | ⬜ to confirm |
+| 10 | Pradeep, Vernon | Global admins and `access_scope=all` users get no labels in the gateway (labelsDb: "adds nothing"). With the top-left label (and later the song's label) they get "You cannot use this label." for labels they are not assigned to. Should global admins be allowed to make jobs for any label? That is a backend access change and needs Vernon's OK | ⬜ |
 
 ## 5. Work
 
@@ -173,3 +175,18 @@ Built on the console branch `feature/Flicks-ByteDance-console-followups` (Pradee
 2. `ng serve --port 3200 --proxy-config <local proxy file>`: the proxy sends `/api` to `http://localhost:4000` and drops the `/api` prefix, so the relative clip links load. The file is kept outside the repo.
 3. Test tags in a prompt: `[sim:fail]` (clip fails), `[sim:slow]` (takes about 18 s).
 4. When the start limit is hit (429 with `Retry-After`), wait, or on the own local machine clear the own `aigw:rl:generate:*` counters in the local Redis (a script that refuses to run when Redis is not local). Never on a shared Redis, and the limit itself is not changed.
+
+## 9. Label fix (30 Dec, after #1733 merged)
+
+**Problem on dev:** Animate showed "Choose a label." in the price popup. The gateway's `chooseLabel` refuses a job without a `labelId` when the user has more than one gateway label (0 labels: personal job; 1: that label). SK's local account had at most one, so it worked locally.
+
+**How the gateway decides the labels:** labels the user owns or is assigned to, plus everything under them, at most 500. Global admin and `access_scope=all` add nothing (row 10).
+
+**Fix (SK's decision: use the app's top-left label selector, as every screen does):** branch `feature/Flicks-animate-label` from dev (`2a8850d37`), uncommitted for SK's review.
+
+1. `src/app/shared/flick/flick-label.ts` (new): one rule. A label chosen in the top-left selector (`label:<id>`, or an organisation's `org:<id>`, read with `CommonServiceService.getSelectedOrganisationId()`) is used. With "All" or a partial organisation: 0 or 1 gateway labels, the server decides; several, Animate is off with "Choose one label in the top-left selector to animate."
+2. `FlickAnimateService.plan(image, prompt, labelId)` sends the label in the price, so the same label is in the start (the gateway's request hash includes it).
+3. `AnimateBatch.price(list, labelId)`; "Check the price again" keeps the label.
+4. Screen: "Label: <name>" under the heading and in the price popup. Registers with the app's `LabelSwitchService`, so a switch in the top-left selector keeps the screen open, moves Animate to the new label, and closes an open price popup (a price is for one label). Running clips carry on.
+5. Checks: tsc clean; console and Flick tests 177/177 (new: label rule 3, service 1, batch 1, screen 4); development build OK.
+6. At the move into Flick: the label comes from the song's own label, not the selector.
