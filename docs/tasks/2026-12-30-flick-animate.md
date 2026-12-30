@@ -130,7 +130,7 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
 | 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge committed locally (`c517b0ecb`), part 1 back and browser-tested; SK commits |
 | 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ✅ browser-tested by SK 30 Dec (uncommitted) |
-| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | 🟡 built (uncommitted), 168/168 tests, build OK; browser test by SK to do |
+| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ✅ browser-tested by SK 30 Dec (local, simulated, with the proxy) |
 | 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
 | 8 | Move into Flick step 3 and 4 | later | ⬜ |
 
@@ -149,3 +149,4 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 3. Tests: `clip-sequence.spec.ts` (8) and 2 screen tests. Console plus shared Flick: 168/168. Development build complete.
 4. Changing a test image: the stills are the `imagePath` values in `src/app/shared/flick/demo-scenes.ts`, signed from storage. Point one at another image in storage (and change its prompt), or replace the file in storage (affects everyone on dev, needs storage access). PNG, JPEG or WebP, at least 64 px; big images are shrunk to a 1280 px JPEG.
 5. Local testing notes (30 Dec): clip links are relative (`/api/...`), so local `ng serve` needs a proxy sending `/api` to the backend on port 4000 (local-only file, not in the repo), otherwise the cards say "The preview could not be loaded". The 10-starts-per-hour limit also applies to simulated runs; Preview test to be done with 2 scenes after the hour resets.
+6. Part 3 browser test (30 Dec): the start counters in local Redis were cleared first (SK's own local machine, simulated, a test-only step; no code or `.env` change). Preview played the ready clips one after another, Pause and the return to the start worked.

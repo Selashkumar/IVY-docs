@@ -9,3 +9,4 @@ tags: [docs]
 - Part 1 built on `feature/flick-animate`: new console screen **Animate scenes** (`/ai-gateway/animate`) with the 3 demo scenes, Animate / Animate all, a price popup and Confirm; one small Flick gateway service with one settings block; a scene-still reader (base64, shrink to a 1280 px jpeg when needed). 144/144 tests, build OK. Browser test to do.
 - Details: [Flick animate 30 Dec](@site/docs/tasks/2026-12-30-flick-animate.md).
 - Animate scenes part 2 browser-tested; part 3 built: a Preview that plays the ready clips one after another (the Flick step 4 preview), uncommitted.
+- Animate scenes part 3 (Preview) browser-tested.
