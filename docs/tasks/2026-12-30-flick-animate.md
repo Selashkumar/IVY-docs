@@ -27,6 +27,11 @@ Pradeep will say when the backend part is ready.
 4. **Gateway input images:** a video's first frame must be either a gateway asset (`sourceAssetId`) or uploaded base64 (`data` + `mimeType`). External URLs are refused. The Flick scene still is a file in the music storage, which is neither.
 5. **Seedance 2.6** takes a first frame (plus last frame and references), 4 to 30 s, 720p/1080p/4k.
 
+6. **Earlier Flick branches, not merged anywhere (found 30 Dec before building):**
+   1. `feature/seedance-flick` (Pradeep, 30 Nov), in both ivy-app and ivy-api. ivy-app: real Flick project wiring in the music-flick page (scenes, stills, clips and final video from the backend, through short-lived links), scene actions, project and scene editor pages, about 7,900 lines with tests. ivy-api: Seedance clip generation, stitching, storage, media links, scene regenerate/cancel/move/duplicate.
+   2. `feature/flick-ai-video` (Shanmugam, 27 Nov), in both repos: steps 1 and 2 against `/productlist/.../flick/projects` (create project, poll, edit prompt, regenerate, duplicate, delete, reorder scenes).
+   3. dev, stage, main and the console branch still have only the demo wizard. Building step 3 on the demo scenes would not fit either branch, so the base is a question for Pradeep (row 7 below).
+
 ## 3. Plan (confirmed with Pradeep 12:37 PM)
 
 1. New branch from `feature/Flicks-ByteDance-console-followups`.
@@ -48,3 +53,4 @@ Pradeep will say when the backend part is ready.
 | 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | ✅ 12:37 PM: dev budget is 5 USD in total; 720p / 10 s is about 1 USD per scene. Make resolution and duration easy to change; test at 480p / 5 s (about 0.25 USD per scene). Sound off. Model `seedance-2.6-flash`, `aspectRatio: 'adaptive'` |
 | 5 | Pradeep | Should Flick jobs be tagged (label, source "flick") so they can be told apart from console jobs? | ✅ 12:37 PM: do not use `labelId` (record label, controls who sees usage). No tag field today; Pradeep can add `source: "flick"` if needed. Not needed for now |
 | 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ⬜ check to run by SK |
+| 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ⬜ asked on Slack |
