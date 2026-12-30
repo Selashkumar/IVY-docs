@@ -57,18 +57,30 @@ Pradeep will say when the backend part is ready.
 
 ## 5. Work
 
-Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`), built in a separate worktree first, then moved into `ivy-app` for the browser test (the Storyboard work was already committed). ivy-api switched to `feature/Flicks-ByteDance-dev-merge` (`ec1deface`) for the test. `environment.ts` stays local and is never committed.
+**Rule (SK, 30 Dec):** Flicks work is built and tested inside the `/ai-gateway` console, never on the Flick page. The finished code is swapped into the Flick page at the end. (A first version wired straight into `music-flick` was taken out and stashed as "Flick page step 3 wiring (for the final swap)"; the Flick wizard also needs IVY label access, which blocked the browser test.)
+
+Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`). ivy-api on `feature/Flicks-ByteDance-dev-merge` (`ec1deface`) for the test; switch back to `brands/brands-campaign` after. `environment.ts` stays local and is never committed.
 
 | Part | What | Status |
 |---|---|---|
-| 1 | Price and start: Animate per scene and Animate all open a price popup (each scene's price, the total); Confirm starts the clips | 🟡 built, 134/134 tests, build OK; browser test by SK to do |
+| 1 | New console screen **Animate scenes** (`/ai-gateway/animate`): the 3 demo scenes as Flick step 3 cards; Animate per card and Animate all open a price popup (each price, the total); Confirm starts the clips | 🟡 built, 144/144 tests, build OK; browser test by SK to do |
 | 2 | Wait: poll each job, card shows progress, at most 3 clips running; play the clip when ready | ⬜ |
-| 3 | Step 4 plays each scene's clip one after another | ⬜ |
+| 3 | Preview playing each scene's clip one after another (what Flick step 4 will show) | ⬜ |
+| 4 | Swap into the Flick page (steps 3 and 4) | ⬜ at the end, when SK says |
 
 ### Part 1: what was built
 
-1. `src/app/shared/flick/flick-animate.service.ts`: the one small service. `FLICK_ANIMATE_SETTINGS` (`seedance-2.6-flash`, 480p, 5 s, `adaptive`, no sound) is the only place to change settings. `plan(imageUrl, prompt)` reads the still and gets the estimate; the body carries the estimate token and its own idempotency key. `start(plan)` sends exactly the priced request. No `labelId`.
+1. `src/app/shared/flick/flick-animate.service.ts`: the one small gateway service. `FLICK_ANIMATE_SETTINGS` (`seedance-2.6-flash`, 480p, 5 s, `adaptive`, no sound) is the only place to change settings. `plan(imageUrl, prompt)` reads the still and gets the estimate; the body carries the estimate token and its own idempotency key. `start(plan)` sends exactly the priced request. No `labelId`.
 2. `src/app/shared/flick/scene-frame.ts`: downloads the still, keeps a png/jpeg/webp within 2 MiB and 6000 px as it is, otherwise redraws it as a jpeg of at most 1280 px; returns base64 without the prefix. Errors: "could not be downloaded" (blocked or expired link) and "could not be read".
-3. Flick page step 3: the card button is now **Animate** (disabled while that scene's clip runs); **Animate all** in the bottom bar skips scenes already running. The app's confirm popup lists each scene's price or why it cannot be animated (image not loaded, no prompt, download blocked, gateway message), the total, and **Confirm and animate**. Pricing and starting run 3 at a time. An expired price (15 min) is not sent; the popup offers **Check the price again**. After Confirm the card's time line shows the job state ("Waiting to start", "Animating…"). Cancel and leaving the page stop pricing.
-4. Reused: `AiGatewayService`, the console's `errorMessage`, `formatUsd` and `isTerminal`, the app popup (`popup-blk`).
-5. Tests: `scene-frame.spec.ts`, `flick-animate.service.spec.ts`, `music-flick-animate.spec.ts` (31 Flick tests with the existing signing spec; 134 with the console).
+3. `src/app/shared/flick/demo-scenes.ts`: the 3 demo scenes (storage path of the still, prompt), the same as the Flick wizard's demo. Removed at the swap.
+4. `ai-gateway-console/animate-batch.ts`: the price-and-start logic as a plain class (no template), so the Flick page can use it at the swap. Prices and starts 3 at a time; skips scenes already running; an expired price (15 min) is not sent ("Check the price again"); a scene that fails shows its own message; `destroy()` stops everything.
+5. `ai-gateway-console/animate.component.*`: the screen, OnPush, no template getters. Uses the Flick style file (as Library and Generate do), so the cards look like Flick step 3. Stills signed in one request (`getMusicFileSignedUrls`, login only). Buttons work only with a known mode (simulated or live) and the Creations Create permission, like Flick it!; otherwise they are off with the reason.
+6. Console shell: new header button **Animate scenes** (same Creations Create rule as Usage); route `animate`.
+7. Reused: `AiGatewayService`, the console's `errorMessage`, `formatUsd`, `isTerminal`, `gatewayMode`, `generateBlockedState`, the app popup (`popup-blk`), Flick card classes, `app-lottie-loader`.
+8. Tests: `scene-frame.spec.ts`, `flick-animate.service.spec.ts`, `animate-batch.spec.ts`, `animate.component.spec.ts`, plus `create-permission.spec.ts` for the new button. Console + Flick + shared: 144/144.
+
+### Swap list (for part 4)
+
+1. Flick step 3: replace the placeholder `regenerateAnimation` with the batch (`AnimateBatch.price`), add Animate all and the popup (stash has a first version).
+2. Flick scenes give the batch `image` (signed link) and `videoPrompt`; drop `demo-scenes.ts`.
+3. Flick step 4: the clip preview from part 3.
