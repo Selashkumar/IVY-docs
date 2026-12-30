@@ -2583,6 +2583,8 @@ Unlikely from one page (the pop-up has a starting guard; Generate all sends one 
 
 **81.3 db.js (A14)**: registering `brand_storyboard_scene_updates` is two lines after `db.brand_concept_media` in `src/config/db.js`; safe (no associations, sync off, table from its migration). Then the lazy `table()` in `updateScenesService.js` goes. Message drafted for Vigneshwaran (owner; Alwin added the Brands block).
 
+**81.4 Secret-like test values (30 Dec).** Hemanth's scan flagged `__tests__/unit/brand-concept-media-api.test.js`. The values were fake (no real key): `OPENAI_API_KEY = 'sk-test'`, `ACCESS_TOKEN_SECRET = 'test-secret'`, and `'sk-secret'` in the test that checks a key in an error message is never shown. Renamed to `test-openai-key`, `test-token-signing-value`, `hidden-key-value`; the tests behave the same (89 pass, the same 4 known failures). Uncommitted in ivy-api with the rest.
+
 ## 82. To ask in person (29 Dec)
 
 Points for each owner, to raise face to face (no Slack messages).
