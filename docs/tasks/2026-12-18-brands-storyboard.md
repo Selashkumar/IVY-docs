@@ -2499,8 +2499,8 @@ Everything still open for the Storyboard in one place: gaps already discussed (f
 | A11 | The header reads the credit balance every 15 s on every Brands page (`iconheader.component.ts`, `interval(15000)`), reported as repeated calls on the Storyboard. The Storyboard itself refreshes the balance only after a paid action | Report 29 Dec | ⬜ 🔗 Hemanth (his file) |
 | A12 | A real ElevenLabs voice not tested yet (no key locally; the local voice is a seeded test row) | Section 78.1 | ⬜ Me, on dev |
 | A13 | `BrandConceptsService`: methods used through bracket access, missing quote actions, unused calls; 3 failing backend media tests | Pending 1.2 items 7, 8 | ⬜ 🔗 Pradeepraj |
-| A14 | Register the Update scenes model in `db.js` | Pending 1.2 item 9 | ⬜ Me, with the owner of `db.js` |
-| A15 | Two confirmations of the same paid action at the same time: re-check now that `idempotency_key` is in place | Pending 1.2 item 13 | ⬜ Me |
+| A14 | Register the Update scenes model in `db.js` | Pending 1.2 item 9 | ⬜ 🔗 Vigneshwaran (section 82) |
+| A15 | Two confirmations of the same paid action at the same time: re-check now that `idempotency_key` is in place | Pending 1.2 item 13 | ✅ 29 Dec (section 81.1) |
 | A16 | Two copies of the audio waveform component; large FLAC files are slow for the wave and the preview | Shanmugam, 28 Dec | ⬜ 🔗 Shanmugam |
 | A17 | Flick screens switch to the common scene components | Pending 1.2 item 1 | ⏸ Future |
 
@@ -2601,3 +2601,32 @@ Points for each owner, to raise face to face (no Slack messages).
 | Alwin | Campaigns load for the owner only: is organisation / brand access planned, and does the Storyboard need anything for it? | A4 |
 | Shanmugam | Two copies of the audio waveform component (pickers and Storyboard cards): keep one? Large FLAC files are slow for the wave and preview: a smaller preview file (mp3) from the API? | A16 |
 | Vernon | "Edited" badge per scene: needed? | A5 |
+| Pradeepraj / Alwin | Stills GET signs a new link on every read (`frameUrl` uses `generateSignedDownloadUrl`), so polling re-downloads every still; `getCachedSignedDownloadUrl` already exists. Also `sweepStuckMedia` runs inside every GET: move it to a scheduled job? | 83, item 4 |
+| Hemanth | `conceptCredits.settle` only logs a failure (no retry), and Update scenes can mark a row done after `sweepStale` refunded it: guard on `status: 'running'` and a reconciler for reserved-but-not-settled? | 83, item 9 |
+| Pradeepraj | `POST /refine` (Suggest another) has no rate limit; also Update scenes and still POST | 83, item 9 |
+
+## 83. Design review gaps (30 Dec)
+
+A read-only review of the Storyboard front end and our API parts, by an agent that did not see my notes. Item 1 checked by hand: idea, scene, list and both switch saves share one `saveSub`, and the text saves don't check `isSaving()`. Not fixed yet (the user chose docs only).
+
+| # | Level | Gap | What goes wrong | Suggested fix | Whose |
+|---|---|---|---|---|---|
+| 1 | High | One shared `saveSub`; text saves don't check `isSaving()` (`component.ts` `runSave`, `saveIdeaDraft`, `saveSceneDraft`, `saveSwitch`) | A field save during a switch save cancels it: the switch stays saving, reorder / add / delete stop, the text save gets 409 | One save at a time (queue), each on the newest version | Mine |
+| 2 | High | A save answer rebuilds the whole view from data taken when the save started (`service.ts` `saveScenesOrIdea`) | A voice or music pick, or a finished still, during a save goes back | The answer replaces only the concept; stills, voice, music kept as they are now | Mine |
+| 3 | High | Make video has no server contract (`makeVideo()` only `bar.goNext()`) | Double start, nothing to resume after a refresh, stills from older scene text or not 9:16 pass, scenes under 4 s, voice on with none chosen | `POST .../video`: base_version, cost_ack, idempotency_key, scenes (scene_id, still media id, length, voiceover, text), voice generation id or off, music or off, 9:16; server checks and locks the snapshot, returns a job id the page reads on load | Mine + Pradeep (overlaps A3, A7, B3) |
+| 4 | High | Polling every 3 s re-downloads every still (new signed link each read) | Many MB per poll, flicker, database load per open tab | Mine: back off 3 → 5 → 10 s, pause when the tab is hidden. Other dev: cached signer, sweep out of GET | Mine + others |
+| 5 | Medium | Update scenes runs the AI (up to 90 s) inside the request | A timeout shows failure though it saved; the next edit gets 409 | Retry with the same key before showing a failure, or 202 + status | Mine |
+| 6 | Medium | Undo takes no still id (`mediaService.js` `undoStill`) | A retry or a second tab undoes two stills | Send the still id; 409 if it is no longer the newest | Mine |
+| 7 | Medium | "Stills from an earlier version" compares versions (`view.ts`) | Shows after any save, even a switch; can't say which scene | Per-scene stale flag (hash of title and visual on the still) | Mine |
+| 8 | Medium | A 409 only says reload | The typed text is lost on reload | Re-read and re-apply the draft fields | Mine |
+| 9 | Medium | No rate limit on refine / Update scenes / still POST; settle failures only logged | Unlimited free AI calls; open reservations | Rate limit; settle guard | Others (section 82) |
+| 10 | Medium | No ids in paid-action logs; poll errors hidden | A paid action can't be traced | One log line per step with ids; key as `X-Request-Id`; show "connection lost" after N poll failures | Mine |
+| 11 | Low | Undo 404 mapped to "no earlier still" | Wrong message when the scene was deleted in another tab | 404: re-read the concept | Mine |
+| 12 | Low | `stillsMissing` is a template getter | Runs every change detection | Work it out in `toStoryboardView` | Mine |
+| 13 | Low | Bracket access to `BrandConceptsService` private mappers; all concepts loaded to show one | Breaks quietly on a rename | Owner makes them public (A13) | Mine + Pradeepraj |
+| 14 | Low | Waveform downloads the whole file, no size cap, then the player downloads it again | Large WAV: hundreds of MB in memory | Skip the wave above ~15 MB, or peaks from the server | Mine |
+| 15 | Low | The regenerate note goes into the image prompt as typed | No cleaning or content check before a paid image | Strip quotes and newlines; moderation check before charging | Mine |
+| 16 | Low | Delete pop-up: no focus move or Esc, a link used as a button; an ignored move while saving says nothing | Keyboard and screen-reader users | Shared dialog focus handling, a button, a "Saving, try again" note | Mine |
+| 17 | Low | Clicking anywhere on an audio card flips its switch and saves a new version | A stray click turns music or voiceover off | The user's call (asked for the whole card earlier) | Mine |
+
+**Already handled well:** one charge per paid action (claim first, older claim wins, scoped keys, body hash), access checks on every route, input limits on both sides, stills following their scene, cleanup on destroy, poll capped at 5 minutes, expired-link refresh, keyboard reorder, tests on both sides.
