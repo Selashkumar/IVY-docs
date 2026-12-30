@@ -61,14 +61,14 @@ Page: [Brands – Storyboard](./tasks/2026-12-18-brands-storyboard.md). Done so 
 
 ## 2. Flicks console
 
-Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./tasks/2026-12-18-flicks-console.md), [21 Dec](./tasks/2026-12-21-flicks-console.md).
+Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./tasks/2026-12-18-flicks-console.md), [21 Dec](./tasks/2026-12-21-flicks-console.md), [29 Dec](./tasks/2026-12-29-flicks-console-dev-merge.md), [30 Dec Animate](./tasks/2026-12-30-flick-animate.md).
 
 ### 2.1 Under the Flicks console tasks
 
 | # | Item | From | Status | Needs |
 |---|---|---|---|---|
 | 1 | Answer Pradeep: own jobs only, or all jobs in my labels like Music | 21 Dec | ⬜ | Me |
-| 2 | Failed and slow job in the simulated demo | 18 Dec task 2 | ⬜ 🔗 | Pradeep's simulated trigger |
+| 2 | Failed and slow job in the simulated demo | 18 Dec task 2 | ✅ 30 Dec: the simulated provider has prompt tags `[sim:fail]` and `[sim:slow]`; used in the Animate scenes test | Me |
 | 3 | Image combination rules from the server's `form` block (today kept in the console: a last frame needs a first frame, frames not mixed with references) | 18 Dec task 7 | ⬜ 🔗 | Pradeep to publish them |
 | 4 | Library before/after network evidence with the batch version | 17 Dec 7.1 | ⬜ | Me |
 
@@ -79,6 +79,16 @@ Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./t
 | 1 | Secure media auth design with Pradeep (scoped cookie/session instead of a token link), review only | 17 Dec 8.1 | ⬜ |
 | 2 | Library paginated metadata contract with Pradeep | 17 Dec 8.2 | ⬜ |
 | 3 | Job detail "Open" puts the token link in the address bar (finding F3); raise as a separate item if needed | 17 Dec F3 | ⬜ |
+
+### 2.3 Flick step 3 Animate (30 Dec)
+
+| # | Item | Status | Needs |
+|---|---|---|---|
+| 1 | PR [ivy-app #1733](https://github.com/IVY-Amplify/ivy-app/pull/1733) (console + Animate scenes) into dev | 🔗 waiting for review | Pradeep, Sami |
+| 2 | First real Animate run on dev: one scene only, 5 USD budget | ⬜ after merge | Me with Pradeep |
+| 3 | 10 clip starts per hour per person: right for real Flick use? Show the retry time on 429? | ⬜ to ask in person | Pradeep |
+| 4 | Move Animate into Flick step 3 and 4 (swap list in the task page section 5), with a local start queue for more than 3 scenes | ⬜ later | Me |
+| 5 | Switch ivy-api back to `brands/brands-campaign` | ⬜ | Me |
 
 ## 3. Bundle optimization
 

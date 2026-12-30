@@ -52,7 +52,7 @@ Pradeep will say when the backend part is ready.
 | 3 | Pradeep | Animate one scene at a time, or one "Animate all" with one estimate for all scenes? | ✅ 12:37 PM: both, one Animate per scene and Animate all; show the total estimated cost (`POST /estimate`) before it starts |
 | 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | ✅ 12:37 PM: dev budget is 5 USD in total; 720p / 10 s is about 1 USD per scene. Make resolution and duration easy to change; test at 480p / 5 s (about 0.25 USD per scene). Sound off. Model `seedance-2.6-flash`, `aspectRatio: 'adaptive'` |
 | 5 | Pradeep | Should Flick jobs be tagged (label, source "flick") so they can be told apart from console jobs? | ✅ 12:37 PM: do not use `labelId` (record label, controls who sees usage). No tag field today; Pradeep can add `source: "flick"` if needed. Not needed for now |
-| 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ⬜ check to run by SK |
+| 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ✅ Yes, locally (30 Dec): the screen downloaded all three stills and sent them as the first frame; the clips were made. Check again on dev at the first real run |
 | 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ✅ 1:02 PM: build on the console branch's demo page and call the gateway (`/estimate`, `/videos`, `/jobs`), not the old Seedance code. Keep the gateway calls in one small service so they can move to the real Flick page later. Not Shanmugam's branch (steps 1–2 only, older). Bringing `feature/seedance-flick` up to date and onto the gateway is phase 2, not now |
 | 8 | Pradeep | The gateway allows 10 clip starts per hour and 40 per day per person (`generate` limit, simulated runs count too); SK hit it while testing locally. In Flick a song can have many scenes, and Try again is a new start. Is 10 per hour right for real users, or should Flick scenes have their own limit? Should the screen show when starting is possible again (the 429 has a retry time)? | ⬜ |
 
@@ -60,13 +60,13 @@ Pradeep will say when the backend part is ready.
 
 **Rule (SK, 30 Dec):** Flicks work is built and tested inside the `/ai-gateway` console, never on the Flick page. The finished code is swapped into the Flick page at the end. (A first version wired straight into `music-flick` was taken out and stashed as "Flick page step 3 wiring (for the final swap)"; the Flick wizard also needs IVY label access, which blocked the browser test.)
 
-Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`). ivy-api on `feature/Flicks-ByteDance-dev-merge` (`ec1deface`) for the test; switch back to `brands/brands-campaign` after. `environment.ts` stays local and is never committed.
+Built on the console branch `feature/Flicks-ByteDance-console-followups` (Pradeep: same branch; the first local branch `feature/flick-animate` was never pushed and was dropped). ivy-api on `feature/Flicks-ByteDance-dev-merge` (`ec1deface`) for the test; switch back to `brands/brands-campaign` after. `environment.ts` stays local and is never committed.
 
 | Part | What | Status |
 |---|---|---|
 | 1 | New console screen **Animate scenes** (`/ai-gateway/animate`): the 3 demo scenes as Flick step 3 cards; Animate per card and Animate all open a price popup (each price, the total); Confirm starts the clips | ✅ built, tests pass, browser test by SK OK (30 Dec) |
-| 2 | Wait: poll each job, card shows progress, at most 3 clips running; play the clip when ready | ⬜ |
-| 3 | Preview playing each scene's clip one after another (what Flick step 4 will show) | ⬜ |
+| 2 | Wait: poll each job, card shows progress, failed clip with Try again, usage; play the clip when ready | ✅ built, tests pass, browser test by SK OK (30 Dec) |
+| 3 | Preview playing each scene's clip one after another (what Flick step 4 will show) | ✅ built, tests pass, browser test by SK OK (30 Dec) |
 | 4 | Swap into the Flick page (steps 3 and 4) | ⬜ at the end, when SK says |
 
 ### Part 1: what was built
@@ -84,7 +84,9 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 
 1. Flick step 3: replace the placeholder `regenerateAnimation` with the batch (`AnimateBatch.price`), add Animate all and the popup (stash has a first version).
 2. Flick scenes give the batch `image` (signed link) and `videoPrompt`; drop `demo-scenes.ts`.
-3. Flick step 4: the clip preview from part 3.
+3. Flick step 4: the clip preview from part 3 (`ClipSequence` from `shared/flick/clip-sequence.ts`; the player markup is the Flick step 4 player).
+4. A local start queue: Flick can have more than 3 scenes, and the model runs at most 3 clips at once.
+5. Decide with Pradeep whether the console's Animate scenes screen stays (as a test screen) or is removed with `demo-scenes.ts`.
 
 ## 6. Console PR into dev (Pradeep 2:17 PM)
 
@@ -97,7 +99,7 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 3. The branch adds 31 files, all new under `ai-gateway-console`, plus one line in `app.routes.ts` and `shared/api/ai-gateway.service.ts`.
 4. dev changed no `package.json`, lock file, `angular.json` or tsconfig since, so no reinstall.
 
-**Plan (to confirm with SK):**
+**Plan (confirmed by SK, all done 30 Dec):**
 
 | # | Step | Who |
 |---|---|---|
@@ -126,15 +128,15 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | # | Step | Who | Status |
 |---|---|---|---|
 | 1 | Console branch updated from dev (merge, no conflicts); tsc, console tests 103/103, full suite (same 162 failures as plain dev), build | Claude | ✅ |
-| 2 | Browser check of the console on the merged branch | SK | ⬜ |
-| 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
-| 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge committed locally (`c517b0ecb`), part 1 back and browser-tested; SK commits |
-| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ✅ browser-tested by SK 30 Dec (uncommitted) |
-| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ✅ browser-tested by SK 30 Dec (local, simulated, with the proxy) |
+| 2 | Browser check of the console on the merged branch | SK | ✅ |
+| 3 | Commit the merge, push, PR into `dev` | SK | ✅ pushed; PR [#1733](https://github.com/IVY-Amplify/ivy-app/pull/1733) |
+| 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge `c517b0ecb`; parts 1–3 committed by SK in `ebf3c1ba8` and pushed |
+| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ✅ browser-tested by SK 30 Dec; pushed in `ebf3c1ba8` |
+| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ✅ browser-tested by SK 30 Dec (local, simulated, with the proxy); pushed in `ebf3c1ba8` |
 | 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
 | 8 | Move into Flick step 3 and 4 | later | ⬜ |
 
-### Part 2: what was built (30 Dec, uncommitted)
+### Part 2: what was built (30 Dec)
 
 1. `animate-batch.ts`: after Confirm, every unfinished clip is checked every 10 s (`POLL_MS`, inside the server's 12 reads a minute), 3 at a time, paused while the tab is hidden, stopped when all are finished or the page closes. A check that fails is tried on the next round; an answer for an older job of a scene is ignored. Card fields set once per change: label (Waiting to start, Animating…, Ready, Failed, Being checked), `locked` (running or held for review: no new start), `canTryAgain` (failed), the message (server error text, or "This clip could not be made. No clip was saved.", or the operator note), the clip asset and whether it is a real video. Progress line "N of M ready". `settled` callback when a clip finishes.
 2. **Try again** = a new price for that scene, so a new plan and a new idempotency key. **Network retry**: `FlickAnimateService.start` resends once after 2 s with the same body (same key) only when there was no answer; server answers are never resent.
@@ -142,12 +144,32 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 4. Not done: a local queue to hold starts above 3 running clips. The console has 3 scenes, so at most 3 can run; needed at the move into Flick, where scenes can be added.
 5. Simulated test tags (fake provider): `[sim:fail]` in a prompt makes the clip fail; `[sim:slow]` makes it take about 18 s instead of 6.
 
-### Part 3: preview (30 Dec, uncommitted)
+### Part 3: preview (30 Dec)
 
 1. `src/app/shared/flick/clip-sequence.ts` (new, plain class): plays the ready clips in scene order. A video moves on when it ends; a picture (simulated result) after 5 s, the clip length from the animate settings. Play and Pause (a paused picture keeps the time it has left); after the last clip it goes back to the first and stops. A newly ready clip or a renewed link keeps the clip on screen in place. Timer stopped on destroy.
 2. Animate scenes screen: a Preview section under the cards, shown once a clip is ready, in the Flick step 4 player layout (`fl-final`, `fl-player`, from the Flick style file): the clip, a Play/Pause button, "Scene 2 of 3 · title", and a "Ready scenes" panel with the current one marked. A clip that cannot load is skipped while playing; its card shows the link problem and renews the link.
 3. Tests: `clip-sequence.spec.ts` (8) and 2 screen tests. Console plus shared Flick: 168/168. Development build complete.
 4. Changing a test image: the stills are the `imagePath` values in `src/app/shared/flick/demo-scenes.ts`, signed from storage. Point one at another image in storage (and change its prompt), or replace the file in storage (affects everyone on dev, needs storage access). PNG, JPEG or WebP, at least 64 px; big images are shrunk to a 1280 px JPEG.
-5. Local testing notes (30 Dec): clip links are relative (`/api/...`), so local `ng serve` needs a proxy sending `/api` to the backend on port 4000 (local-only file, not in the repo), otherwise the cards say "The preview could not be loaded". The 10-starts-per-hour limit also applies to simulated runs; Preview test to be done with 2 scenes after the hour resets.
+5. Local testing notes (30 Dec): clip links are relative (`/api/...`), so local `ng serve` needs a proxy sending `/api` to the backend on port 4000 (local-only file, not in the repo), otherwise the cards say "The preview could not be loaded". The 10-starts-per-hour limit also applies to simulated runs (SK had made 31 starts that day).
 6. Part 3 browser test (30 Dec): the start counters in local Redis were cleared first (SK's own local machine, simulated, a test-only step; no code or `.env` change). Preview played the ready clips one after another, Pause and the return to the start worked.
 7. Animate pushed in commit ebf3c1ba8 (message entered by mistake, already pushed, explained in the PR). Full suite with Animate: 3244 tests, 163 failures (162 distinct names, same count as dev), none in console or Flick code. PR into dev: ivy-app #1733 (opened by SK 30 Dec); review request posted in the Flicks group.
+
+## 8. Status at the end of 30 Dec
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Console branch updated from dev (merge `c517b0ecb`, no conflicts) | ✅ pushed |
+| 2 | Animate scenes parts 1–3 (price popup, follow each clip, Try again, usage, Preview) | ✅ browser-tested, pushed in `ebf3c1ba8` |
+| 3 | PR into dev: [ivy-app #1733](https://github.com/IVY-Amplify/ivy-app/pull/1733), review asked from Pradeep and Sami in the Flicks group | 🔗 waiting for review |
+| 4 | Checks: tsc clean; console and Flick tests 168/168; full suite 3244 tests, 163 failures from 162 distinct names, same count as plain dev, none in console or Flick code; development build OK | ✅ |
+| 5 | First real run on dev after merge: one scene only, within the 5 USD budget | ⬜ after merge |
+| 6 | Pradeep: the 10 starts per hour limit for real Flick use (row 8 in section 4) | ⬜ to ask in person |
+| 7 | Move into Flick step 3 and 4 (swap list in section 5; stash "Flick page step 3 wiring (for the final swap)") | ⬜ later |
+| 8 | Switch ivy-api back to `brands/brands-campaign` (now on `feature/Flicks-ByteDance-dev-merge`) | ⬜ SK |
+
+### Local testing (how it was done)
+
+1. ivy-api with the simulated provider in the local `.env`; ivy-app `environment.ts` pointing at the local backend (never committed).
+2. `ng serve --port 3200 --proxy-config <local proxy file>`: the proxy sends `/api` to `http://localhost:4000` and drops the `/api` prefix, so the relative clip links load. The file is kept outside the repo.
+3. Test tags in a prompt: `[sim:fail]` (clip fails), `[sim:slow]` (takes about 18 s).
+4. When the start limit is hit (429 with `Retry-After`), wait, or on the own local machine clear the own `aigw:rl:generate:*` counters in the local Redis (a script that refuses to run when Redis is not local). Never on a shared Redis, and the limit itself is not changed.
