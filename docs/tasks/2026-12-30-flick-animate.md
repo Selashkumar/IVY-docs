@@ -128,7 +128,15 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | 2 | Browser check of the console on the merged branch | SK | ⬜ |
 | 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
 | 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge committed locally (`c517b0ecb`), part 1 back and browser-tested; SK commits |
-| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ⬜ |
+| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | 🟡 built (uncommitted), 158/158 tests, build OK; browser test by SK to do |
 | 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ⬜ |
 | 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
 | 8 | Move into Flick step 3 and 4 | later | ⬜ |
+
+### Part 2: what was built (30 Dec, uncommitted)
+
+1. `animate-batch.ts`: after Confirm, every unfinished clip is checked every 10 s (`POLL_MS`, inside the server's 12 reads a minute), 3 at a time, paused while the tab is hidden, stopped when all are finished or the page closes. A check that fails is tried on the next round; an answer for an older job of a scene is ignored. Card fields set once per change: label (Waiting to start, Animating…, Ready, Failed, Being checked), `locked` (running or held for review: no new start), `canTryAgain` (failed), the message (server error text, or "This clip could not be made. No clip was saved.", or the operator note), the clip asset and whether it is a real video. Progress line "N of M ready". `settled` callback when a clip finishes.
+2. **Try again** = a new price for that scene, so a new plan and a new idempotency key. **Network retry**: `FlickAnimateService.start` resends once after 2 s with the same body (same key) only when there was no answer; server answers are never resent.
+3. Screen: the ready clip replaces the still on its card (video with controls; a simulated result is a placeholder picture); link renewal through the console's `MediaLinksService`, which now has a `changed$` signal so the OnPush screen updates. Progress line and "Used USD x of USD 5.00 budget" (`GET /usage`, refreshed when a clip finishes) under the heading. Animate all leaves out scenes already Ready; a ready scene can be remade with its own Animate.
+4. Not done: a local queue to hold starts above 3 running clips. The console has 3 scenes, so at most 3 can run; needed at the move into Flick, where scenes can be added.
+5. Simulated test tags (fake provider): `[sim:fail]` in a prompt makes the clip fail; `[sim:slow]` makes it take about 18 s instead of 6.
