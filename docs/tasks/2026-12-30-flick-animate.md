@@ -128,8 +128,8 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | 2 | Browser check of the console on the merged branch | SK | ⬜ |
 | 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
 | 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge committed locally (`c517b0ecb`), part 1 back and browser-tested; SK commits |
-| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | 🟡 built (uncommitted), 158/158 tests, build OK; browser test by SK to do |
-| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ⬜ |
+| 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ✅ browser-tested by SK 30 Dec (uncommitted) |
+| 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | 🟡 built (uncommitted), 168/168 tests, build OK; browser test by SK to do |
 | 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
 | 8 | Move into Flick step 3 and 4 | later | ⬜ |
 
@@ -140,3 +140,10 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 3. Screen: the ready clip replaces the still on its card (video with controls; a simulated result is a placeholder picture); link renewal through the console's `MediaLinksService`, which now has a `changed$` signal so the OnPush screen updates. Progress line and "Used USD x of USD 5.00 budget" (`GET /usage`, refreshed when a clip finishes) under the heading. Animate all leaves out scenes already Ready; a ready scene can be remade with its own Animate.
 4. Not done: a local queue to hold starts above 3 running clips. The console has 3 scenes, so at most 3 can run; needed at the move into Flick, where scenes can be added.
 5. Simulated test tags (fake provider): `[sim:fail]` in a prompt makes the clip fail; `[sim:slow]` makes it take about 18 s instead of 6.
+
+### Part 3: preview (30 Dec, uncommitted)
+
+1. `src/app/shared/flick/clip-sequence.ts` (new, plain class): plays the ready clips in scene order. A video moves on when it ends; a picture (simulated result) after 5 s, the clip length from the animate settings. Play and Pause (a paused picture keeps the time it has left); after the last clip it goes back to the first and stops. A newly ready clip or a renewed link keeps the clip on screen in place. Timer stopped on destroy.
+2. Animate scenes screen: a Preview section under the cards, shown once a clip is ready, in the Flick step 4 player layout (`fl-final`, `fl-player`, from the Flick style file): the clip, a Play/Pause button, "Scene 2 of 3 · title", and a "Ready scenes" panel with the current one marked. A clip that cannot load is skipped while playing; its card shows the link problem and renews the link.
+3. Tests: `clip-sequence.spec.ts` (8) and 2 screen tests. Console plus shared Flick: 168/168. Development build complete.
+4. Changing a test image: the stills are the `imagePath` values in `src/app/shared/flick/demo-scenes.ts`, signed from storage. Point one at another image in storage (and change its prompt), or replace the file in storage (affects everyone on dev, needs storage access). PNG, JPEG or WebP, at least 64 px; big images are shrunk to a 1280 px JPEG.
