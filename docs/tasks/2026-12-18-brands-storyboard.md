@@ -2637,7 +2637,7 @@ Asked today: the Voiceover and Music cards use toggles instead of checkboxes, th
 
 | What | Before | Now |
 | --- | --- | --- |
-| On/off control on each card | Brands checkbox (`.cbx-wrap`) | The existing table toggle (`.ct-toggle-switch` / `.ct-slider`), not a new one. Its styles were only inside common-table, so they were moved unchanged into a global partial `src/assets/components/_toggle-switch.scss` (`emit-toggle-switch`, loaded in `styles.scss` next to the checkbox) and removed from `common-table.component.scss`; the table markup and look are unchanged. The input is still a checkbox with `role="switch"`, so the keyboard and screen readers work as before. |
+| On/off control on each card | Brands checkbox (`.cbx-wrap`) | The existing Clips editor switch: the `ce-switch` mixin from `users/clips/video/editor/page/_clips-editor.scss` (a mixins-only file the Clips pages already include), with its `.s2-ce-switch` / `.s2-ce-switch-ui` markup. Included as is in the card's styles; the card only drops the row gap and bottom margin as it has no text beside it. No Clips, table or global files changed. The input is still a checkbox with `role="switch"`, so the keyboard and screen readers work as before. |
 | Button when nothing is chosen | Add / "Add voiceover" | Choose / "Choose voiceover" (Change is unchanged once something is chosen) |
 | Empty card hints | "Add a voice…", "Add a track…" | "Choose a voice to read your scenes.", "Choose a track to play under your video." |
 | Make your video, voiceover on, no voice | Row said "Not chosen yet"; button on | Row still says "Not chosen yet"; button off with "Please choose a voice, or switch the voiceover off." |
@@ -2645,8 +2645,9 @@ Asked today: the Voiceover and Music cards use toggles instead of checkboxes, th
 | Both on, both empty | Same | "Please choose a voice and music, or switch them off." |
 
 - The audio message comes before the stills message when both apply, in the same error line.
-- Files: `_toggle-switch.scss` (new, moved), `styles.scss`, `common-table.component.scss` (block moved out, approved), `audio-card.component.html/.scss/.ts/.spec.ts`, `brand-storyboard.view.ts` (`audioMissingError` in `toMakeVideoView`), `brand-storyboard.component.html` and the view, page and component specs.
-- Checks: compile clean; Storyboard + audio card tests 215/215. Common-table tests 9/10: "should create" fails on a missing `ActivatedRoute` in its spec, the same without this change.
+- Files: `audio-card.component.html/.scss/.ts/.spec.ts`, `brand-storyboard.view.ts` (`audioMissingError` in `toMakeVideoView`), `brand-storyboard.component.html` and the view, page and component specs.
+- Checks: compile clean; Storyboard + audio card tests 215/215.
+- First tried the table toggle moved to a global file; switched to the Clips editor switch on request, and the table/global move was undone.
 - Not committed yet: for review in VS Code first.
 
 **To test in the browser:** open a Storyboard; both cards show a toggle. With the voiceover toggle on and no voice chosen, click Make video: the button is off and the voice message shows. Switch the voiceover off (or choose a voice): the message goes and the button turns on. Do the same for music.
