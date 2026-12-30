@@ -12,5 +12,5 @@ tags: [docs]
   3. Preview that plays the ready clips one after another (the Flick step 4 preview).
 - Tests: console and Flick 168/168; full suite has only the failures dev already has. Pushed; PR [ivy-app #1733](https://github.com/IVY-Amplify/ivy-app/pull/1733) into dev, review asked in the Flicks group.
 - Open: first real run (one scene) after merge; the 10 starts per hour limit for real Flick use (to ask Pradeep); move into the Flick page later.
-- After the merge, Animate on dev failed with "Choose a label." (several gateway labels, no labelId sent). Fix built on `feature/Flicks-animate-label`: Animate uses the label chosen in the app's top-left selector; a switch keeps the screen and closes an open price. 177/177 tests.
+- After the merge, Animate on dev failed with "Choose a label." (several gateway labels, no labelId sent). Fix built: Animate uses the label chosen in the app's top-left selector and shows the label's name (never its id); a switch keeps the screen and closes an open price; a refused label shows a clear message. Full-flow test added; 184/184 console and Flick tests. Goes to dev through a reviewed PR.
 - Details: [Flick animate 30 Dec](@site/docs/tasks/2026-12-30-flick-animate.md).

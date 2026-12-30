@@ -55,7 +55,7 @@ Pradeep will say when the backend part is ready.
 | 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ✅ Yes, locally (30 Dec): the screen downloaded all three stills and sent them as the first frame; the clips were made. Check again on dev at the first real run |
 | 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ✅ 1:02 PM: build on the console branch's demo page and call the gateway (`/estimate`, `/videos`, `/jobs`), not the old Seedance code. Keep the gateway calls in one small service so they can move to the real Flick page later. Not Shanmugam's branch (steps 1–2 only, older). Bringing `feature/seedance-flick` up to date and onto the gateway is phase 2, not now |
 | 8 | Pradeep | The gateway allows 10 clip starts per hour and 40 per day per person (`generate` limit, simulated runs count too); SK hit it while testing locally. In Flick a song can have many scenes, and Try again is a new start. Is 10 per hour right for real users, or should Flick scenes have their own limit? Should the screen show when starting is possible again (the 429 has a retry time)? | ⬜ |
-| 9 | Pradeep | On dev (after #1733 merged) Animate failed with "Choose a label.": SK's dev account has several gateway labels and Animate sent no labelId. Fix built (below): Animate uses the label chosen in the app's top-left selector. OK with you? (Earlier answer was "no labelId".) | ⬜ to confirm |
+| 9 | Pradeep | On dev (after #1733 merged) Animate failed with "Choose a label.": SK's dev account has several gateway labels and Animate sent no labelId. Fix built (section 9): Animate uses the label chosen in the app's top-left selector. OK with you? (Earlier answer was "no labelId".) | ⬜ to confirm (review of PR 2) |
 | 10 | Pradeep, Vernon | Global admins and `access_scope=all` users get no labels in the gateway (labelsDb: "adds nothing"). With the top-left label (and later the song's label) they get "You cannot use this label." for labels they are not assigned to. Should global admins be allowed to make jobs for any label? That is a backend access change and needs Vernon's OK | ⬜ |
 
 ## 5. Work
@@ -162,12 +162,13 @@ Built on the console branch `feature/Flicks-ByteDance-console-followups` (Pradee
 |---|---|---|
 | 1 | Console branch updated from dev (merge `c517b0ecb`, no conflicts) | ✅ pushed |
 | 2 | Animate scenes parts 1–3 (price popup, follow each clip, Try again, usage, Preview) | ✅ browser-tested, pushed in `ebf3c1ba8` |
-| 3 | PR into dev: [ivy-app #1733](https://github.com/IVY-Amplify/ivy-app/pull/1733), review asked from Pradeep and Sami in the Flicks group | 🔗 waiting for review |
+| 3 | PR into dev: [ivy-app #1733](https://github.com/IVY-Amplify/ivy-app/pull/1733), review asked from Pradeep and Sami in the Flicks group | ✅ merged into dev |
 | 4 | Checks: tsc clean; console and Flick tests 168/168; full suite 3244 tests, 163 failures from 162 distinct names, same count as plain dev, none in console or Flick code; development build OK | ✅ |
-| 5 | First real run on dev after merge: one scene only, within the 5 USD budget | ⬜ after merge |
-| 6 | Pradeep: the 10 starts per hour limit for real Flick use (row 8 in section 4) | ⬜ to ask in person |
-| 7 | Move into Flick step 3 and 4 (swap list in section 5; stash "Flick page step 3 wiring (for the final swap)") | ⬜ later |
-| 8 | Switch ivy-api back to `brands/brands-campaign` (now on `feature/Flicks-ByteDance-dev-merge`) | ⬜ SK |
+| 5 | Label fix (section 9): Animate uses the label chosen in the top-left selector and shows its name | 🟡 built and tested; PR 1 (revert) and PR 2 (fix) to publish, PR 1 first |
+| 6 | First real run on dev after the label fix is merged: one label, one scene only, within the 5 USD budget | ⬜ after PR 2 |
+| 7 | Pradeep: the 10 starts per hour limit for real Flick use (row 8 in section 4); Pradeep and Vernon: global admins and labels (row 10) | ⬜ to ask in person |
+| 8 | Move into Flick step 3 and 4 (swap list in section 5; stash "Flick page step 3 wiring (for the final swap)") | ⬜ later |
+| 9 | Switch ivy-api back to `brands/brands-campaign` (now on `feature/Flicks-ByteDance-dev-merge`) | ⬜ SK |
 
 ### Local testing (how it was done)
 
@@ -187,7 +188,7 @@ Built on the console branch `feature/Flicks-ByteDance-console-followups` (Pradee
 1. `src/app/shared/flick/flick-label.ts` (new): one rule. A label chosen in the top-left selector (`label:<id>`, or an organisation's `org:<id>`, read with `CommonServiceService.getSelectedOrganisationId()`) is used. With "All" or a partial organisation: 0 or 1 gateway labels, the server decides; several, Animate is off with "Choose one label in the top-left selector to animate."
 2. `FlickAnimateService.plan(image, prompt, labelId)` sends the label in the price, so the same label is in the start (the gateway's request hash includes it).
 3. `AnimateBatch.price(list, labelId)`; "Check the price again" keeps the label.
-4. Screen: "Label: <name>" under the heading and in the price popup. Registers with the app's `LabelSwitchService`, so a switch in the top-left selector keeps the screen open, moves Animate to the new label, and closes an open price popup (a price is for one label). Running clips carry on.
+4. Screen: "Label: <name>" under the heading and in the price popup (the name, never the id; see point 12). Registers with the app's `LabelSwitchService`, so a switch in the top-left selector keeps the screen open, moves Animate to the new label, and closes an open price popup (a price is for one label). Running clips carry on.
 5. Checks: tsc clean; console and Flick tests 177/177 (new: label rule 3, service 1, batch 1, screen 4); development build OK.
 6. At the move into Flick: the label comes from the song's own label, not the selector.
 7. Full-flow check (30 Dec): new `animate-flow.spec.ts` runs the real screen, batch, Flick service, gateway service and HTTP layer with the server answers faked as dev gives them: label chosen, price with `labelId`, Confirm, start with the same label, price token and a key, job checked every 10 s until ready, usage refreshed, clip link, clip on the card and in the Preview, no more checks after; "All" with several labels sends nothing; a refused label (403) shows "You cannot animate for this label. Choose another label in the top-left selector." and starts nothing.

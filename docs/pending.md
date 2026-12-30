@@ -89,7 +89,7 @@ Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./t
 | 3 | 10 clip starts per hour per person: right for real Flick use? Show the retry time on 429? | ⬜ to ask in person | Pradeep |
 | 4 | Move Animate into Flick step 3 and 4 (swap list in the task page section 5), with a local start queue for more than 3 scenes | ⬜ later | Me |
 | 5 | Switch ivy-api back to `brands/brands-campaign` | ⬜ | Me |
-| 6 | Animate label fix: pushed to dev without a PR by mistake; PR 1 reverts it (`revert/animate-label-direct-push`), PR 2 brings it back reviewed (`feature/Flicks-animate-label-pr`); then one-scene real run on dev | ⬜ SK publishes both, PR 1 first | Me, Pradeep |
+| 6 | Animate label fix (top-left label, shown by name): PR 1 reverts the direct push (`revert/animate-label-direct-push`), PR 2 brings the fix back reviewed (`feature/Flicks-animate-label-pr`, also has the label-name change, uncommitted); then one-scene real run on dev | ⬜ SK commits the label-name change, publishes both, PR 1 first | Me, Pradeep |
 | 7 | Global admins with no assigned label cannot make gateway jobs for other labels (backend access change?) | ⬜ to ask | Pradeep, Vernon |
 
 ## 3. Bundle optimization
