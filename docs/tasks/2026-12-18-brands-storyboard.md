@@ -2671,3 +2671,20 @@ Asked today: scenes start at 4 seconds, because each scene becomes its own video
 **To test in the browser:** open a Storyboard and open a scene's length dropdown: it starts at 4s. For an old concept with a 1–3 s scene, Make video shows the "under 4 seconds" message, and saving any change shows the length error until that scene is 4 s or longer.
 
 **Asked Alwin (Slack, 30 Dec):** why 90 s per scene; the AI usually gives about 6 scenes and a new scene starts at 5 s, but 6 × 90 s is 9 minutes and 12 × 90 s is 18 minutes; the AI check caps the total at 180 s but a brand's own edits have no total cap. What should the maximum length of the whole video be (3, 10 or 20 minutes)? And can the per-scene maximum come down if the video model's clip limit is shorter?
+
+## 86. Santhosh's review, 30 Dec: Storyboard points (3, 4, 5)
+
+Santhosh reviewed Dev and sent 17 points plus small text changes. On the Storyboard page:
+
+| # | Point | What was done |
+| --- | --- | --- |
+| 3 | Storyboard shows as step 2 (Creative concepts); the prototype has step 3 (Create) and the button "Continue" | The page now asks the step bar for the **Create** step (`stepBars.for(id, 'create')`), so it shows "Step 3 of 4" on an IVY campaign. Make video still goes to the step after Concepts (the Create video page on an IVY campaign; Influencers on hybrid and older campaigns, as before), worked out with the workflow's `nextRoute(method, 'concepts', id)`. The footer button says **Continue**. Santhosh's step bar service and workflow file are not changed. |
+| 4 | Make video with voiceover or music on but nothing chosen | Done earlier today (section 84): toggles, Choose, Make video off with "Please choose a voice, or switch the voiceover off." |
+| 5 | "Matched to your brief: Hindi" but the list shows unrelated voices | The voice picker now opens with the brief's first language (`language: brief.languages[0].code`, the same ISO codes as the voice filter, e.g. `hi`). The list shows voices that speak it plus multilingual voices, and the voiceover is made in that language. Vigneshwaran's picker is not changed; the brand can clear the filter. |
+
+- Not ours: brief (1, 2), Regenerate ideas cost (6, Creative concepts page), Create video screens (7, Pradeep), Creators (8–13), Credits (14–17), voice filter labels (Vigneshwaran's picker), Assets text, credits button comma.
+- Checks: compile clean; Storyboard + audio card + edit row + length dropdown + scenes tests 251/251 (new: shows under Create, Make video goes to the Create video page, picker opens on the brief's language).
+- Not committed yet: for review in VS Code first.
+- To check with Santhosh: on a hybrid campaign the bar now marks "Create videos" (step 4 of 6) while the Storyboard's Make video still goes to Influencers, as before.
+
+**To test in the browser:** open the Storyboard of an IVY campaign: the step bar marks Create and the badge says Step 3 of 4; the footer button says Continue and opens Make your video; Make video goes to the Create video page. On a Hindi brief, open Change on the Voiceover card: the Language filter is Hindi and the list shows Hindi and multilingual voices.
