@@ -57,7 +57,7 @@ Pradeep will say when the backend part is ready.
 
 ## 5. Work
 
-Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`), in a separate worktree folder `ivy-app-flick` so the uncommitted Storyboard work in `ivy-app` stays untouched. `node_modules` is linked from `ivy-app`; `environment.ts` is the local copy and is never committed.
+Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`), built in a separate worktree first, then moved into `ivy-app` for the browser test (the Storyboard work was already committed). ivy-api switched to `feature/Flicks-ByteDance-dev-merge` (`ec1deface`) for the test. `environment.ts` stays local and is never committed.
 
 | Part | What | Status |
 |---|---|---|
