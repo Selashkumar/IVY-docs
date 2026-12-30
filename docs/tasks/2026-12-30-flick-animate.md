@@ -53,4 +53,22 @@ Pradeep will say when the backend part is ready.
 | 4 | Pradeep | Which settings: resolution, duration (scene length is 10 s), audio on or off? | ✅ 12:37 PM: dev budget is 5 USD in total; 720p / 10 s is about 1 USD per scene. Make resolution and duration easy to change; test at 480p / 5 s (about 0.25 USD per scene). Sound off. Model `seedance-2.6-flash`, `aspectRatio: 'adaptive'` |
 | 5 | Pradeep | Should Flick jobs be tagged (label, source "flick") so they can be told apart from console jobs? | ✅ 12:37 PM: do not use `labelId` (record label, controls who sees usage). No tag field today; Pradeep can add `source: "flick"` if needed. Not needed for now |
 | 6 | Pradeep | Can the browser download the scene still from its signed link (CORS)? | ⬜ check to run by SK |
-| 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ⬜ asked on Slack |
+| 7 | Pradeep | Which code should step 3 be built on? (a) the demo wizard on the console branch, (b) your `feature/seedance-flick` (real projects, scenes from the backend), or (c) Shanmugam's `feature/flick-ai-video`. Does the gateway replace the clip generation in `feature/seedance-flick`? | ✅ 1:02 PM: build on the console branch's demo page and call the gateway (`/estimate`, `/videos`, `/jobs`), not the old Seedance code. Keep the gateway calls in one small service so they can move to the real Flick page later. Not Shanmugam's branch (steps 1–2 only, older). Bringing `feature/seedance-flick` up to date and onto the gateway is phase 2, not now |
+
+## 5. Work
+
+Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups` (`4b9ef9fd5`), in a separate worktree folder `ivy-app-flick` so the uncommitted Storyboard work in `ivy-app` stays untouched. `node_modules` is linked from `ivy-app`; `environment.ts` is the local copy and is never committed.
+
+| Part | What | Status |
+|---|---|---|
+| 1 | Price and start: Animate per scene and Animate all open a price popup (each scene's price, the total); Confirm starts the clips | 🟡 built, 134/134 tests, build OK; browser test by SK to do |
+| 2 | Wait: poll each job, card shows progress, at most 3 clips running; play the clip when ready | ⬜ |
+| 3 | Step 4 plays each scene's clip one after another | ⬜ |
+
+### Part 1: what was built
+
+1. `src/app/shared/flick/flick-animate.service.ts`: the one small service. `FLICK_ANIMATE_SETTINGS` (`seedance-2.6-flash`, 480p, 5 s, `adaptive`, no sound) is the only place to change settings. `plan(imageUrl, prompt)` reads the still and gets the estimate; the body carries the estimate token and its own idempotency key. `start(plan)` sends exactly the priced request. No `labelId`.
+2. `src/app/shared/flick/scene-frame.ts`: downloads the still, keeps a png/jpeg/webp within 2 MiB and 6000 px as it is, otherwise redraws it as a jpeg of at most 1280 px; returns base64 without the prefix. Errors: "could not be downloaded" (blocked or expired link) and "could not be read".
+3. Flick page step 3: the card button is now **Animate** (disabled while that scene's clip runs); **Animate all** in the bottom bar skips scenes already running. The app's confirm popup lists each scene's price or why it cannot be animated (image not loaded, no prompt, download blocked, gateway message), the total, and **Confirm and animate**. Pricing and starting run 3 at a time. An expired price (15 min) is not sent; the popup offers **Check the price again**. After Confirm the card's time line shows the job state ("Waiting to start", "Animating…"). Cancel and leaving the page stop pricing.
+4. Reused: `AiGatewayService`, the console's `errorMessage`, `formatUsd` and `isTerminal`, the app popup (`popup-blk`).
+5. Tests: `scene-frame.spec.ts`, `flick-animate.service.spec.ts`, `music-flick-animate.spec.ts` (31 Flick tests with the existing signing spec; 134 with the console).
