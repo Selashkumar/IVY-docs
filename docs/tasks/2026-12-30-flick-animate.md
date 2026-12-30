@@ -63,7 +63,7 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 
 | Part | What | Status |
 |---|---|---|
-| 1 | New console screen **Animate scenes** (`/ai-gateway/animate`): the 3 demo scenes as Flick step 3 cards; Animate per card and Animate all open a price popup (each price, the total); Confirm starts the clips | 🟡 built, 144/144 tests, build OK; browser test by SK to do |
+| 1 | New console screen **Animate scenes** (`/ai-gateway/animate`): the 3 demo scenes as Flick step 3 cards; Animate per card and Animate all open a price popup (each price, the total); Confirm starts the clips | ✅ built, tests pass, browser test by SK OK (30 Dec) |
 | 2 | Wait: poll each job, card shows progress, at most 3 clips running; play the clip when ready | ⬜ |
 | 3 | Preview playing each scene's clip one after another (what Flick step 4 will show) | ⬜ |
 | 4 | Swap into the Flick page (steps 3 and 4) | ⬜ at the end, when SK says |
@@ -127,7 +127,7 @@ Branch `feature/flick-animate` from `feature/Flicks-ByteDance-console-followups`
 | 1 | Console branch updated from dev (merge, no conflicts); tsc, console tests 103/103, full suite (same 162 failures as plain dev), build | Claude | ✅ |
 | 2 | Browser check of the console on the merged branch | SK | ⬜ |
 | 3 | Commit the merge, push, PR into `dev` | SK | ⬜ |
-| 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ⬜ |
+| 4 | Bring Animate part 1 back onto the console branch (stash), browser test, commit | Claude, SK | ✅ merge committed locally (`c517b0ecb`), part 1 back and browser-tested; SK commits |
 | 5 | Part 2: poll each job (10 s, at most 3 running), card states Waiting / Animating / Ready / Failed, progress line "N of M ready", failed clip message with Try again (new price, new key), network retry with the same key, clip plays on the card, usage against 5 USD | Claude, SK tests | ⬜ |
 | 6 | Part 3: preview playing each scene's clip one after another (Flick step 4) | Claude, SK tests | ⬜ |
 | 7 | First real run on dev after merge: **one scene only** | SK with Pradeep | ⬜ |
