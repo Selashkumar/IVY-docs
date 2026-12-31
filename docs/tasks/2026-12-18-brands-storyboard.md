@@ -2728,3 +2728,14 @@ From Matt's Create video requirements (29 Dec). Nobody had built it; checked San
 4. A missing still or a scene under 4 seconds comes first (its message, Make video off, no Buy credits). No estimate: no number and no credit check, as before.
 5. Hemanth's `app-insufficient-credits-modal` (used by the pickers) is not used here: the design puts this state inside Make your video.
 6. Files: `brand-storyboard.view.ts` (`toMakeVideoView`, new `videoCreditsNeeded`), `brand-storyboard.component.ts` / `.html`, view and component specs (4 new tests). Branch `feature/brands-storyboard-done-click`. Tests: Brands + shared parts 540/541 (the one is Santhosh's, section 89). Compile clean.
+
+## 91. Make your video rows: None, and the voice's style and language (31 Dec)
+
+From Matt's Create video requirements (29 Dec), item 3. Not done by anyone else (checked Santhosh's branches).
+
+1. Voiceover and Music rows show **None** when switched off (before: "Off" / "Not chosen yet"; on with nothing chosen is stopped earlier by the page banner).
+2. The Voiceover row shows name, style and language: "Aanya · Warm, Friendly · Hindi" (the voice's name "Aanya – Warm, Friendly" is split at the dash; the language code is named).
+3. The voice card's line now names the language too ("Hindi · AI voice", before "hi · AI voice").
+4. New shared helper `src/app/shared/utils/language-name.util.ts` (`languageName`: code to English name, unknown kept, empty ''). Two other modules have private copies (AI songs, Music details); they are not changed.
+5. `AudioChoice` has an optional `language` (the voice's language by name).
+6. Files: `brand-storyboard.view.ts`, `scene.model.ts`, the new util and its spec, view / service / component specs. Tests: Brands + shared parts 543/544 (the one is Santhosh's, section 89). Compile clean. Branch `feature/brands-storyboard-done-click`.
