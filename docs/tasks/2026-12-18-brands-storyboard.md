@@ -2784,3 +2784,11 @@ Checked today's changes against working-rules.md.
 4. Not ours, left as is: the chat component is not OnPush and uses getters (Santhosh's style).
 5. Branches (rule 5.1): point 13 is on its own ivy-api branch. Point 11 is uncommitted next to the Storyboard work; `scene.model.ts` has changes for both (Storyboard: `AudioChoice.language`; point 11: the pop-up's optional fields), so its lines go to separate commits.
 6. Checks: ngc clean; app tests 561/562 (the one is Santhosh's, section 89); `ng build` passes (only the existing profile-template notices and bundle-size warning); API Brands tests 681 pass, the 5 known failures. No Figma or designer names in our code.
+
+## 96. Commits, and the Storyboard merged with Pradeepraj's work (31 Dec)
+
+1. Commits: ivy-app `d22f6fc15` Storyboard; `c0f8ed274` point 11 on `feature/brands-share-booked-popup` (from the latest `brands/brands-campaign`; his `danger` row kept); ivy-api `96e15fab9` point 13 on `feature/brands-list-share-step`.
+2. Pradeepraj merged overlapping Storyboard work into `brands/brands-campaign` (#1747, #1748): Make video takes the credits, Not enough credits, None for switched-off audio. Merged the shared branch into `feature/brands-storyboard-done-click` (`572243c2d`), 5 files in conflict.
+3. Kept his where both did the same: Make video once (his busy state while charging; our `leaving` guard removed); Not enough credits pop-up and red "You need" row (our copy, `videoRows`, `makeVideoBlock`, `videoCreditsNeeded` removed; one `tooFewCreditsForVideo` rule); None / Not chosen yet rows and the audio message in the pop-up (sections 90, 91 partly replaced).
+4. Kept ours: Buy credits opens the standard Buy credits pop-up (his only closed the pop-up); Voiceover row name · style · language; voice card language names; one-click Done; Continue does not open the pop-up twice; no preset voice language filter.
+5. Checks after the merge: ngc clean; 552/552 app tests. Branch pushed; PR into `brands/brands-campaign` to open from GitHub (no gh CLI here).
