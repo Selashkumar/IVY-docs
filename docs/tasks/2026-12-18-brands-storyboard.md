@@ -2793,15 +2793,15 @@ Checked today's changes against working-rules.md.
 4. Kept ours: Buy credits opens the standard Buy credits pop-up (his only closed the pop-up); Voiceover row name · style · language; voice card language names; one-click Done; Continue does not open the pop-up twice; no preset voice language filter.
 5. Checks after the merge: ngc clean; 552/552 app tests. Branch pushed; PR into `brands/brands-campaign` to open from GitHub (no gh CLI here).
 
-## 97. QA report fixes: Make video price, Done during a save, booked pop-up height and focus (31 Dec)
+## 97. QA report fixes: Make video price, Done during a save, booked pop-up height (31 Dec)
 
 From the QA report shared 31 Dec (BUG 1 to 7, items 1 to 17). Branch `fix/brands-qa-make-video-done` (ivy-app, from `brands/brands-campaign` at `b4842d1e7`, no track). Failing test first for each.
 
 1. BUG 1, Make video with no price: the button was on while the estimate was loading or "Estimate unavailable", so a paid action could start without the price the brand saw. Now off until the price is read, as Update scenes (`toMakeVideoView` in `brand-storyboard.view.ts`; Buy credits unchanged). Test in `brand-storyboard.view.spec.ts`.
 2. BUG 3, Done during a field's save: "✓ Saved" showed and the box stayed open until some other redraw. Cause: the queued Done ran from the card's `ngOnChanges`, while the page was being drawn; the page's redraw request made then is lost. Fix in the shared base `in-place-edit.ts` (ours): the queued Done or save now runs just after that redraw. Covers scene rows and the idea card. Two page tests (answer arriving in Angular's zone, as in the app); the media row test updated to wait for it. All three fail without the fix.
 3. Item 7, booked pop-up: a 4px scrollbar in a window about 670px high. The steps heading and budget bar now have 16px above them (were 24px); only the booked pop-up uses them.
-4. Item 12, focus: the shared pop-up now moves the focus into itself on open (first button or field), keeps Tab inside, and gives it back on close (CDK `cdkTrapFocus`, already installed). Applies to every use: Storyboard pop-ups, booked pop-up, and the Create video pop-ups (Pradeepraj's screen, his files not touched). Test fails without it.
+4. Item 12, focus moved into the pop-up: built (CDK `cdkTrapFocus`), then removed at the user's request, 31 Dec. No other pop-up in the project does this (checked 16), so it would be the only one. Not done.
 5. Not code bugs: BUG 2 ("Unknown action": ivy-api was on `dev`, which has no `make_video`); BUG 4 (campaign A has the seed booking so Share is right, B has no creators so Create is right); BUG 5 and 6 (my test steps: Storyboard needs the concept id, the button is "Continue"); BUG 7 already fixed; item 5 ("Not chosen yet") is Pradeepraj's wording, kept.
 6. Others' items, listed not fixed: Santhosh (chat UI, empty states, list rows, banner contrast), Pradeepraj (Create videos close icon), Hemanth (`credits/admin/requests` 403).
 7. Open: item 14, "2 booked" vs "1 booked" in the booked pop-up. Kept as built; to ask in person.
-8. Checks: ngc clean; app tests 572/572; `ng build` passes (only the existing profile-template notices and bundle-size warning). No new commits on `brands/brands-campaign` since branching, so no overlap.
+8. Checks: ngc clean; app tests 571/571 (after removing item 12); `ng build` passes (only the existing profile-template notices and bundle-size warning). No new commits on `brands/brands-campaign` since branching, so no overlap.
