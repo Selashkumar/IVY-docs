@@ -199,3 +199,13 @@ Built on the console branch `feature/Flicks-ByteDance-console-followups` (Pradee
 
 12. Label line shows the name, never the id (30 Dec): the name is taken from the gateway labels, then the top-left selector's organisations (`getStoredOrganisationOptions`, `label_name` then `name`), then its stored `labels` list; with no name the line is hidden. Console and Flick tests 184/184. On `feature/Flicks-animate-label-pr`, uncommitted.
 13. One message for a shared refusal (30 Dec): when every scene is refused for the same reason (for example a label the gateway does not allow), the price popup shows the message once, with no scene rows and no "Total USD 0.00"; different reasons stay on their own rows. Seen locally with "Meet Music Creations": SK's all-access login sees every organisation in the selector, but the gateway only allows assigned labels (row 10). Console and Flick tests 186/186. On `feature/Flicks-animate-label-pr`, uncommitted.
+
+## 10. Test scenes without a person (31 Dec)
+
+1. **Problem:** on dev, Animate scene 1 failed with "The request was declined by the content rules. Change the prompt or the images and try again." Cost USD 0.00. The test still showed a man, and the prompt asked to use him as "the exact protagonist". The video model refuses a real person as the character, so both the still and the prompt had to change.
+2. **New stills:** three drawn, person-free 1280x720 png stills, shipped with the app in `src/assets/images/flick/animate-test/` (road at dusk, wet street at twilight with a parked bicycle, golden-hour field with one tree). The browser reads the still itself and sends it as the first frame, so no storage upload or storage access is needed. Drawn by a small local script (Node only, no packages).
+3. **New prompts:** each describes only the place, the camera move and the motion (light, wind, rain, mist), and ends with "no people". In `src/app/shared/flick/demo-scenes.ts`.
+4. **Screen:** the console shows the bundled stills directly; the still signing, the "Loading scenes" loader and the "could not be loaded" message are gone. The Flick page and its own demo scenes are not changed (swapped at the end, as planned).
+5. **Tests:** new `demo-scenes.spec.ts` (three bundled stills; no prompt mentions a person). The full-flow test now reads the real bundled still and checks it is sent as png. Console and Flick tests 188/188; type check clean; dev build OK and includes the three stills.
+6. **Branch:** `feature/Flicks-animate-test-scenes` from `origin/dev`, no tracking, in a separate folder `ivy-app-scenes` (so the Brands work in `ivy-app` is untouched). Local test on http://localhost:3201 (own login). Uncommitted; SK tests, commits, publishes and opens a PR into dev.
+
