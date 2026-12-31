@@ -2717,3 +2717,14 @@ Santhosh (designer, also commits code) and Shanmugam (pickers) did two of the sa
 3. Checked and not duplicates: Santhosh's breadcrumbs, pop-up glow and spacing changes; his API voice filter labels.
 4. Found, not ours: `BrandConceptsService` spec "quote maps the price, balance and balance after" fails since Santhosh's 30 Dec commit for point 6 (new `stillCredits` / `creditsUpTo` fields). Likely linked to "Regenerate ideas shows no credit amount". For Santhosh.
 5. Tests: app Brands + shared parts 536/537 (the one above); API Brands 694 pass, the 5 known failures. Compile clean. Branch `feature/brands-storyboard-done-click`.
+
+## 90. Not enough credits in Make your video (31 Dec)
+
+From Matt's Create video requirements (29 Dec). Nobody had built it; checked Santhosh's and Hemanth's work first.
+
+1. When the video estimate is more than the balance, Make your video shows: title "Not enough credits", "Making your video uses N credits. You have N left, so you need N more.", the usual rows plus "You need · N more credits", and **Buy credits** in Make video's place.
+2. Buy credits opens Santhosh's standard Buy credits pop-up (`app-credit-buy-modal`, the header's). His file is not changed.
+3. Closing it refreshes the header balance and opens Make your video again with the price read again: Make video once there are enough credits, else Not enough credits still (a purchase request may wait for approval).
+4. A missing still or a scene under 4 seconds comes first (its message, Make video off, no Buy credits). No estimate: no number and no credit check, as before.
+5. Hemanth's `app-insufficient-credits-modal` (used by the pickers) is not used here: the design puts this state inside Make your video.
+6. Files: `brand-storyboard.view.ts` (`toMakeVideoView`, new `videoCreditsNeeded`), `brand-storyboard.component.ts` / `.html`, view and component specs (4 new tests). Branch `feature/brands-storyboard-done-click`. Tests: Brands + shared parts 540/541 (the one is Santhosh's, section 89). Compile clean.
