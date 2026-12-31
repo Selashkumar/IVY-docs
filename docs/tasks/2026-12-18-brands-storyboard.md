@@ -2707,3 +2707,13 @@ Before: clicking Make video twice (before the next page opened) went to the next
 2. Continue while Make your video is already open does nothing, so the price is not read twice.
 3. The page opens the step bar's next page itself (`router.navigate`), so it can tell when it opened. Santhosh's step bar service is not changed.
 4. Files: `brand-storyboard.component.ts` and its two specs (new test "Make video works once"). Same branch as section 87: `feature/brands-storyboard-done-click`. Tests: 223/223, compile clean.
+
+## 89. Removed our work that teammates also did (31 Dec)
+
+Santhosh (designer, also commits code) and Shanmugam (pickers) did two of the same review points. Their version is kept; ours is removed.
+
+1. Point 4, voiceover or music on with nothing chosen: Santhosh's red banner at the top stops Make your video opening, so my check inside the pop-up could never show. Removed from `toMakeVideoView`. `audioMissingError` stays (his banner uses it).
+2. Point 5, voices that suit the brief: Shanmugam's picker sends `campaignId` and the API lists brief voices first, with "No Hindi voice yet. Showing Indian voices first." when none speak it. Our preset Language filter (`language: brief language`, written by both me and Santhosh) hid every other voice and his fallback, so it is back to `null`.
+3. Checked and not duplicates: Santhosh's breadcrumbs, pop-up glow and spacing changes; his API voice filter labels.
+4. Found, not ours: `BrandConceptsService` spec "quote maps the price, balance and balance after" fails since Santhosh's 30 Dec commit for point 6 (new `stillCredits` / `creditsUpTo` fields). Likely linked to "Regenerate ideas shows no credit amount". For Santhosh.
+5. Tests: app Brands + shared parts 536/537 (the one above); API Brands 694 pass, the 5 known failures. Compile clean. Branch `feature/brands-storyboard-done-click`.
