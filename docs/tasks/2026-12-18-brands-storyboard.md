@@ -2698,3 +2698,12 @@ Found when testing on dev: on a scene (or the idea card), type in a field, then 
 2. Fix: the Done button keeps the focus in the field on mousedown. One click on Done now saves the change and closes. Leaving a field another way still saves as before.
 3. Files: `media-edit-row.component.html` and `storyboard-idea.component.html`, plus a test in each spec ("one click on Done after typing").
 4. Branch `feature/brands-storyboard-done-click` from `brands/brands-campaign`. Tests: 215/215.
+
+## 88. Make video works on one click only (31 Dec)
+
+Before: clicking Make video twice (before the next page opened) went to the next page twice.
+
+1. Make video now turns busy on the first click: the button is off and the pop-up can't be closed until the next page opens. If the page does not open, the button works again.
+2. Continue while Make your video is already open does nothing, so the price is not read twice.
+3. The page opens the step bar's next page itself (`router.navigate`), so it can tell when it opened. Santhosh's step bar service is not changed.
+4. Files: `brand-storyboard.component.ts` and its two specs (new test "Make video works once"). Same branch as section 87: `feature/brands-storyboard-done-click`. Tests: 223/223, compile clean.
