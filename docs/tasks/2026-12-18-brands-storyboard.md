@@ -2739,3 +2739,15 @@ From Matt's Create video requirements (29 Dec), item 3. Not done by anyone else 
 4. New shared helper `src/app/shared/utils/language-name.util.ts` (`languageName`: code to English name, unknown kept, empty ''). Two other modules have private copies (AI songs, Music details); they are not changed.
 5. `AudioChoice` has an optional `language` (the voice's language by name).
 6. Files: `brand-storyboard.view.ts`, `scene.model.ts`, the new util and its spec, view / service / component specs. Tests: Brands + shared parts 543/544 (the one is Santhosh's, section 89). Compile clean. Branch `feature/brands-storyboard-done-click`.
+
+## 92. Share: "Maya is booked" pop-up after Accept and book (31 Dec)
+
+Santhosh's review point 11 (30 Dec), assigned to us. Wording from the brief (brief-points-9-11-13.md); there is no design frame. Nobody else had started it (checked all branches).
+
+1. After Accept and book goes through, the chat opens the shared summary pop-up (`app-confirm-summary-dialog`, tick icon), the same one the Storyboard uses. No new UI.
+2. Content: "Maya is booked", Fee ₹48,000, Goes live 14 Jan (row left out when the offer has no date), What happens next "Maya makes the post. You can follow it in Campaign creators."
+3. Book another creator (main button) closes the panel and goes to Choose creators. Go to campaign creators, Esc or a click outside closes the panel and goes to Campaign creators. The line in the chat stays.
+4. If the booking fails, no pop-up: the chat keeps its error.
+5. Pages: Choose creators, Campaign creators and the creator profile already route both ways correctly, so no page changes. Live results cannot book (no open offer).
+6. Files: `brand-creator-chat.component.ts` (`toBookedView`, `bookedDialog`, `bookAnother`, `closeBooked`), its html, and a new spec (6 tests). Tests: Brands + shared parts 549/550 (the one is Santhosh's, section 89). Compile clean. Not yet on a branch of its own: uncommitted alongside the Storyboard files.
+7. Overlap found: Pradeepraj's `update/brands-campaign-step3` (461107650, 31 Dec, not merged) also builds Not enough credits in the Make your video pop-up (our section 90), in the same Storyboard files. His Buy credits only closes the pop-up; ours opens the existing Buy credits pop-up. Whichever merges second will conflict. To ask in person: which one to keep.
