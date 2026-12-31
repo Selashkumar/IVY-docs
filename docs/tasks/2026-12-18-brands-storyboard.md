@@ -2761,3 +2761,15 @@ Santhosh's review point 13 (30 Dec), assigned to us. Brief: brief-points-9-11-13
 3. No migration. Saving bookings is Alwin's Share API (`brands-campaignV2`, 29 Dec, not merged): accepting an offer makes the creator `confirmed`. Until it merges, Share sample creators stay in browser memory and do not move the step.
 4. Tests: `brand-campaign-list.test.js` (4 new), `brand-campaign-production-method.test.js` (2 new): 52/52. All Brands API tests: 681 pass, the 5 known failures. Branch `feature/brands-list-share-step` (ivy-api, from `brands/brands-campaign`, no track).
 5. Local test: scratchpad `seed-booked-creator.js add|remove <campaign>` (local DB only, one test row with shortlist_id `01seedbookedcreator0000000`).
+
+## 94. Booked pop-up: new layout from the review image (31 Dec)
+
+Review of point 11 (section 92), from an image shared 31 Dec (reviewer not named yet). Same pop-up, new content and buttons.
+
+1. Content: tick, "Maya is booked", photo (or initials), name, "@handle · for <video>"; a filled box with Fee, Posts ("1 Reel + 1 Story on Instagram"), Goes live, Video; "What happens next" as 3 numbered steps; the creator budget bar ("₹88,000 of ₹3,50,000 used", "2 booked · 3 more to book").
+2. Buttons: Book another creator (outlined, to Choose creators) and Done (main, to Campaign creators; also Esc and a click outside). The text link is gone.
+3. Anything not known is left out: no date, no video, no budget, or the campaign / creators cannot be read.
+4. Shared pop-up (`confirm-summary-dialog`) gained optional parts, off unless given: `person`, `rowsBoxed`, `steps`, `meter`, `alternate` (outlined button, `alternate` output). Reused looks: chat avatar, "How booking works" numbers, Step 3 budget bar, `button secondary`. The empty text line is no longer drawn. Storyboard pop-ups unchanged (test added).
+5. Kept the app's dark pop-up look; the review image is light.
+6. Files: `scene.model.ts`, `confirm-summary-dialog` ts / html / scss / spec, `brand-creator-chat` ts / html / spec (`toBookedView(BookedInput)`, `postsLine`). Tests 557/558 (the one is Santhosh's, section 89). Compile clean.
+7. Merge note: Pradeepraj's unmerged `update/brands-campaign-step3` also edits the shared pop-up (a `danger` row); small conflict expected.
