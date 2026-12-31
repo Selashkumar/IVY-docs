@@ -2773,3 +2773,14 @@ Review of point 11 (section 92), from an image shared 31 Dec (reviewer not named
 5. Kept the app's dark pop-up look; the review image is light.
 6. Files: `scene.model.ts`, `confirm-summary-dialog` ts / html / scss / spec, `brand-creator-chat` ts / html / spec (`toBookedView(BookedInput)`, `postsLine`). Tests 557/558 (the one is Santhosh's, section 89). Compile clean.
 7. Merge note: Pradeepraj's unmerged `update/brands-campaign-step3` also edits the shared pop-up (a `danger` row); small conflict expected.
+
+## 95. Working-rules check on points 11 and 13 (31 Dec)
+
+Checked today's changes against working-rules.md.
+
+1. Fixed: the budget bar used `[style.width.%]` (rule 3.6); now a native `<progress>`. 12px gaps (rule 3.2) now 8 / 16px. 8px / 9px radius (rule 3.3) now 4px.
+2. Fixed: "Booking…" now stays on until the booked pop-up opens (no gap, rule 3.8). New tests: no gap, and closing the panel while the pop-up is being made opens nothing later (rule 7.2).
+3. Agreed exceptions (rule 5.3), assigned by Santhosh's review (points 11, 13): `brand-creator-chat` (Santhosh's) for point 11; `brandCampaignService.js`, `brand-campaign-list.test.js`, `brand-campaign-production-method.test.js` (Alwin / Santhosh) for point 13, the files the brief names.
+4. Not ours, left as is: the chat component is not OnPush and uses getters (Santhosh's style).
+5. Branches (rule 5.1): point 13 is on its own ivy-api branch. Point 11 is uncommitted next to the Storyboard work; `scene.model.ts` has changes for both (Storyboard: `AudioChoice.language`; point 11: the pop-up's optional fields), so its lines go to separate commits.
+6. Checks: ngc clean; app tests 561/562 (the one is Santhosh's, section 89); `ng build` passes (only the existing profile-template notices and bundle-size warning); API Brands tests 681 pass, the 5 known failures. No Figma or designer names in our code.
