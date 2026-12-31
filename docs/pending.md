@@ -91,7 +91,7 @@ Pages: [17 Dec](./tasks/2026-12-17-flicks-console-verification.md), [18 Dec](./t
 | 5 | Switch ivy-api back to `brands/brands-campaign` | ⬜ | Me |
 | 6 | Animate label fix (top-left label, shown by name): PR 1 reverts the direct push (`revert/animate-label-direct-push`), PR 2 brings the fix back reviewed (`feature/Flicks-animate-label-pr`, also has the label-name change, uncommitted); then one-scene real run on dev | ⬜ SK commits the label-name change, publishes both, PR 1 first | Me, Pradeep |
 | 7 | Global admins with no assigned label cannot make gateway jobs for other labels (backend access change?) | ⬜ to ask | Pradeep, Vernon |
-| 8 | Person-free test scenes (the model refused the man in scene 1): `feature/Flicks-animate-test-scenes`, then PR into dev | ⬜ SK browser-tests, commits, publishes, opens the PR | Me |
+| 8 | Person-free test scenes (the model refused the man in scene 1): `feature/Flicks-animate-test-scenes`, then PR into dev | 🔗 committed `f3369fa76`, pushed; PR into dev to open and merge | Me |
 
 ## 3. Bundle optimization
 
