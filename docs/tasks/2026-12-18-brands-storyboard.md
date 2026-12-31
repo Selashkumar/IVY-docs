@@ -2751,3 +2751,13 @@ Santhosh's review point 11 (30 Dec), assigned to us. Wording from the brief (bri
 5. Pages: Choose creators, Campaign creators and the creator profile already route both ways correctly, so no page changes. Live results cannot book (no open offer).
 6. Files: `brand-creator-chat.component.ts` (`toBookedView`, `bookedDialog`, `bookAnother`, `closeBooked`), its html, and a new spec (6 tests). Tests: Brands + shared parts 549/550 (the one is Santhosh's, section 89). Compile clean. Not yet on a branch of its own: uncommitted alongside the Storyboard files.
 7. Overlap found: Pradeepraj's `update/brands-campaign-step3` (461107650, 31 Dec, not merged) also builds Not enough credits in the Make your video pop-up (our section 90), in the same Storyboard files. His Buy credits only closes the pop-up; ours opens the existing Buy credits pop-up. Whichever merges second will conflict. To ask in person: which one to keep.
+
+## 93. Campaign list: Step shows Share once a creator is booked (31 Dec)
+
+Santhosh's review point 13 (30 Dec), assigned to us. Brief: brief-points-9-11-13.md. API only; the app already shows "Share" and opens `/brands/share/:id` when the API sends `resume_step: share`.
+
+1. `ivy-api/src/service/brands/brandCampaignService.js`: new `createDone(method, videosApproved, creatorBooked)`, one rule for the list (`finishedSteps`) and the single campaign (`campaignProgress`). An `ivy_generated` campaign with a confirmed creator counts Create as done, so it resumes at Share. That method has no Creators step, so a confirmed creator can only come from Share. Other methods unchanged. `campaignWorkflow.js` not touched.
+2. Side effect: on such a campaign the step bar shows Create as ticked.
+3. No migration. Saving bookings is Alwin's Share API (`brands-campaignV2`, 29 Dec, not merged): accepting an offer makes the creator `confirmed`. Until it merges, Share sample creators stay in browser memory and do not move the step.
+4. Tests: `brand-campaign-list.test.js` (4 new), `brand-campaign-production-method.test.js` (2 new): 52/52. All Brands API tests: 681 pass, the 5 known failures. Branch `feature/brands-list-share-step` (ivy-api, from `brands/brands-campaign`, no track).
+5. Local test: scratchpad `seed-booked-creator.js add|remove <campaign>` (local DB only, one test row with shortlist_id `01seedbookedcreator0000000`).
